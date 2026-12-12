@@ -149,7 +149,7 @@ No hay servidor propio salvo el de render. Como la app es personal, las claves v
 
 ## 9. Errores y registro
 
-- Motor: `ErrorMotor(codigo, detalle, posicion)` y listas de problemas. Nada de textos para el usuario dentro del motor.
+- Motor: `ErrorMotor(codigo, detalle, posicion, lugar)` y listas de problemas. Nada de textos para el usuario dentro del motor.
 - Interfaz: traduce cada código a un mensaje claro en `lib/ui/textos.dart`.
 - Registro con niveles, sin datos de clientes ni claves. En depuración va a consola; en producción, a un archivo rotativo pequeño que se puede adjuntar al respaldo.
 

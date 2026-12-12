@@ -100,7 +100,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §2.3 a §2.5.
   *Hecho cuando:* pasan todos los casos de `dorados/casos_formulas.json`, valores y códigos de error.
 
-- [ ] **F2-T3 · Receta: modelo y validación** · I +R
+- [x] **F2-T3 · Receta: modelo y validación** · I +R
   §3, §4 y los pasos 1 a 3 de §5.
   *Hecho cuando:* las cuatro recetas de `entradas/recetas.json` se leen y validan; los casos de nombres, categorías, sintaxis y referencias de `dorados/casos_recetas_error.json` dan su código.
 

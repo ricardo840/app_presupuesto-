@@ -32,5 +32,30 @@ void main() {
         contains('ciclo'),
       );
     });
+    test('el lugar entra en igualdad, hashCode y toString', () {
+      const a = ErrorMotor('ciclo', lugar: 'conceptos[0]');
+      const b = ErrorMotor('ciclo', lugar: 'conceptos[0]');
+      expect(a, b);
+      expect(a.hashCode, b.hashCode);
+      expect(a, isNot(const ErrorMotor('ciclo', lugar: 'conceptos[1]')));
+      expect(a, isNot(const ErrorMotor('ciclo')));
+      expect(a.toString(), contains('conceptos[0]'));
+      expect(const ErrorMotor('ciclo').lugar, isNull);
+    });
+    test('en() copia con el lugar y conserva la posición propia', () {
+      const e = ErrorMotor('sintaxis', detalle: 'x', posicion: 3);
+      expect(
+        e.en('conceptos[1].formula'),
+        const ErrorMotor(
+          'sintaxis',
+          detalle: 'x',
+          posicion: 3,
+          lugar: 'conceptos[1].formula',
+        ),
+      );
+      expect(e.en('a', posicion: 9).posicion, 3);
+      expect(const ErrorMotor('ciclo').en('a', posicion: 9).posicion, 9);
+      expect(const ErrorMotor('ciclo').en('a').posicion, isNull);
+    });
   });
 }

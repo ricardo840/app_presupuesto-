@@ -182,8 +182,16 @@ void main() {
       final n = nombresDe(
         analizarFormula('max(b, a) + -c * f(b, g(d)) + !e + a + max(1, 2)'),
       );
-      expect(n.variables.toList(), ['b', 'a', 'c', 'd', 'e']);
-      expect(n.funciones.toList(), ['max', 'f', 'g']);
+      expect(n.variables.keys.toList(), ['b', 'a', 'c', 'd', 'e']);
+      expect(n.funciones.keys.toList(), ['max', 'f', 'g']);
+    });
+
+    test('cada nombre trae la posición de su primera aparición', () {
+      final n = nombresDe(
+        analizarFormula('max(b, a) + -c * f(b, g(d)) + !e + a + max(1, 2)'),
+      );
+      expect(n.variables, {'b': 4, 'a': 7, 'c': 13, 'd': 24, 'e': 31});
+      expect(n.funciones, {'max': 0, 'f': 17, 'g': 22});
     });
 
     test('verdadero y falso no son variables; literales no aportan', () {
@@ -192,10 +200,10 @@ void main() {
       expect(n.funciones, isEmpty);
     });
 
-    test('los conjuntos son inmodificables', () {
+    test('los mapas son inmodificables', () {
       final n = nombresDe(analizarFormula('a + f(1)'));
-      expect(() => n.variables.add('z'), throwsUnsupportedError);
-      expect(() => n.funciones.add('z'), throwsUnsupportedError);
+      expect(() => n.variables['z'] = 0, throwsUnsupportedError);
+      expect(() => n.funciones['z'] = 0, throwsUnsupportedError);
     });
   });
 }

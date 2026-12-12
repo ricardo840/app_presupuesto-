@@ -138,6 +138,8 @@ Un **concepto** es una línea del presupuesto:
 | `condicion` | opcional; debe dar un booleano. Si es falso, la línea vale 0 y no aplica |
 | `visible_cliente` | opcional, verdadero por defecto |
 
+Un documento mal formado (falta `clave`, `nombre`, `categoria` o `formula`, o un campo trae otro tipo de dato) da `receta_invalida` al leerlo, con la ruta del campo en `detalle`; los ajustes mal formados, `ajustes_invalidos`. Una `condicion` vacía equivale a no tenerla.
+
 Categorías y agregados. Los agregados se calculan solos y se pueden usar en las fórmulas.
 
 | Categoría | Para qué | Agregado |
@@ -176,6 +178,7 @@ Todos los nombres comparten un solo espacio y no pueden repetirse.
 
 - **Reservados**: las cantidades estándar, los agregados, `total`, `ajuste_redondeo`, `tipo`, `verdadero`, `falso`, los nombres de función y todo lo que empiece con `x_`.
 - Los parámetros, los campos del trabajo y los conceptos siguen la misma regla de `clave` y no pueden chocar entre sí ni con un reservado.
+- El valor de un parámetro o de un campo del trabajo es un número finito, un booleano o una cadena; otra cosa da `valor_invalido`.
 
 ## 5. Validación y evaluación
 
@@ -189,11 +192,11 @@ Todos los nombres comparten un solo espacio y no pueden repetirse.
 | `lineas_fijas` `{clave: valor}` | fija a mano el valor de un concepto: se ignoran su fórmula y su condición. Clave inexistente: `linea_fija_desconocida` |
 | `lineas_extra` `[{clave, nombre, categoria, valor}]` | agrega líneas de dinero solo a este presupuesto; entran a los agregados de su categoría. No pueden ser `auxiliar` y siempre son visibles para el cliente |
 
-Pasos, en este orden. El primer error detiene el proceso.
+Pasos, en este orden. El primer error detiene el proceso. Además de código, detalle y posición, lleva el `lugar`: `conceptos[2].formula`, `conceptos[2].condicion`, `lineas_extra[0]`, `parametros.merma`, `datos_trabajo.distancia_km`, `ajustes.parametros.merma`, `ajustes.lineas_fijas.mano_obra` o `redondeo_total`.
 
-1. **Estructura y nombres.** Por cada concepto, y luego por cada línea extra: `clave_invalida`, `categoria_invalida`, `nombre_reservado`, `nombre_duplicado` (ya existe como concepto, parámetro, campo del trabajo o línea extra). Después se aplican `parametros` y se comprueban las `lineas_fijas`.
+1. **Estructura y nombres.** Primero `redondeo_total` (`redondeo_invalido` si el modo no existe o el múltiplo no es mayor que cero). Después los nombres y valores de los parámetros y de los datos del trabajo (§4). Luego, por cada concepto y por cada línea extra: `clave_invalida`, `categoria_invalida`, `nombre_reservado`, `nombre_duplicado` (ya existe como concepto, parámetro, campo del trabajo o línea extra). Después se aplican `parametros` y se comprueban las `lineas_fijas`. Todo valor de un ajuste sigue la regla de §4, y el de una línea fija o extra es un número finito: si no, `valor_invalido`.
 2. **Sintaxis.** Se analizan todas las fórmulas y condiciones.
-3. **Referencias.** Cada función debe existir (`funcion_desconocida`) y cada identificador debe ser un nombre conocido (`variable_desconocida`). Los que empiezan con `x_` se aceptan aquí y se comprueban al evaluar, porque dependen de la plantilla.
+3. **Referencias.** Cada función debe existir (`funcion_desconocida`) y cada identificador debe ser un nombre conocido (`variable_desconocida`). Los que empiezan con `x_` se aceptan aquí y se comprueban al evaluar, porque dependen de la plantilla. Las fórmulas de un concepto fijado a mano se analizan, pero sus referencias no se revisan.
 4. **Orden.** Dependencias de un concepto: los conceptos y agregados que nombra en su fórmula y su condición (ninguna si está fijado a mano). Cada `total_<categoría>` depende de todos los conceptos y líneas extra de esa categoría; los agregados compuestos, de sus partes. Orden topológico; si no se puede completar: `ciclo`.
 5. **Evaluación**, en ese orden:
    - línea extra: `centavos(valor)`;

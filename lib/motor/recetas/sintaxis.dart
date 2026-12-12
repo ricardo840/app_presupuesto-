@@ -165,24 +165,29 @@ class _Analizador {
   }
 }
 
-/// Nombres que usa una fórmula, sin repetir y en orden de aparición.
+/// Nombres que usa una fórmula, cada uno con la posición de su primera
+/// aparición, en orden de aparición.
 class NombresFormula {
-  NombresFormula(Set<String> variables, Set<String> funciones)
-    : variables = Set.unmodifiable(variables),
-      funciones = Set.unmodifiable(funciones);
-  final Set<String> variables;
-  final Set<String> funciones;
+  NombresFormula(Map<String, int> variables, Map<String, int> funciones)
+    : variables = Map.unmodifiable(variables),
+      funciones = Map.unmodifiable(funciones);
+
+  /// Nombre de variable → posición de su primera aparición.
+  final Map<String, int> variables;
+
+  /// Nombre de función → posición de su primera aparición.
+  final Map<String, int> funciones;
 }
 
 NombresFormula nombresDe(Nodo nodo) {
-  final variables = <String>{};
-  final funciones = <String>{};
+  final variables = <String, int>{};
+  final funciones = <String, int>{};
   void recorrer(Nodo n) {
     switch (n) {
       case NodoVariable():
-        variables.add(n.nombre);
+        variables.putIfAbsent(n.nombre, () => n.posicion);
       case NodoFuncion():
-        funciones.add(n.nombre);
+        funciones.putIfAbsent(n.nombre, () => n.posicion);
         n.argumentos.forEach(recorrer);
       case NodoUnario():
         recorrer(n.operando);

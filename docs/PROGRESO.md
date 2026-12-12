@@ -193,3 +193,10 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 386 pruebas en verde; pasan los 99 casos de `dorados/casos_formulas.json` (valores, códigos de error y posición); oráculo `ok`.
 - Decisiones: todo error del evaluador lleva la posición del operador, función o variable que falló. `redondear` de `lib/motor/numeros.dart` devuelve el número igual a partir de 2⁵³, porque la conversión a entero se saturaba en silencio; no cambia ningún importe normal.
 - Sigue: F2-T3.
+
+## 2026-12-12 · F2-T3 · Receta: modelo y validación
+
+- Hecho: `lib/motor/recetas/receta.dart` (`Receta`, `Concepto`, `RedondeoTotal`, `Ajustes`, `LineaExtra`, `Categoria`, con su JSON), `nombres.dart` (cantidades estándar, agregados, nombres reservados y reglas de clave) y `validacion_receta.dart` (`validarReceta`, pasos 1 a 3 de §5). Lo programó el implementador; el director leyó el código y el revisor lo comparó con el oráculo: no hay diferencias. El director agregó pruebas de datos raros (números infinitos, claves que no son texto) y el rechazo de una `version` enorme o menor que 1.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 488 pruebas en verde; las cuatro recetas se leen, validan y hacen ida y vuelta; los casos de nombres, categorías, sintaxis y referencias de `dorados/casos_recetas_error.json` dan su código; oráculo `ok`.
+- Decisiones: se completó `docs/MOTOR_RECETAS.md` §3 a §5 con los códigos `receta_invalida`, `ajustes_invalidos`, `redondeo_invalido` y `valor_invalido`, y con el `lugar` del error (`conceptos[2].formula`), para que la pantalla pueda señalar el renglón exacto.
+- Sigue: F2-T4.
