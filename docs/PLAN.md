@@ -128,7 +128,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
 
 `docs/MODELO_DE_DATOS.md`. Al cerrar, todo se guarda, se congela y se respalda.
 
-- [ ] **F3-T1 · Base y esquema** · D→I +R
+- [x] **F3-T1 · Base y esquema** · D→I +R
   Drift, las tablas de §2 y pruebas en memoria.
   *Hecho cuando:* se crea la base vacía; cada tabla tiene una prueba de inserción y lectura; el dinero es entero y las fechas son UTC.
 

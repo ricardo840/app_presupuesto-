@@ -1,0 +1,9 @@
+# Drift: la base se registra aquí para `dart run drift_dev make-migrations`.
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          databases:
+            linforge: lib/datos/base.dart
+          schema_dir: drift_schemas/

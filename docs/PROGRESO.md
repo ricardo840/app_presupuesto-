@@ -267,3 +267,12 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
    | Material por factor | $2,550 | $10,650 (no suma el motor, P-12) |
 
 5. Sin teléfono: pregúntale a Hugo cómo le gusta enseñar el precio (H-04). Con la reja de $2,800 por despiece, el cliente vería: Materiales $1,434.06, Mano de obra $678.92 y Extras $687.02. La utilidad va repartida y no se menciona. → Debe parecerle bien enseñarlo así, o decir qué cambiaría.
+
+## 2026-12-12 · F3-T1 · Base y esquema
+
+- Hecho: `lib/datos/` con la base de Drift: las 13 tablas de `docs/MODELO_DE_DATOS.md` §2, sus relaciones, los convertidores de fechas y documentos, `ErrorDatos` y la apertura en la carpeta privada del teléfono. El esquema v1 quedó exportado en `drift_schemas/` para probar migraciones futuras. El director fijó el contrato, lo programó el implementador y lo leyeron el director y el revisor.
+- En paralelo se adelantaron dos partes de otras tareas, cada una en su commit: leer de regreso un resultado guardado (F3-T4) y los archivos de semillas con 59 materiales (F3-T5).
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 798 pruebas en verde; cada tabla tiene su prueba de inserción y lectura, el dinero es entero y las fechas regresan en UTC; oráculo `ok`.
+- Decisiones: D-032 (Drift), D-033 (P-12 por defecto) y D-034 (`archive`). En `docs/MODELO_DE_DATOS.md` §1 se precisó cómo se guardan fechas y documentos y qué se borra en cascada. El total de una opción puede ser negativo, para que un descuento excesivo no impida guardar el borrador.
+- Sin verificar en dispositivo: abrir la base en el teléfono (se prueba con F4-T1, cuando la app la use).
+- Sigue: F3-T2.

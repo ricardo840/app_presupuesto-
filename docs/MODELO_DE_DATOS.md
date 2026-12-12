@@ -4,8 +4,11 @@ SQLite en el teléfono, con Drift. Un solo usuario, sin sincronización. Las reg
 
 ## 1. Convenciones
 
-- Dinero en centavos enteros (`*_centavos`). Fechas en UTC. Longitudes en mm.
-- Las columnas `*_json` guardan documentos con un campo `version`. Se leen con tolerancia: lo que falta toma su valor por defecto.
+- Dinero en centavos enteros (`*_centavos`). Longitudes en mm.
+- Fechas en UTC, como texto ISO 8601 con milisegundos (`2026-11-13T18:00:00.000Z`): ordenar el texto es ordenar las fechas, y al leerlas siguen en UTC.
+- Documentos: `parametros_json`, `datos_trabajo_json`, `ajustes_json`, `documento_json` y `fotos.datos_json` se guardan como `{"version": 1, "datos": {…}}`. El sobre evita chocar con la `version` propia de una receta. `instantanea_json` ya trae su `version` (§4). Se leen con tolerancia: lo que falta toma su valor por defecto. Texto que no es un documento da `documento_invalido`.
+- Valores sueltos, sin sobre: `geometria_json`, `opciones_json`, `valor_json` y `defecto_json` (`ajustes_app.valor_json` incluido).
+- Las relaciones se vigilan (`PRAGMA foreign_keys`). Borrar un proyecto borra sus opciones, fotos y horas; borrar un artículo, su historial de precios; borrar un cliente deja el proyecto sin cliente; borrar la opción elegida deja el proyecto sin elección.
 - `es_ejemplo` marca lo que vino de las semillas y nadie ha confirmado como real.
 - Las claves (`clave`) son texto estable, en minúsculas; los `id` son enteros internos.
 
@@ -51,10 +54,11 @@ SQLite en el teléfono, con Drift. Un solo usuario, sin sincronización. Las reg
 | `titulo` | texto | |
 | `tipo_registro` | texto | `trabajo` (real) o `modelo` (simulación o ejemplo reutilizable) |
 | `cliente_id` | entero, opcional | |
-| `estado` | texto | ver §3; los modelos no tienen estado |
+| `estado` | texto, opcional | ver §3; un `trabajo` siempre tiene estado y un `modelo` nunca |
 | `direccion_obra`, `notas` | texto, opcional | |
 | `opcion_elegida_id` | entero, opcional | |
-| `creado_en`, `actualizado_en`, `enviado_en`, `aprobado_en`, `terminado_en` | fecha | |
+| `creado_en`, `actualizado_en` | fecha | |
+| `enviado_en`, `aprobado_en`, `terminado_en` | fecha, opcional | |
 
 **`opciones`**: cada alternativa de un proyecto. Un proyecto tiene al menos una.
 
@@ -64,11 +68,11 @@ SQLite en el teléfono, con Drift. Un solo usuario, sin sincronización. Las reg
 | `plantilla` | texto | |
 | `parametros_json`, `datos_trabajo_json`, `ajustes_json` | texto | entradas del motor |
 | `receta_clave`, `receta_version` | | |
-| `presentacion` | texto | `total`, `categorias`, `conceptos` |
-| `acabado` | texto | acabado elegido para el 3D |
+| `presentacion` | texto | `total`, `categorias` (por defecto), `conceptos` |
+| `acabado` | texto | acabado elegido para el 3D; `negro_mate` por defecto (`docs/VISUAL.md` §3) |
 | `congelada` | booleano | |
 | `instantanea_json` | texto, opcional | se llena al congelar (§4) |
-| `total_centavos` | entero | copia del total para las listas |
+| `total_centavos` | entero, opcional | copia del total para las listas; vacío si la opción tiene errores. Puede ser negativo en un borrador con un descuento excesivo |
 | `actualizado_en` | fecha | |
 
 **`fotos`**: `id`, `proyecto_id`, `opcion_id` (opcional), `tipo` (`lugar`, `referencia`, `terminado`, `montaje`, `render`), `ruta` (relativa a la carpeta de la app), `datos_json` (por ejemplo, las cuatro esquinas del montaje), `creada_en`.

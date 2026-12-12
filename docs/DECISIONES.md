@@ -98,3 +98,12 @@ Lino pidió avanzar más rápido. `docs/DIRECCION.md` §6 solo permitía un suba
 
 **D-031 · 2026-12-12 · F3-T4 incluye leer de regreso un resultado guardado.**
 Al cerrar la fase 2, `ModeloPiezas` y `Evaluacion` se pueden leer de su JSON, pero `Medicion`, `Problema` y `ResultadoPresupuesto` solo se escriben. Un presupuesto congelado se muestra desde su `resultado` sin recalcularse (`docs/MODELO_DE_DATOS.md` §4), así que hace falta leerlos. Se agrega a F3-T4, donde se usa por primera vez.
+
+**D-032 · 2026-12-12 · Drift para la base de datos.**
+Revisado en pub.dev: `drift` 2.36.0 (2026-12-09, MIT, simonbinder.eu, 160/160), `drift_flutter` 0.3.1 (abre la base en el teléfono) y `path_provider` 2.1.6 (flutter.dev, carpeta privada de la app); para desarrollo, `drift_dev` 2.36.0 y `build_runner` 2.17.1 (generan el código de las tablas). SQLite ya viene incluido con `sqlite3` 3.x: no hace falta `sqlite3_flutter_libs`. El código generado (`*.g.dart`) se sube al repositorio para que las pruebas corran sin generarlo antes. Las fechas se guardan como texto UTC con un convertidor propio, porque el formato por defecto de Drift pierde el UTC al leer.
+
+**D-033 · 2026-12-12 · P-12 por defecto: el motor se cobra aparte en las cuatro formas de cobrar de ejemplo.**
+Lino no ha respondido P-12. `por_m2` y `material_por_factor` de `assets/semillas/recetas.json` ganan el concepto `motor`, igual que en `por_kilo`. Las recetas de `test/fixtures/` no cambian.
+
+**D-034 · 2026-12-12 · `archive` para el respaldo en zip.**
+Revisado en pub.dev: `archive` 4.7.1 (2026-11-13, MIT, 909 recomendaciones, todas las plataformas). Es el candidato de `docs/ARQUITECTURA.md` §6 y lo usa F3-T6.
