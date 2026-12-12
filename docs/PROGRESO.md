@@ -171,3 +171,10 @@ Esta fase es el "cerebro" que mide; todavía no tiene pantallas nuevas, así que
 5. Sin teléfono: revisa con Hugo la lista "Para validar con el herrero" de `docs/PENDIENTES_LINO.md`. → Lo que no cuadre con su forma de trabajar, anótalo ahí mismo.
 
 Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, Android 13): la versión de la fase 1 se instaló por cable con `flutter install` y abre con "LinForge" y "Cotizador de herrería", en tema oscuro y en horizontal (captura de pantalla). Ese teléfono necesitó "Instalar vía USB" activado en las opciones de desarrollador. Falta probar: abrir en modo avión y los pasos 4 y 5.
+
+## 2026-12-12 · Página de estado
+
+- Hecho: a petición de Lino, `docs/ESTADO.md` resume en una página cómo va el proyecto. Las reglas y los procedimientos `continuar`, `cierre-de-fase` y `estado` ya lo incluyen. No cambió código.
+- Verificación: revisión del estado sobre `3aa0f07`: formato sin cambios; `flutter analyze` limpio; `flutter test` 331 pruebas en verde; oráculo `ok` en los 9 dorados; `main` y las etiquetas `fase-0` y `fase-1` están en GitHub.
+- Decisiones: D-027.
+- Sigue: F2-T1.

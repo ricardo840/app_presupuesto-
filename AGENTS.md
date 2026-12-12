@@ -12,7 +12,7 @@ Estas instrucciones son para el agente de programación que trabaje en este repo
 2. Atiende primero las correcciones de Lino. Después toma la primera tarea sin marcar de la fase en curso. Una a la vez y en orden.
 3. Antes de programar lee las secciones que la tarea cita. Lo que está especificado no se improvisa.
 4. Escribe primero las pruebas que la tarea pide, después el código, después ejecuta el procedimiento `verify`.
-5. Con todo en verde: commit, marca la casilla en `docs/PLAN.md`, agrega una entrada a `docs/PROGRESO.md` y pasa a la siguiente tarea. No preguntes si continúas.
+5. Con todo en verde: commit, marca la casilla en `docs/PLAN.md`, agrega una entrada a `docs/PROGRESO.md`, pon al día `docs/ESTADO.md` y pasa a la siguiente tarea. No preguntes si continúas.
 6. Al terminar una fase sigue el procedimiento `cierre-de-fase` y detente: Lino revisa cada fase antes de empezar la siguiente.
 
 ## Procedimientos
@@ -116,6 +116,6 @@ Si la sesión se alarga y empiezas a perder detalle, termina la tarea en curso, 
 - tiene pruebas nuevas que fallarían sin el cambio;
 - el procedimiento `verify` termina en verde;
 - los documentos reflejan cualquier contrato que haya cambiado;
-- está en un commit, con la casilla marcada y la entrada en `docs/PROGRESO.md`.
+- está en un commit, con la casilla marcada, la entrada en `docs/PROGRESO.md` y `docs/ESTADO.md` al día.
 
 Nunca marques como hecho algo que no verificaste. Lo que no se puede probar sin un teléfono (micrófono, cámara, compartir) se anota en `docs/PROGRESO.md` bajo "Sin verificar en dispositivo".

@@ -83,3 +83,6 @@ El director fijó `Plantilla`, `ParametroDef`, `Condicion` y `Problema` (`lib/mo
 
 **D-026 · 2026-11-19 · F2-T6 arma el registro estándar de plantillas.**
 Al cerrar la fase 1, `RegistroPlantillas` existe pero nadie lo llena con las tres plantillas. Se agrega ese paso a F2-T6, que es donde se usa por primera vez.
+
+**D-027 · 2026-12-12 · `docs/ESTADO.md`, una página con la foto del momento.**
+Lino pidió un archivo que se actualice con cada avance para analizar el proyecto más fácil. `docs/PROGRESO.md` es un historial técnico que solo crece; `docs/ESTADO.md` se reescribe en cada tarea, en palabras sencillas, y es parte de "una tarea está terminada cuando". Si no coincide con `docs/PLAN.md`, manda el plan.

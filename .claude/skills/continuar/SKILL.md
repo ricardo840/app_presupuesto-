@@ -43,8 +43,9 @@ En los dos casos:
 1. `git add` de lo que corresponde a la tarea y `git commit -m "<ID>: <qué se hizo>"`.
 2. Marca la casilla en `docs/PLAN.md`.
 3. Agrega una entrada a `docs/PROGRESO.md` con el formato que está al inicio de ese archivo.
-4. Haz commit de esos dos archivos junto con la tarea o inmediatamente después.
-5. `git push origin main`. Si falla por red, anótalo en el progreso y sigue; se sube con el siguiente commit.
+4. Pon al día `docs/ESTADO.md` como indica su última sección: se reescribe, no se acumula.
+5. Haz commit de esos tres archivos junto con la tarea o inmediatamente después.
+6. `git push origin main`. Si falla por red, anótalo en el progreso y sigue; se sube con el siguiente commit.
 
 ## 5. Sigue
 

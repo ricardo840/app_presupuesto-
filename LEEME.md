@@ -25,6 +25,7 @@ docs/
   DIRECCION.md            cómo Opus dirige y delega a modelos más económicos
   GLOSARIO.md             palabras del oficio y su nombre en el código
   PENDIENTES_LINO.md      lo que solo tú decides (con valores por defecto)
+  ESTADO.md               cómo va el proyecto hoy, en una página
   PROGRESO.md             bitácora que escribe la IA
   DECISIONES.md           qué se decidió y por qué
 test/fixtures/            entradas y resultados esperados ("dorados") del motor
@@ -77,7 +78,7 @@ Dos hábitos que ahorran: abre una sesión nueva al terminar cada bloque de trab
 
 ## Tu parte mientras avanza
 
-- **Para saber cómo va**: escribe `/estado`, o lee el final de `docs/PROGRESO.md`.
+- **Para saber cómo va**: abre `docs/ESTADO.md` (una página, siempre al día) o escribe `/estado`. El historial completo está en `docs/PROGRESO.md`.
 - **Al cerrar cada fase** la IA deja en `docs/PROGRESO.md` una lista "Para probar en el teléfono". Pruébala. La IA no puede usar el micrófono, la cámara ni compartir por WhatsApp; eso solo lo puedes comprobar tú.
 - **Si algo está mal**, escríbelo en "Correcciones de Lino" de `docs/PENDIENTES_LINO.md`. Es lo primero que atiende en la siguiente sesión.
 - **Si se equivoca dos veces en lo mismo**, agrégalo como regla en `AGENTS.md` o en el archivo de `.claude/rules/` que corresponda. Las reglas concretas funcionan mejor que las generales.
