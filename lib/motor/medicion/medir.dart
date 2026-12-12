@@ -2,10 +2,13 @@
 /// cantidades que ven las recetas (`docs/MOTOR_MEDICION.md` §6).
 library;
 
+import 'package:collection/collection.dart';
+
 import '../catalogo/articulo.dart';
 import '../catalogo/catalogo.dart';
 import '../catalogo/derivados.dart';
 import '../error_motor.dart';
+import '../lectura_json.dart';
 import '../numeros.dart';
 import 'cortes.dart';
 import 'modelo.dart';
@@ -20,6 +23,19 @@ class LineaDespiece {
     required this.corte,
   });
 
+  /// Lee lo que escribe [toJson]. [base] es la ruta de este objeto, para los
+  /// errores de lectura.
+  factory LineaDespiece.fromJson(
+    Map<String, Object?> json, [
+    String base = '',
+  ]) => LineaDespiece(
+    grupo: textoJson(json, 'grupo', base),
+    articulo: textoJson(json, 'articulo', base),
+    largo: realJson(json, 'largo', base),
+    cantidad: enteroJson(json, 'cantidad', base),
+    corte: enumJson(TipoCorte.values, json, 'corte', base),
+  );
+
   final String grupo;
   final String articulo;
 
@@ -27,6 +43,18 @@ class LineaDespiece {
   final double largo;
   final int cantidad;
   final TipoCorte corte;
+
+  @override
+  bool operator ==(Object other) =>
+      other is LineaDespiece &&
+      grupo == other.grupo &&
+      articulo == other.articulo &&
+      largo == other.largo &&
+      cantidad == other.cantidad &&
+      corte == other.corte;
+
+  @override
+  int get hashCode => Object.hash(grupo, articulo, largo, cantidad, corte);
 
   Map<String, Object?> toJson() => {
     'grupo': grupo,
@@ -51,6 +79,24 @@ class MedicionArticulo {
     required this.costoCompra,
     required this.costoUsado,
   });
+
+  /// Lee lo que escribe [toJson]. [base] es la ruta de este objeto, para los
+  /// errores de lectura.
+  factory MedicionArticulo.fromJson(
+    Map<String, Object?> json, [
+    String base = '',
+  ]) => MedicionArticulo(
+    tipo: enumJson(TipoArticulo.values, json, 'tipo', base),
+    piezas: enteroJson(json, 'piezas', base),
+    metros: realJson(json, 'metros', base),
+    kg: realJson(json, 'kg', base),
+    tramos: enteroJson(json, 'tramos', base),
+    m2: realJson(json, 'm2', base),
+    hojas: enteroJson(json, 'hojas', base),
+    cantidad: enteroJson(json, 'cantidad', base),
+    costoCompra: realJson(json, 'costo_compra', base),
+    costoUsado: realJson(json, 'costo_usado', base),
+  );
 
   final TipoArticulo tipo;
 
@@ -93,6 +139,34 @@ class MedicionArticulo {
     'costo_compra': costoCompra,
     'costo_usado': costoUsado,
   };
+
+  @override
+  bool operator ==(Object other) =>
+      other is MedicionArticulo &&
+      tipo == other.tipo &&
+      piezas == other.piezas &&
+      metros == other.metros &&
+      kg == other.kg &&
+      tramos == other.tramos &&
+      m2 == other.m2 &&
+      hojas == other.hojas &&
+      cantidad == other.cantidad &&
+      costoCompra == other.costoCompra &&
+      costoUsado == other.costoUsado;
+
+  @override
+  int get hashCode => Object.hash(
+    tipo,
+    piezas,
+    metros,
+    kg,
+    tramos,
+    m2,
+    hojas,
+    cantidad,
+    costoCompra,
+    costoUsado,
+  );
 }
 
 /// Resultado de [medir].
@@ -111,6 +185,41 @@ class Medicion {
        cantidades = Map.unmodifiable(cantidades),
        advertencias = List.unmodifiable(advertencias);
 
+  /// Lee lo que escribe [toJson]. [base] es la ruta de este objeto, para los
+  /// errores de lectura.
+  factory Medicion.fromJson(Map<String, Object?> json, [String base = '']) {
+    Map<String, T> mapaDe<T>(
+      String k,
+      T Function(Object? valor, String ruta) f,
+    ) {
+      final ruta = rutaJson(base, k);
+      return {
+        for (final e in mapaJson(json[k], ruta).entries)
+          e.key: f(e.value, rutaJson(ruta, e.key)),
+      };
+    }
+
+    return Medicion(
+      despiece: listaDeMapas(json, 'despiece', base, LineaDespiece.fromJson),
+      cortes: mapaDe(
+        'cortes',
+        (v, ruta) => PlanCortes.fromJson(mapaJson(v, ruta), ruta),
+      ),
+      porArticulo: mapaDe(
+        'por_articulo',
+        (v, ruta) => MedicionArticulo.fromJson(mapaJson(v, ruta), ruta),
+      ),
+      uniones: mapaDe('uniones', enteroValor),
+      cantidades: mapaDe('cantidades', realValor),
+      advertencias: listaDeMapas(
+        json,
+        'advertencias',
+        base,
+        Advertencia.fromJson,
+      ),
+    );
+  }
+
   final List<LineaDespiece> despiece;
 
   /// Plan de cortes por clave de perfil.
@@ -124,15 +233,7 @@ class Medicion {
 
   Map<String, Object?> toJson() => {
     'despiece': [for (final l in despiece) l.toJson()],
-    'cortes': {
-      for (final e in cortes.entries)
-        e.key: {
-          'tramos': e.value.tramos,
-          'barras': [for (final b in e.value.barras) List<double>.of(b)],
-          'sobrantes_mm': List<double>.of(e.value.sobrantesMm),
-          'empalmes': e.value.empalmes,
-        },
-    },
+    'cortes': {for (final e in cortes.entries) e.key: e.value.toJson()},
     'por_articulo': {
       for (final e in porArticulo.entries) e.key: e.value.toJson(),
     },
@@ -140,6 +241,28 @@ class Medicion {
     'cantidades': Map<String, double>.of(cantidades),
     'advertencias': [for (final a in advertencias) a.toJson()],
   };
+
+  static const _igualdad = DeepCollectionEquality();
+
+  @override
+  bool operator ==(Object other) =>
+      other is Medicion &&
+      _igualdad.equals(despiece, other.despiece) &&
+      _igualdad.equals(cortes, other.cortes) &&
+      _igualdad.equals(porArticulo, other.porArticulo) &&
+      _igualdad.equals(uniones, other.uniones) &&
+      _igualdad.equals(cantidades, other.cantidades) &&
+      _igualdad.equals(advertencias, other.advertencias);
+
+  @override
+  int get hashCode => Object.hash(
+    _igualdad.hash(despiece),
+    _igualdad.hash(cortes),
+    _igualdad.hash(porArticulo),
+    _igualdad.hash(uniones),
+    _igualdad.hash(cantidades),
+    _igualdad.hash(advertencias),
+  );
 }
 
 bool _cabeEnHoja(double ancho, double alto, ({double ancho, double largo}) h) {

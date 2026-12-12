@@ -103,7 +103,10 @@ void main() {
         'advertencias',
       ]) {
         test('$nombre: $campo', () {
-          expect(json[campo], coincideJson(esperado[campo], tolerancia: tol));
+          expect(
+            comoDorado(campo, json[campo]),
+            coincideJson(esperado[campo], tolerancia: tol),
+          );
         });
       }
     }

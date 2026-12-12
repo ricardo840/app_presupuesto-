@@ -4,6 +4,7 @@ library;
 
 import 'package:collection/collection.dart';
 
+import '../lectura_json.dart';
 import '../numeros.dart';
 
 /// Resultado de cortar un perfil: barras a comprar y qué va en cada una.
@@ -38,6 +39,30 @@ class PlanCortes {
 
   /// Uniones necesarias por piezas más largas que el tramo.
   final int empalmes;
+
+  /// Lee lo que escribe [toJson]. [base] es la ruta de este objeto, para los
+  /// errores de lectura.
+  factory PlanCortes.fromJson(Map<String, Object?> json, [String base = '']) {
+    final rutaBarras = rutaJson(base, 'barras');
+    final rutaSobrantes = rutaJson(base, 'sobrantes_mm');
+    List<double> largos(Object? v, String ruta) {
+      final l = listaJson(v, ruta);
+      return [for (var i = 0; i < l.length; i++) realValor(l[i], '$ruta[$i]')];
+    }
+
+    final barras = listaJson(json['barras'], rutaBarras);
+    return PlanCortes(
+      tramos: enteroJson(json, 'tramos', base),
+      barras: [
+        for (var i = 0; i < barras.length; i++)
+          largos(barras[i], '$rutaBarras[$i]'),
+      ],
+      sobrantesMm: largos(json['sobrantes_mm'], rutaSobrantes),
+      segmentos: enteroJson(json, 'segmentos', base),
+      cortes: enteroJson(json, 'cortes', base),
+      empalmes: enteroJson(json, 'empalmes', base),
+    );
+  }
 
   static const _igualdad = DeepCollectionEquality();
 

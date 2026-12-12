@@ -114,3 +114,19 @@ class _CoincideJson extends Matcher {
     bool verbose,
   ) => mismatchDescription.add(matchState['diferencia'].toString());
 }
+
+/// Deja un campo de `Medicion.toJson` con las claves que traen los dorados.
+///
+/// Cada plan de `cortes` escribe también `segmentos` y `cortes`, para poder
+/// leerse de regreso; el oráculo no los escribe dentro de la medición. Lo demás
+/// pasa igual, así que una clave que falte o sobre se sigue notando.
+Object? comoDorado(String campo, Object? valor) {
+  if (campo != 'cortes') return valor;
+  return {
+    for (final e in (valor! as Map<String, Object?>).entries)
+      e.key: {
+        for (final c in (e.value! as Map<String, Object?>).entries)
+          if (c.key != 'segmentos' && c.key != 'cortes') c.key: c.value,
+      },
+  };
+}

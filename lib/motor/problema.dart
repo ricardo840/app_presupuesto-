@@ -3,6 +3,8 @@ library;
 
 import 'package:collection/collection.dart';
 
+import 'lectura_json.dart';
+
 /// Un error impide calcular; una advertencia solo avisa.
 enum Gravedad { error, advertencia }
 
@@ -19,6 +21,29 @@ class Problema {
     this.posicion,
     this.datos = const {},
   });
+
+  /// Lee lo que escribe [toJson]. [base] es la ruta de este objeto, para los
+  /// errores de lectura (`resultado_invalido`).
+  factory Problema.fromJson(Map<String, Object?> json, [String base = '']) {
+    final datos = json['datos'] == null
+        ? const <String, Object>{}
+        : {
+            for (final e in mapaCampo(json, 'datos', base).entries)
+              e.key: valorJson(
+                e.value,
+                rutaJson(rutaJson(base, 'datos'), e.key),
+              ),
+          };
+    return Problema(
+      textoJson(json, 'codigo', base),
+      gravedad: enumJson(Gravedad.values, json, 'gravedad', base),
+      parametro: textoJsonOpc(json, 'parametro', base),
+      detalle: textoJsonOpc(json, 'detalle', base),
+      lugar: textoJsonOpc(json, 'lugar', base),
+      posicion: enteroJsonOpc(json, 'posicion', base),
+      datos: datos,
+    );
+  }
 
   /// Código estable, por ejemplo `fuera_de_rango`.
   final String codigo;

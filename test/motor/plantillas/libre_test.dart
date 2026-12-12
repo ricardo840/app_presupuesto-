@@ -52,7 +52,7 @@ void main() {
         'cantidades',
         'advertencias',
       ]) {
-        expect(m[k], coincideJson(esperado[k]), reason: k);
+        expect(comoDorado(k, m[k]), coincideJson(esperado[k]), reason: k);
       }
       expect(
         (m['advertencias']! as List).single,

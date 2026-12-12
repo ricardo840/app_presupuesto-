@@ -87,7 +87,7 @@ Cada `Problema` dice dónde está: `parametro` si es una medida o un material de
 
 Hasta dónde llega cuando algo falla: si la plantilla no se puede generar, solo hay `problemas`; si falla la medición, hay además `modelo`; si falla la receta, hay `modelo` y `medicion`, para que el plano y la lista de corte se sigan viendo.
 
-`EntradaPresupuesto` se escribe y se lee como el `entrada` de la instantánea (`docs/MODELO_DE_DATOS.md` §4), y `ResultadoPresupuesto.toJson` como su `resultado`. Una entrada mal formada da `entrada_invalida` al leerla, con la ruta en `detalle`.
+`EntradaPresupuesto` se escribe y se lee como el `entrada` de la instantánea (`docs/MODELO_DE_DATOS.md` §4), y `ResultadoPresupuesto` como su `resultado`; leerlo no recalcula nada. Una entrada mal formada da `entrada_invalida` al leerla y un resultado mal formado, `resultado_invalido` (o `evaluacion_invalida`), con la ruta en `detalle`.
 
 ## 4. Estado y navegación
 

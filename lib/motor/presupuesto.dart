@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
 
 import 'catalogo/catalogo.dart';
 import 'error_motor.dart';
+import 'lectura_json.dart';
 import 'medicion/medir.dart';
 import 'medicion/modelo.dart';
 import 'plantillas/registro.dart';
@@ -202,6 +203,34 @@ class ResultadoPresupuesto {
   final Medicion? medicion;
   final Evaluacion? evaluacion;
 
+  /// Lee un resultado escrito con [toJson], sin recalcular. Un dato mal
+  /// formado da `resultado_invalido` con su ruta en `detalle`; la evaluación
+  /// da `evaluacion_invalida`.
+  factory ResultadoPresupuesto.fromJson(Map<String, Object?> json) {
+    final lista = listaJson(json['problemas'], 'problemas');
+    final modelo = json['modelo'];
+    final medicion = json['medicion'];
+    final evaluacion = json['evaluacion'];
+    return ResultadoPresupuesto(
+      problemas: [
+        for (var i = 0; i < lista.length; i++)
+          Problema.fromJson(
+            mapaJson(lista[i], 'problemas[$i]'),
+            'problemas[$i]',
+          ),
+      ],
+      modelo: modelo == null
+          ? null
+          : ModeloPiezas.fromJson(mapaJson(modelo, 'modelo'), 'modelo'),
+      medicion: medicion == null
+          ? null
+          : Medicion.fromJson(mapaJson(medicion, 'medicion'), 'medicion'),
+      evaluacion: evaluacion == null
+          ? null
+          : Evaluacion.fromJson(mapaJson(evaluacion, 'evaluacion')),
+    );
+  }
+
   bool get hayErrores => problemas.any((p) => p.esError);
 
   Map<String, Object?> toJson() => {
@@ -210,6 +239,18 @@ class ResultadoPresupuesto {
     'medicion': medicion?.toJson(),
     'evaluacion': evaluacion?.toJson(),
   };
+
+  @override
+  bool operator ==(Object other) =>
+      other is ResultadoPresupuesto &&
+      _igualdad.equals(problemas, other.problemas) &&
+      other.modelo == modelo &&
+      other.medicion == medicion &&
+      other.evaluacion == evaluacion;
+
+  @override
+  int get hashCode =>
+      Object.hash(_igualdad.hash(problemas), modelo, medicion, evaluacion);
 }
 
 Problema _deError(ErrorMotor e) => Problema(

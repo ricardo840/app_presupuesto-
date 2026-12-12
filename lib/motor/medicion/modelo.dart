@@ -4,18 +4,21 @@ library;
 
 import 'package:collection/collection.dart';
 
+import '../lectura_json.dart';
+
 const DeepCollectionEquality _igualdad = DeepCollectionEquality();
 
 /// Punto en el espacio, en mm. En JSON es `[x, y, z]`.
 typedef Punto3 = ({double x, double y, double z});
 
-Punto3? _punto(Object? json) {
+Punto3? _punto(Object? json, String ruta) {
   if (json == null) return null;
-  final l = json as List<Object?>;
+  final l = listaJson(json, ruta);
+  if (l.length < 3) jsonInvalido(ruta);
   return (
-    x: (l[0]! as num).toDouble(),
-    y: (l[1]! as num).toDouble(),
-    z: (l[2]! as num).toDouble(),
+    x: realValor(l[0], '$ruta[0]'),
+    y: realValor(l[1], '$ruta[1]'),
+    z: realValor(l[2], '$ruta[2]'),
   );
 }
 
@@ -44,17 +47,19 @@ class Pieza {
     this.hoja,
   });
 
-  factory Pieza.fromJson(Map<String, Object?> json) => Pieza(
-    id: json['id']! as String,
-    grupo: json['grupo']! as String,
-    articulo: json['articulo']! as String,
-    largo: (json['largo']! as num).toDouble(),
-    cantidad: (json['cantidad']! as num).toInt(),
-    corte: TipoCorte.values.byName(json['corte']! as String),
-    p0: _punto(json['p0']),
-    p1: _punto(json['p1']),
-    hoja: (json['hoja'] as num?)?.toInt(),
-  );
+  /// [base] es la ruta de este objeto, para los errores de lectura.
+  factory Pieza.fromJson(Map<String, Object?> json, [String base = '']) =>
+      Pieza(
+        id: textoJson(json, 'id', base),
+        grupo: textoJson(json, 'grupo', base),
+        articulo: textoJson(json, 'articulo', base),
+        largo: realJson(json, 'largo', base),
+        cantidad: enteroJson(json, 'cantidad', base),
+        corte: enumJson(TipoCorte.values, json, 'corte', base),
+        p0: _punto(json['p0'], rutaJson(base, 'p0')),
+        p1: _punto(json['p1'], rutaJson(base, 'p1')),
+        hoja: enteroJsonOpc(json, 'hoja', base),
+      );
 
   final String id;
   final String grupo;
@@ -115,16 +120,18 @@ class Panel {
     this.hoja,
   });
 
-  factory Panel.fromJson(Map<String, Object?> json) => Panel(
-    id: json['id']! as String,
-    grupo: json['grupo']! as String,
-    articulo: json['articulo']! as String,
-    ancho: (json['ancho']! as num).toDouble(),
-    alto: (json['alto']! as num).toDouble(),
-    cantidad: (json['cantidad']! as num).toInt(),
-    origen: _punto(json['origen']),
-    hoja: (json['hoja'] as num?)?.toInt(),
-  );
+  /// [base] es la ruta de este objeto, para los errores de lectura.
+  factory Panel.fromJson(Map<String, Object?> json, [String base = '']) =>
+      Panel(
+        id: textoJson(json, 'id', base),
+        grupo: textoJson(json, 'grupo', base),
+        articulo: textoJson(json, 'articulo', base),
+        ancho: realJson(json, 'ancho', base),
+        alto: realJson(json, 'alto', base),
+        cantidad: enteroJson(json, 'cantidad', base),
+        origen: _punto(json['origen'], rutaJson(base, 'origen')),
+        hoja: enteroJsonOpc(json, 'hoja', base),
+      );
 
   final String id;
   final String grupo;
@@ -172,10 +179,12 @@ class Panel {
 class Herraje {
   const Herraje({required this.articulo, required this.cantidad});
 
-  factory Herraje.fromJson(Map<String, Object?> json) => Herraje(
-    articulo: json['articulo']! as String,
-    cantidad: (json['cantidad']! as num).toInt(),
-  );
+  /// [base] es la ruta de este objeto, para los errores de lectura.
+  factory Herraje.fromJson(Map<String, Object?> json, [String base = '']) =>
+      Herraje(
+        articulo: textoJson(json, 'articulo', base),
+        cantidad: enteroJson(json, 'cantidad', base),
+      );
 
   final String articulo;
   final int cantidad;
@@ -198,12 +207,16 @@ class Advertencia {
     : datos = Map.unmodifiable(datos);
 
   /// JSON plano: `{"codigo": ..., ...datos}`.
-  factory Advertencia.fromJson(Map<String, Object?> json) {
+  ///
+  /// [base] es la ruta de este objeto, para los errores de lectura.
+  factory Advertencia.fromJson(Map<String, Object?> json, [String base = '']) {
     final datos = <String, Object>{};
     for (final e in json.entries) {
-      if (e.key != 'codigo') datos[e.key] = e.value!;
+      if (e.key != 'codigo') {
+        datos[e.key] = valorJson(e.value, rutaJson(base, e.key));
+      }
     }
-    return Advertencia(codigo: json['codigo']! as String, datos: datos);
+    return Advertencia(codigo: textoJson(json, 'codigo', base), datos: datos);
   }
 
   final String codigo;
@@ -248,32 +261,34 @@ class ModeloPiezas {
        }),
        advertencias = List.unmodifiable(advertencias);
 
-  factory ModeloPiezas.fromJson(Map<String, Object?> json) {
-    final caja = json['caja']! as Map<String, Object?>;
-    List<T> lista<T>(String k, T Function(Map<String, Object?>) f) => [
-      for (final e in json[k]! as List<Object?>) f(e! as Map<String, Object?>),
-    ];
-    Map<String, int> conteos(String k) => {
-      for (final e in (json[k]! as Map<String, Object?>).entries)
-        e.key: (e.value! as num).toInt(),
-    };
+  /// [base] es la ruta de este objeto, para los errores de lectura.
+  factory ModeloPiezas.fromJson(Map<String, Object?> json, [String base = '']) {
+    final caja = mapaCampo(json, 'caja', base);
+    final rutaCaja = rutaJson(base, 'caja');
+    final detalle = mapaCampo(json, 'detalle', base);
+    final rutaDetalle = rutaJson(base, 'detalle');
     return ModeloPiezas(
-      plantilla: json['plantilla']! as String,
+      plantilla: textoJson(json, 'plantilla', base),
       caja: (
-        ancho: (caja['ancho']! as num).toDouble(),
-        alto: (caja['alto']! as num).toDouble(),
+        ancho: realJson(caja, 'ancho', rutaCaja),
+        alto: realJson(caja, 'alto', rutaCaja),
       ),
-      numHojas: (json['num_hojas']! as num).toInt(),
-      piezas: lista('piezas', Pieza.fromJson),
-      paneles: lista('paneles', Panel.fromJson),
-      herrajes: lista('herrajes', Herraje.fromJson),
-      uniones: conteos('uniones'),
-      extras: conteos('extras'),
+      numHojas: enteroJson(json, 'num_hojas', base),
+      piezas: listaDeMapas(json, 'piezas', base, Pieza.fromJson),
+      paneles: listaDeMapas(json, 'paneles', base, Panel.fromJson),
+      herrajes: listaDeMapas(json, 'herrajes', base, Herraje.fromJson),
+      uniones: conteosJson(json, 'uniones', base),
+      extras: conteosJson(json, 'extras', base),
       detalle: {
-        for (final e in (json['detalle']! as Map<String, Object?>).entries)
-          e.key: e.value!,
+        for (final e in detalle.entries)
+          e.key: valorJson(e.value, rutaJson(rutaDetalle, e.key)),
       },
-      advertencias: lista('advertencias', Advertencia.fromJson),
+      advertencias: listaDeMapas(
+        json,
+        'advertencias',
+        base,
+        Advertencia.fromJson,
+      ),
     );
   }
 

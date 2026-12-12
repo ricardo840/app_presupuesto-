@@ -142,7 +142,11 @@ void main() {
           'cantidades',
           'advertencias',
         ]) {
-          expect(med[k], coincideJson(trabajo[k]), reason: '$razon/$k');
+          expect(
+            comoDorado(k, med[k]),
+            coincideJson(trabajo[k]),
+            reason: '$razon/$k',
+          );
         }
 
         final ev = r.evaluacion!;
