@@ -31,6 +31,7 @@
       "redondeo_total": { "modo": "cercano", "multiplo": 10 },
       "conceptos": [
         { "clave": "trabajo", "nombre": "Trabajo de herrería", "categoria": "global", "formula": "area_m2 * si(tipo == \"porton_abatible\", tarifa_m2_porton, tarifa_m2_reja)" },
+        { "clave": "motor", "nombre": "Motor", "categoria": "extra", "formula": "precio_motor", "condicion": "lleva_motor" },
         { "clave": "instalacion", "nombre": "Instalación", "categoria": "extra", "formula": "instalacion_base", "condicion": "con_instalacion" }
       ]
     },
@@ -58,8 +59,14 @@
       "conceptos": [
         { "clave": "material", "nombre": "Material", "categoria": "material", "formula": "costo_material_compra" },
         { "clave": "trabajo", "nombre": "Mano de obra y utilidad", "categoria": "global", "formula": "material * (factor_material - 1)" },
+        { "clave": "motor", "nombre": "Motor", "categoria": "extra", "formula": "precio_motor", "condicion": "lleva_motor" },
         { "clave": "instalacion", "nombre": "Instalación", "categoria": "extra", "formula": "instalacion_base", "condicion": "con_instalacion" }
       ]
     }
-  ]
+  ],
+  "por_plantilla": {
+    "reja_ventana": "despiece",
+    "porton_abatible": "despiece",
+    "libre": "despiece"
+  }
 }

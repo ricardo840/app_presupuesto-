@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "nota": "Espesores nominales por calibre de EJEMPLO (semilla editable; el real puede ser más delgado).",
+  "calibres": {
+    "10": 3.429,
+    "11": 3.048,
+    "12": 2.667,
+    "13": 2.286,
+    "14": 1.905,
+    "16": 1.524,
+    "18": 1.219,
+    "20": 0.914,
+    "22": 0.762,
+    "24": 0.61
+  }
+}

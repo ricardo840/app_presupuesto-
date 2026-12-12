@@ -1,0 +1,720 @@
+{
+  "version": 1,
+  "nota": "Catálogo de EJEMPLO. Las medidas son reales (pulgadas pasadas a mm), pero los precios son de ejemplo: no son precios reales ni se deben mostrar como tales. El herrero los reemplaza con los suyos.",
+  "constantes": {
+    "densidad_kg_m3": 7850,
+    "kerf_mm": 3,
+    "desperdicio_lamina": 0.1
+  },
+  "articulos": [
+    {
+      "clave": "angulo-3-4x1-8",
+      "nombre": "Ángulo 3/4\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 19.05,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 220
+    },
+    {
+      "clave": "angulo-1x1-8",
+      "nombre": "Ángulo 1\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 25.4,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 300
+    },
+    {
+      "clave": "angulo-1-1-4x1-8",
+      "nombre": "Ángulo 1 1/4\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 31.75,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 380
+    },
+    {
+      "clave": "angulo-1-1-2x1-8",
+      "nombre": "Ángulo 1 1/2\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 38.1,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 460
+    },
+    {
+      "clave": "angulo-2x1-8",
+      "nombre": "Ángulo 2\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 50.8,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 620
+    },
+    {
+      "clave": "angulo-1-1-2x3-16",
+      "nombre": "Ángulo 1 1/2\" x 3/16\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 38.1,
+        "e": 4.7625
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 670
+    },
+    {
+      "clave": "angulo-2x3-16",
+      "nombre": "Ángulo 2\" x 3/16\"",
+      "tipo": "perfil",
+      "familia": "angulo",
+      "geometria": {
+        "a": 50.8,
+        "e": 4.7625
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 910
+    },
+    {
+      "clave": "solera-1-2x1-8",
+      "nombre": "Solera 1/2\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 12.7,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 80
+    },
+    {
+      "clave": "solera-3-4x1-8",
+      "nombre": "Solera 3/4\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 19.05,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 120
+    },
+    {
+      "clave": "solera-1x1-8",
+      "nombre": "Solera 1\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 25.4,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 160
+    },
+    {
+      "clave": "solera-1-1-4x1-8",
+      "nombre": "Solera 1 1/4\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 31.75,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 200
+    },
+    {
+      "clave": "solera-1-1-2x1-8",
+      "nombre": "Solera 1 1/2\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 38.1,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 240
+    },
+    {
+      "clave": "solera-2x1-8",
+      "nombre": "Solera 2\" x 1/8\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 50.8,
+        "e": 3.175
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 320
+    },
+    {
+      "clave": "solera-1x1-4",
+      "nombre": "Solera 1\" x 1/4\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 25.4,
+        "e": 6.35
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 320
+    },
+    {
+      "clave": "solera-2x1-4",
+      "nombre": "Solera 2\" x 1/4\"",
+      "tipo": "perfil",
+      "familia": "solera",
+      "geometria": {
+        "a": 50.8,
+        "e": 6.35
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 640
+    },
+    {
+      "clave": "cuadrado-3-8",
+      "nombre": "Cuadrado macizo 3/8\"",
+      "tipo": "perfil",
+      "familia": "cuadrado",
+      "geometria": {
+        "a": 9.525
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 180
+    },
+    {
+      "clave": "cuadrado-1-2",
+      "nombre": "Cuadrado macizo 1/2\"",
+      "tipo": "perfil",
+      "familia": "cuadrado",
+      "geometria": {
+        "a": 12.7
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 320
+    },
+    {
+      "clave": "cuadrado-5-8",
+      "nombre": "Cuadrado macizo 5/8\"",
+      "tipo": "perfil",
+      "familia": "cuadrado",
+      "geometria": {
+        "a": 15.875
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 500
+    },
+    {
+      "clave": "redondo-3-8",
+      "nombre": "Redondo macizo 3/8\"",
+      "tipo": "perfil",
+      "familia": "redondo",
+      "geometria": {
+        "d": 9.525
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 140
+    },
+    {
+      "clave": "redondo-1-2",
+      "nombre": "Redondo macizo 1/2\"",
+      "tipo": "perfil",
+      "familia": "redondo",
+      "geometria": {
+        "d": 12.7
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 250
+    },
+    {
+      "clave": "redondo-5-8",
+      "nombre": "Redondo macizo 5/8\"",
+      "tipo": "perfil",
+      "familia": "redondo",
+      "geometria": {
+        "d": 15.875
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 390
+    },
+    {
+      "clave": "ptr-1x1-c14",
+      "nombre": "PTR 1\" x 1\" cal. 14",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 25.4,
+        "b": 25.4,
+        "e": 1.905
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 350
+    },
+    {
+      "clave": "ptr-1-1-2x1-1-2-c14",
+      "nombre": "PTR 1 1/2\" x 1 1/2\" cal. 14",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 38.1,
+        "b": 38.1,
+        "e": 1.905
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 550
+    },
+    {
+      "clave": "ptr-2x2-c14",
+      "nombre": "PTR 2\" x 2\" cal. 14",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 50.8,
+        "b": 50.8,
+        "e": 1.905
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 740
+    },
+    {
+      "clave": "ptr-2x2-c11",
+      "nombre": "PTR 2\" x 2\" cal. 11",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 50.8,
+        "b": 50.8,
+        "e": 3.048
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 1150
+    },
+    {
+      "clave": "ptr-3x3-c11",
+      "nombre": "PTR 3\" x 3\" cal. 11",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 76.2,
+        "b": 76.2,
+        "e": 3.048
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 1760
+    },
+    {
+      "clave": "ptr-4x4-c11",
+      "nombre": "PTR 4\" x 4\" cal. 11",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 101.6,
+        "b": 101.6,
+        "e": 3.048
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 2380
+    },
+    {
+      "clave": "ptr-2x1-c14",
+      "nombre": "PTR 2\" x 1\" cal. 14",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 50.8,
+        "b": 25.4,
+        "e": 1.905
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 550
+    },
+    {
+      "clave": "ptr-3x2-c14",
+      "nombre": "PTR 3\" x 2\" cal. 14",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 76.2,
+        "b": 50.8,
+        "e": 1.905
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 930
+    },
+    {
+      "clave": "ptr-4x2-c14",
+      "nombre": "PTR 4\" x 2\" cal. 14",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 101.6,
+        "b": 50.8,
+        "e": 1.905
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 1120
+    },
+    {
+      "clave": "tubular-1-2x1-2-c18",
+      "nombre": "Tubular 1/2\" x 1/2\" cal. 18",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 12.7,
+        "b": 12.7,
+        "e": 1.219
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 110
+    },
+    {
+      "clave": "tubular-3-4x3-4-c18",
+      "nombre": "Tubular 3/4\" x 3/4\" cal. 18",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 19.05,
+        "b": 19.05,
+        "e": 1.219
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 170
+    },
+    {
+      "clave": "tubular-1x1-c18",
+      "nombre": "Tubular 1\" x 1\" cal. 18",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 25.4,
+        "b": 25.4,
+        "e": 1.219
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 230
+    },
+    {
+      "clave": "tubular-1-1-2x1-1-2-c18",
+      "nombre": "Tubular 1 1/2\" x 1 1/2\" cal. 18",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 38.1,
+        "b": 38.1,
+        "e": 1.219
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 360
+    },
+    {
+      "clave": "tubular-2x1-c18",
+      "nombre": "Tubular 2\" x 1\" cal. 18",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 50.8,
+        "b": 25.4,
+        "e": 1.219
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 360
+    },
+    {
+      "clave": "tubular-1x1-c20",
+      "nombre": "Tubular 1\" x 1\" cal. 20",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 25.4,
+        "b": 25.4,
+        "e": 0.914
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 180
+    },
+    {
+      "clave": "tubular-2x1-c20",
+      "nombre": "Tubular 2\" x 1\" cal. 20",
+      "tipo": "perfil",
+      "familia": "tubular",
+      "geometria": {
+        "a": 50.8,
+        "b": 25.4,
+        "e": 0.914
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 270
+    },
+    {
+      "clave": "tubo-1-c16",
+      "nombre": "Tubo redondo 1\" cal. 16",
+      "tipo": "perfil",
+      "familia": "tubo",
+      "geometria": {
+        "d": 25.4,
+        "e": 1.524
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 230
+    },
+    {
+      "clave": "tubo-1-1-2-c16",
+      "nombre": "Tubo redondo 1 1/2\" cal. 16",
+      "tipo": "perfil",
+      "familia": "tubo",
+      "geometria": {
+        "d": 38.1,
+        "e": 1.524
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 350
+    },
+    {
+      "clave": "tubo-2-c16",
+      "nombre": "Tubo redondo 2\" cal. 16",
+      "tipo": "perfil",
+      "familia": "tubo",
+      "geometria": {
+        "d": 50.8,
+        "e": 1.524
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 470
+    },
+    {
+      "clave": "tubo-1-c18",
+      "nombre": "Tubo redondo 1\" cal. 18",
+      "tipo": "perfil",
+      "familia": "tubo",
+      "geometria": {
+        "d": 25.4,
+        "e": 1.219
+      },
+      "unidad_compra": "tramo",
+      "largo_tramo_mm": 6000,
+      "precio": 180
+    },
+    {
+      "clave": "lamina-c14",
+      "nombre": "Lámina lisa cal. 14 (4' x 10')",
+      "tipo": "lamina",
+      "familia": "lamina",
+      "geometria": {
+        "e": 1.905
+      },
+      "unidad_compra": "hoja",
+      "hoja_mm": [
+        1219,
+        3048
+      ],
+      "precio": 2330
+    },
+    {
+      "clave": "lamina-c16",
+      "nombre": "Lámina lisa cal. 16 (4' x 10')",
+      "tipo": "lamina",
+      "familia": "lamina",
+      "geometria": {
+        "e": 1.524
+      },
+      "unidad_compra": "hoja",
+      "hoja_mm": [
+        1219,
+        3048
+      ],
+      "precio": 1870
+    },
+    {
+      "clave": "lamina-c18",
+      "nombre": "Lámina lisa cal. 18 (4' x 10')",
+      "tipo": "lamina",
+      "familia": "lamina",
+      "geometria": {
+        "e": 1.219
+      },
+      "unidad_compra": "hoja",
+      "hoja_mm": [
+        1219,
+        3048
+      ],
+      "precio": 1490
+    },
+    {
+      "clave": "lamina-c20",
+      "nombre": "Lámina lisa cal. 20 (4' x 10')",
+      "tipo": "lamina",
+      "familia": "lamina",
+      "geometria": {
+        "e": 0.914
+      },
+      "unidad_compra": "hoja",
+      "hoja_mm": [
+        1219,
+        3048
+      ],
+      "precio": 1120
+    },
+    {
+      "clave": "lamina-c22",
+      "nombre": "Lámina lisa cal. 22 (4' x 10')",
+      "tipo": "lamina",
+      "familia": "lamina",
+      "geometria": {
+        "e": 0.762
+      },
+      "unidad_compra": "hoja",
+      "hoja_mm": [
+        1219,
+        3048
+      ],
+      "precio": 930
+    },
+    {
+      "clave": "bisagra-tejuelo",
+      "nombre": "Bisagra de tejuelo",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 85
+    },
+    {
+      "clave": "bisagra-libro",
+      "nombre": "Bisagra de libro",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 120
+    },
+    {
+      "clave": "pasador-portacandado",
+      "nombre": "Pasador con portacandado",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 120
+    },
+    {
+      "clave": "picaporte-piso",
+      "nombre": "Picaporte de piso",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 95
+    },
+    {
+      "clave": "chapa-sobreponer",
+      "nombre": "Chapa de sobreponer",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 150
+    },
+    {
+      "clave": "jaladera",
+      "nombre": "Jaladera",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 180
+    },
+    {
+      "clave": "rodaja-porton-corredizo",
+      "nombre": "Rodaja para portón corredizo",
+      "tipo": "herraje",
+      "unidad_compra": "pieza",
+      "precio": 260
+    },
+    {
+      "clave": "soldadura-6013",
+      "nombre": "Soldadura 6013",
+      "tipo": "consumible",
+      "unidad_compra": "kg",
+      "precio": 180
+    },
+    {
+      "clave": "disco-corte",
+      "nombre": "Disco de corte",
+      "tipo": "consumible",
+      "unidad_compra": "pieza",
+      "precio": 25
+    },
+    {
+      "clave": "disco-desbaste",
+      "nombre": "Disco de desbaste",
+      "tipo": "consumible",
+      "unidad_compra": "pieza",
+      "precio": 35
+    },
+    {
+      "clave": "primario-anticorrosivo",
+      "nombre": "Primario anticorrosivo",
+      "tipo": "consumible",
+      "unidad_compra": "litro",
+      "precio": 150
+    },
+    {
+      "clave": "esmalte",
+      "nombre": "Esmalte",
+      "tipo": "consumible",
+      "unidad_compra": "litro",
+      "precio": 220
+    },
+    {
+      "clave": "thinner",
+      "nombre": "Thinner",
+      "tipo": "consumible",
+      "unidad_compra": "litro",
+      "precio": 90
+    }
+  ]
+}
