@@ -283,3 +283,10 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
 - Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 996 pruebas en verde (junto con F3-T3 y F3-T6); con catálogo, tarifas, campos y receta leídos de la base, la reja dorada da su precio al centavo; oráculo `ok`.
 - Decisiones: las reglas de guardado quedaron en `docs/MODELO_DE_DATOS.md` §2.1. Un artículo en uso se busca en las opciones, en los casos de calibración y en las fórmulas, analizándolas.
 - Sigue: F3-T3.
+
+## 2026-12-12 · F3-T3 · Proyectos y opciones
+
+- Hecho: `lib/datos/estados.dart` (estados y pasos válidos), `modelos/proyecto.dart`, y los repositorios de clientes y de proyectos con folio, opciones, fotos y horas. Lo programó el implementador; lo leyeron el director y el revisor. Tras la revisión se cerró lo que se podía tocar en un trabajo ya cerrado y los modelos quedaron inmodificables por dentro.
+- Verificación: la misma corrida de F3-T2 (996 pruebas). Las 36 combinaciones de estados: las 6 válidas funcionan y las otras 30 dan `transicion_invalida` sin cambiar nada; un proyecto nunca queda sin opciones.
+- Decisiones: el folio usa el año local y no se reutiliza; las reglas de trabajos cerrados están en `docs/MODELO_DE_DATOS.md` §2.1.
+- Sigue: F3-T4 (falta congelar; la lectura de resultados guardados ya está).

@@ -136,7 +136,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Catálogo con historial, tarifas, campos del trabajo, recetas con versiones, receta por plantilla y ajustes.
   *Hecho cuando:* cambiar un precio agrega una fila al historial; editar una receta crea la versión siguiente; un artículo usado se desactiva en lugar de borrarse; los nombres reservados o repetidos se rechazan.
 
-- [ ] **F3-T3 · Proyectos y opciones** · I +R
+- [x] **F3-T3 · Proyectos y opciones** · I +R
   Clientes, proyectos, opciones, fotos y horas. Folio consecutivo por año. Estados de §3.
   *Hecho cuando:* cada transición válida funciona y cada inválida da `transicion_invalida`; un proyecto siempre tiene al menos una opción.
 

@@ -3,19 +3,19 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-12
-**Última tarea terminada:** F3-T2 · Repositorios de configuración
-**Tarea siguiente:** F3-T3 · Proyectos y opciones
+**Última tarea terminada:** F3-T3 · Proyectos y opciones
+**Tarea siguiente:** F3-T4 · Instantáneas
 
 ## Avance
 
-**Fases completas: 3 de 13 · Tareas hechas: 24 de 82**
+**Fases completas: 3 de 13 · Tareas hechas: 25 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
 | 0 | El proyecto creado y con sus pruebas | 4 de 4 | Terminada |
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
-| 3 | Guardar todo en el teléfono y respaldarlo | 2 de 6 | **En curso** |
+| 3 | Guardar todo en el teléfono y respaldarlo | 3 de 6 | **En curso** |
 | 4 | Pantallas: ya se puede cotizar con la app | 0 de 11 | Pendiente |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
@@ -35,9 +35,9 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué sigue
 
-1. **F3-T3** · Guardar los trabajos y sus alternativas.
-2. **F3-T4** · Que un presupuesto enviado ya no cambie, aunque suban los precios.
-3. **F3-T5** · Que la app arranque con materiales, tarifas y formas de cobrar de ejemplo.
+1. **F3-T4** · Que un presupuesto enviado ya no cambie, aunque suban los precios.
+2. **F3-T5** · Que la app arranque con materiales, tarifas y formas de cobrar de ejemplo.
+3. **F3-T6** · Guardar todo en un archivo y poder recuperarlo.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -67,7 +67,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-12, con F3-T2: formato y análisis sin avisos, 996 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-12, con F3-T3: formato y análisis sin avisos, 996 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
