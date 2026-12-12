@@ -148,7 +148,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §7. Catálogo inicial con al menos 40 artículos comunes y sus geometrías correctas; calibres, tarifas y campos. Las recetas ya están en `assets/semillas/recetas.json` (F2-T8); falta cargarlas y atender P-12.
   *Hecho cuando:* una base vacía carga las semillas una sola vez; todo queda con `es_ejemplo`; el revisor comprobó las conversiones de pulgadas y calibres de una muestra.
 
-- [ ] **F3-T6 · Respaldo** · I +R
+- [x] **F3-T6 · Respaldo** · I +R
   §6.
   *Hecho cuando:* pasa la prueba de ida y vuelta con fotos; un respaldo más nuevo se rechaza con mensaje; las claves de servicios no aparecen en el archivo.
 

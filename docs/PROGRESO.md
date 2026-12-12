@@ -290,3 +290,12 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
 - Verificación: la misma corrida de F3-T2 (996 pruebas). Las 36 combinaciones de estados: las 6 válidas funcionan y las otras 30 dan `transicion_invalida` sin cambiar nada; un proyecto nunca queda sin opciones.
 - Decisiones: el folio usa el año local y no se reutiliza; las reglas de trabajos cerrados están en `docs/MODELO_DE_DATOS.md` §2.1.
 - Sigue: F3-T4 (falta congelar; la lectura de resultados guardados ya está).
+
+## 2026-12-12 · F3-T6 · Respaldo
+
+- Hecho: `lib/datos/respaldo/servicio_respaldo.dart`: exporta toda la base y las fotos a un zip, revisa un archivo antes de tocar nada e importa todo o nada, con un respaldo automático previo. `recuperar()` se llama al abrir la app y termina o deshace una importación interrumpida. Lo programó el implementador; lo leyeron el director y el revisor.
+- Verificación: la misma corrida de F3-T2 (996 pruebas). Ida y vuelta de las 13 tablas y las fotos, byte por byte; una falla y la muerte del proceso en cada uno de los 6 pasos de la importación dejan base y fotos de la misma época; un respaldo más nuevo, dañado o con rutas peligrosas se rechaza.
+- Decisiones: el revisor encontró que, si el teléfono mataba la app a la mitad de importar, podían quedar datos de una época y fotos de otra. Se resolvió con una marca escrita en la misma transacción (`docs/MODELO_DE_DATOS.md` §6). El director corrigió además que la marca no se quite mientras existan las fotos viejas. Las filas de ajustes que parecen un secreto no se exportan.
+- Sin verificar en dispositivo: exportar e importar en el teléfono, y elegir el archivo (llega con F4-T11).
+- Para revisar por Lino: nada. Un descuido de los agentes dejó dos procesos de prueba abiertos que bloqueaban las pruebas; se identificaron como propios y se cerraron.
+- Sigue: F3-T4.
