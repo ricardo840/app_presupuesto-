@@ -1,6 +1,8 @@
 /// Problemas que el motor devuelve en lugar de lanzar (`docs/ARQUITECTURA.md` §3).
 library;
 
+import 'package:collection/collection.dart';
+
 /// Un error impide calcular; una advertencia solo avisa.
 enum Gravedad { error, advertencia }
 
@@ -13,6 +15,9 @@ class Problema {
     this.gravedad = Gravedad.error,
     this.parametro,
     this.detalle,
+    this.lugar,
+    this.posicion,
+    this.datos = const {},
   });
 
   /// Código estable, por ejemplo `fuera_de_rango`.
@@ -25,6 +30,15 @@ class Problema {
   /// Dato técnico que ayuda a ubicarlo (una clave, un valor); no es para el usuario.
   final String? detalle;
 
+  /// Dónde está, dentro de la forma de cobrar: `conceptos[2].formula`.
+  final String? lugar;
+
+  /// Posición dentro de la fórmula, cuando aplica.
+  final int? posicion;
+
+  /// Datos de una advertencia de medición (textos o números).
+  final Map<String, Object> datos;
+
   bool get esError => gravedad == Gravedad.error;
 
   Map<String, Object?> toJson() => {
@@ -32,6 +46,9 @@ class Problema {
     'gravedad': gravedad.name,
     if (parametro != null) 'parametro': parametro,
     if (detalle != null) 'detalle': detalle,
+    if (lugar != null) 'lugar': lugar,
+    if (posicion != null) 'posicion': posicion,
+    if (datos.isNotEmpty) 'datos': datos,
   };
 
   @override
@@ -40,14 +57,28 @@ class Problema {
       codigo == other.codigo &&
       gravedad == other.gravedad &&
       parametro == other.parametro &&
-      detalle == other.detalle;
+      detalle == other.detalle &&
+      lugar == other.lugar &&
+      posicion == other.posicion &&
+      const DeepCollectionEquality().equals(datos, other.datos);
 
   @override
-  int get hashCode => Object.hash(codigo, gravedad, parametro, detalle);
+  int get hashCode => Object.hash(
+    codigo,
+    gravedad,
+    parametro,
+    detalle,
+    lugar,
+    posicion,
+    const DeepCollectionEquality().hash(datos),
+  );
 
   @override
   String toString() =>
       'Problema($codigo, ${gravedad.name}'
       '${parametro != null ? ', $parametro' : ''}'
-      '${detalle != null ? ', $detalle' : ''})';
+      '${detalle != null ? ', $detalle' : ''}'
+      '${lugar != null ? ', $lugar' : ''}'
+      '${posicion != null ? ', pos $posicion' : ''}'
+      '${datos.isNotEmpty ? ', $datos' : ''})';
 }

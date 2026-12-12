@@ -32,6 +32,8 @@ Constantes del motor (editables en Ajustes, con estos valores iniciales):
 | `kerf_mm` | 3 | material que se pierde en cada corte |
 | `desperdicio_lamina` | 0.10 | holgura al estimar hojas de lámina |
 
+Rangos aceptados: `densidad_kg_m3` de 1000 a 25 000, `kerf_mm` de 0 a 50 y `desperdicio_lamina` de 0 a 1 (es una fracción: 10 % es 0.10). Fuera de ellos `calcularPresupuesto` no calcula y da `constante_invalida`, con la clave en `detalle`.
+
 ## 2. Catálogo
 
 Un artículo tiene `clave` (única, minúsculas, con guiones: `ptr-2x2-c14`), `nombre`, `tipo`, `unidad_compra` y `precio`. Según el tipo lleva además:

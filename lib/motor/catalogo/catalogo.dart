@@ -33,6 +33,17 @@ class Constantes {
   /// Holgura (fracción) al estimar hojas de lámina.
   final double desperdicioLamina;
 
+  /// Clave de la primera constante fuera de su rango
+  /// (`docs/MOTOR_MEDICION.md` §1), o `null` si todas sirven.
+  String? get fueraDeRango {
+    // Con NaN las dos comparaciones son falsas: también queda fuera.
+    bool entre(double v, double min, double max) => v >= min && v <= max;
+    if (!entre(densidadKgM3, 1000, 25000)) return 'densidad_kg_m3';
+    if (!entre(kerfMm, 0, 50)) return 'kerf_mm';
+    if (!entre(desperdicioLamina, 0, 1)) return 'desperdicio_lamina';
+    return null;
+  }
+
   Map<String, Object?> toJson() => {
     'densidad_kg_m3': densidadKgM3,
     'kerf_mm': kerfMm,

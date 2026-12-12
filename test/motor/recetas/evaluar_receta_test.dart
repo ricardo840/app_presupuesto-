@@ -144,7 +144,7 @@ void main() {
 
     test('se recorren las evaluaciones, incluidas las de ajustes', () {
       final ids = [for (final (_, id, _) in todas) id];
-      expect(todas.length, greaterThanOrEqualTo(15));
+      expect(todas, hasLength(16));
       expect(ids, contains('despiece_iva_descuento'));
       expect(ids, contains('despiece_ajustes_manuales'));
     });

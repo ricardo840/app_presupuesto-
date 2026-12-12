@@ -63,7 +63,7 @@ motor ──▶ (nada)
 ## 3. La puerta de entrada del motor
 
 ```dart
-ResultadoPresupuesto calcularPresupuesto(EntradaPresupuesto entrada);
+ResultadoPresupuesto calcularPresupuesto(EntradaPresupuesto entrada, {RegistroPlantillas? plantillas}); // sin registro, el estándar
 ```
 
 | `EntradaPresupuesto` | |
@@ -82,6 +82,12 @@ ResultadoPresupuesto calcularPresupuesto(EntradaPresupuesto entrada);
 | `evaluacion` | líneas, agregados, total, rastro |
 
 Es una función pura y rápida: la interfaz la llama en cada cambio del formulario. Nunca lanza por un dato del usuario; los errores esperados regresan en `problemas` con su código.
+
+Cada `Problema` dice dónde está: `parametro` si es una medida o un material de la plantilla (`ancho`, `piezas[2].largo`), o `lugar` y `posicion` si es de la forma de cobrar (`conceptos[2].formula`, `docs/MOTOR_RECETAS.md` §5). Las advertencias de la medición también salen ahí, con sus `datos`.
+
+Hasta dónde llega cuando algo falla: si la plantilla no se puede generar, solo hay `problemas`; si falla la medición, hay además `modelo`; si falla la receta, hay `modelo` y `medicion`, para que el plano y la lista de corte se sigan viendo.
+
+`EntradaPresupuesto` se escribe y se lee como el `entrada` de la instantánea (`docs/MODELO_DE_DATOS.md` §4), y `ResultadoPresupuesto.toJson` como su `resultado`. Una entrada mal formada da `entrada_invalida` al leerla, con la ruta en `detalle`.
 
 ## 4. Estado y navegación
 

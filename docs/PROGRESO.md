@@ -204,7 +204,7 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 ## 2026-12-12 · F2-T4 · Evaluación de recetas
 
 - Hecho: `lib/motor/recetas/evaluar_receta.dart` (`evaluarReceta`: orden por dependencias, evaluación, agregados, redondeo del total) y `evaluacion.dart` (`Evaluacion`, `LineaEvaluada`, `Rastro`, con su JSON). El dinero se suma siempre en centavos enteros y cada línea guarda de dónde salió. Lo programó el implementador; el director leyó el código y el revisor lo comparó línea por línea con el oráculo. El revisor encontró que, con dos ciclos encadenados, el error nombraba conceptos de más: corregido por el director, con su prueba.
-- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 587 pruebas en verde; las 15 evaluaciones de los 5 trabajos dorados coinciden al centavo y pasa completo `dorados/casos_recetas_error.json`; oráculo `ok`.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 587 pruebas en verde; las 16 evaluaciones de los 5 trabajos dorados coinciden al centavo y pasa completo `dorados/casos_recetas_error.json`; oráculo `ok`.
 - Decisiones: se definió en `docs/MOTOR_RECETAS.md` §5 el JSON de la evaluación (dinero en centavos, claves terminadas en `centavos`), qué entra al rastro (solo lo que de verdad se consultó) y el límite de 2⁵³ centavos.
 - Sigue: F2-T5.
 
@@ -214,3 +214,11 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 606 pruebas en verde; coinciden las 5 presentaciones de los dorados; 2000 casos generados con semilla fija confirman que los renglones más el impuesto dan el total; oráculo `ok`.
 - Decisiones: si el impuesto se fija a mano sobre una base que no es positiva, se muestra tal cual, porque no hay tasa que aplicar. El JSON de la presentación va en centavos (`docs/MOTOR_RECETAS.md` §7).
 - Sigue: F2-T6.
+
+## 2026-12-12 · F2-T6 · `calcularPresupuesto`
+
+- Hecho: `lib/motor/presupuesto.dart` con `EntradaPresupuesto`, `ResultadoPresupuesto` y `calcularPresupuesto`, la única puerta de entrada del motor; `plantillas/registro_estandar.dart` con las tres plantillas; `Problema` dice ahora el `lugar` y la `posicion` dentro de la forma de cobrar. El director fijó el contrato, lo programó el implementador y lo leyeron el director y el revisor.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 680 pruebas en verde (junto con F2-T7 y F2-T8); los 5 dorados pasan de su `entrada` a sus 16 evaluaciones al centavo; cada medida, dato, tarifa y artículo se sustituyó por 14 valores absurdos y nunca lanza; oráculo `ok`.
+- Tiempo: 0.69 ms de mediana para el portón dorado en la PC de Lino (el límite es 50 ms en un teléfono).
+- Decisiones: si falla la forma de cobrar, el modelo y la medición sí se devuelven, para seguir viendo el plano y los cortes. Las constantes tienen rangos (`constante_invalida`, `docs/MOTOR_MEDICION.md` §1): el revisor hizo notar que nadie las validaba, y una pérdida por corte negativa tronaba y una densidad negativa daba un precio equivocado sin avisar.
+- Sigue: F2-T7.
