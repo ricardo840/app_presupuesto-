@@ -197,18 +197,35 @@ Pasos, en este orden. El primer error detiene el proceso. Además de código, de
 1. **Estructura y nombres.** Primero `redondeo_total` (`redondeo_invalido` si el modo no existe o el múltiplo no es mayor que cero). Después los nombres y valores de los parámetros y de los datos del trabajo (§4). Luego, por cada concepto y por cada línea extra: `clave_invalida`, `categoria_invalida`, `nombre_reservado`, `nombre_duplicado` (ya existe como concepto, parámetro, campo del trabajo o línea extra). Después se aplican `parametros` y se comprueban las `lineas_fijas`. Todo valor de un ajuste sigue la regla de §4, y el de una línea fija o extra es un número finito: si no, `valor_invalido`.
 2. **Sintaxis.** Se analizan todas las fórmulas y condiciones.
 3. **Referencias.** Cada función debe existir (`funcion_desconocida`) y cada identificador debe ser un nombre conocido (`variable_desconocida`). Los que empiezan con `x_` se aceptan aquí y se comprueban al evaluar, porque dependen de la plantilla. Las fórmulas de un concepto fijado a mano se analizan, pero sus referencias no se revisan.
-4. **Orden.** Dependencias de un concepto: los conceptos y agregados que nombra en su fórmula y su condición (ninguna si está fijado a mano). Cada `total_<categoría>` depende de todos los conceptos y líneas extra de esa categoría; los agregados compuestos, de sus partes. Orden topológico; si no se puede completar: `ciclo`.
+4. **Orden.** Dependencias de un concepto: los conceptos y agregados que nombra en su fórmula y su condición (ninguna si está fijado a mano). Cada `total_<categoría>` depende de todos los conceptos y líneas extra de esa categoría; los agregados compuestos, de sus partes. Orden topológico; si no se puede completar: `ciclo`, con las claves de los conceptos que forman el primer ciclo en `detalle`.
 5. **Evaluación**, en ese orden:
    - línea extra: `centavos(valor)`;
    - concepto fijado: `centavos(valor)` (o el valor tal cual si es `auxiliar`), origen `fijo`;
    - concepto con condición falsa: 0, `aplica = falso`;
    - en otro caso: evaluar la fórmula; si no da un número, `tipo`; redondear a centavos salvo en `auxiliar`;
-   - agregado: suma de sus dependencias.
+   - agregado: suma de sus dependencias, en centavos enteros;
+   - una línea, un agregado o el total que llegue a 2⁵³ centavos da `no_finito`, con su clave en `detalle`.
 6. **Total**: redondeo de `suma`; `ajuste_redondeo = total − suma`.
 
 Resultado: las líneas en el orden de la receta (las extra al final), cada una con `clave`, `nombre`, `categoria`, `valor`, `aplica`, `origen` (`formula`, `fijo`, `extra`) y `visible_cliente`; los agregados; `suma`, `ajuste_redondeo` y `total`.
 
-**Rastro.** Cada línea guarda además de dónde salió: el texto de la fórmula y el valor de cada nombre que usó. La app lo muestra al tocar la línea ("Mano de obra = horas × tarifa_hora × personas = 3.29 × 150 × 1").
+**Rastro.** Cada línea guarda además de dónde salió: el texto de la fórmula y el valor de cada nombre que usó. La app lo muestra al tocar la línea ("Mano de obra = horas × tarifa_hora × personas = 3.29 × 150 × 1"). Se anota lo que de verdad se consultó al evaluar la condición y la fórmula, en ese orden y sin repetir: una rama de `si` que no se tomó no aparece, y una consulta a un artículo aparece como `art_kg("ptr-2x2-c14")`. Las líneas fijas y extra no tienen rastro.
+
+**JSON de la evaluación** (instantáneas y respaldo). El dinero va en centavos enteros y su clave termina en `centavos`; solo el valor de una línea `auxiliar` y los del rastro son decimales. Un documento mal formado da `evaluacion_invalida`, con la ruta del campo en `detalle`.
+
+```json
+{
+  "lineas": [
+    { "clave": "mano_obra", "nombre": "Mano de obra", "categoria": "mano_obra", "centavos": 49410,
+      "aplica": true, "origen": "formula", "visible_cliente": true,
+      "rastro": { "formula": "horas * tarifa_hora * personas", "condicion": null,
+                  "valores": { "horas": 3.294, "tarifa_hora": 150, "personas": 1 } } },
+    { "clave": "horas", "nombre": "Horas estimadas", "categoria": "auxiliar", "valor": 3.294, "…": "…" }
+  ],
+  "agregados_centavos": { "total_material": 113858, "…": 0 },
+  "suma_centavos": 277248, "ajuste_redondeo_centavos": 2752, "total_centavos": 280000
+}
+```
 
 Casos de error: `test/fixtures/dorados/casos_recetas_error.json`.
 

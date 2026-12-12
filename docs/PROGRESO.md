@@ -200,3 +200,10 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 488 pruebas en verde; las cuatro recetas se leen, validan y hacen ida y vuelta; los casos de nombres, categorías, sintaxis y referencias de `dorados/casos_recetas_error.json` dan su código; oráculo `ok`.
 - Decisiones: se completó `docs/MOTOR_RECETAS.md` §3 a §5 con los códigos `receta_invalida`, `ajustes_invalidos`, `redondeo_invalido` y `valor_invalido`, y con el `lugar` del error (`conceptos[2].formula`), para que la pantalla pueda señalar el renglón exacto.
 - Sigue: F2-T4.
+
+## 2026-12-12 · F2-T4 · Evaluación de recetas
+
+- Hecho: `lib/motor/recetas/evaluar_receta.dart` (`evaluarReceta`: orden por dependencias, evaluación, agregados, redondeo del total) y `evaluacion.dart` (`Evaluacion`, `LineaEvaluada`, `Rastro`, con su JSON). El dinero se suma siempre en centavos enteros y cada línea guarda de dónde salió. Lo programó el implementador; el director leyó el código y el revisor lo comparó línea por línea con el oráculo. El revisor encontró que, con dos ciclos encadenados, el error nombraba conceptos de más: corregido por el director, con su prueba.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 587 pruebas en verde; las 15 evaluaciones de los 5 trabajos dorados coinciden al centavo y pasa completo `dorados/casos_recetas_error.json`; oráculo `ok`.
+- Decisiones: se definió en `docs/MOTOR_RECETAS.md` §5 el JSON de la evaluación (dinero en centavos, claves terminadas en `centavos`), qué entra al rastro (solo lo que de verdad se consultó) y el límite de 2⁵³ centavos.
+- Sigue: F2-T5.

@@ -104,7 +104,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §3, §4 y los pasos 1 a 3 de §5.
   *Hecho cuando:* las cuatro recetas de `entradas/recetas.json` se leen y validan; los casos de nombres, categorías, sintaxis y referencias de `dorados/casos_recetas_error.json` dan su código.
 
-- [ ] **F2-T4 · Evaluación de recetas** · I +R
+- [x] **F2-T4 · Evaluación de recetas** · I +R
   Pasos 4 a 6 de §5, ajustes, §6 y rastro.
   *Hecho cuando:* pasa todo `dorados/casos_recetas_error.json`; todas las `evaluaciones` de los 5 trabajos dorados coinciden al centavo en líneas, agregados, `suma`, `ajuste_redondeo` y `total`; cada línea trae su rastro.
 
