@@ -96,7 +96,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §2.1 y §2.2.
   *Hecho cuando:* cada caso de `dorados/casos_formulas.json` con error `sintaxis` da ese código y esa posición; los demás se analizan; hay una función que lista los identificadores y funciones de una fórmula.
 
-- [ ] **F2-T2 · Evaluador** · I +R
+- [x] **F2-T2 · Evaluador** · I +R
   §2.3 a §2.5.
   *Hecho cuando:* pasan todos los casos de `dorados/casos_formulas.json`, valores y códigos de error.
 

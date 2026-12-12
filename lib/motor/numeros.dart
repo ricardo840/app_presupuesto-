@@ -23,7 +23,10 @@ double redondear(double x, [int decimales = 0]) {
   for (var i = 0; i < decimales; i++) {
     factor *= 10;
   }
-  final n = ((x.abs() * factor) + 0.5 + _empuje).floor();
+  final escalado = x.abs() * factor;
+  // Desde 2^53 ya no hay decimales y `floor()` se saturaría al entero máximo.
+  if (escalado >= 9007199254740992.0) return x;
+  final n = (escalado + 0.5 + _empuje).floor();
   if (n == 0) return 0.0; // evita -0.0
   final r = n / factor;
   return x < 0 ? -r : r;

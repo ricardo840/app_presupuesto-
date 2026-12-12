@@ -69,6 +69,16 @@ void main() {
     });
   });
 
+  group('redondear con números enormes', () {
+    test('a partir de 2^53 ya no hay decimales que redondear', () {
+      expect(redondear(1e19), 1e19);
+      expect(redondear(-1e19), -1e19);
+      expect(redondear(1e300, 6), 1e300);
+      expect(redondear(9007199254740994.0, 0), 9007199254740994.0);
+      expect(redondear(1e12, 6), 1e12); // 1e18 >= 2^53
+    });
+  });
+
   group('centavos', () {
     test('redondea la mitad hacia arriba', () => expect(centavos(2.345), 235));
     test('la mitad negativa se aleja de cero', () {

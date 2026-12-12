@@ -186,3 +186,10 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Decisiones: se completó `docs/MOTOR_RECETAS.md` §2: qué trae el `detalle` de un error de sintaxis, que la posición cuenta unidades de `String` de Dart, y qué pasa con números enormes (`no_finito`, y a partir de 2⁵³ un número ya es entero).
 - Para revisar por Lino: los commits ya no llevan la firma de la IA, tampoco los anteriores (D-028).
 - Sigue: F2-T2.
+
+## 2026-12-12 · F2-T2 · Evaluador
+
+- Hecho: `lib/motor/recetas/evaluador.dart` con `evaluarFormula`, la interfaz `ContextoFormula` (variables y datos de artículos) y las 17 funciones de §2.4. Lo programó el implementador; el director leyó el código y el revisor lo comparó línea por línea con el oráculo: no hay diferencias.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 386 pruebas en verde; pasan los 99 casos de `dorados/casos_formulas.json` (valores, códigos de error y posición); oráculo `ok`.
+- Decisiones: todo error del evaluador lleva la posición del operador, función o variable que falló. `redondear` de `lib/motor/numeros.dart` devuelve el número igual a partir de 2⁵³, porque la conversión a entero se saturaba en silencio; no cambia ningún importe normal.
+- Sigue: F2-T3.

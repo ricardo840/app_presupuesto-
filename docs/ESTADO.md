@@ -3,18 +3,18 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-12
-**Última tarea terminada:** F2-T1 · Léxico y sintaxis
-**Tarea siguiente:** F2-T2 · Evaluador
+**Última tarea terminada:** F2-T2 · Evaluador
+**Tarea siguiente:** F2-T3 · Receta: modelo y validación
 
 ## Avance
 
-**Fases completas: 2 de 13 · Tareas hechas: 15 de 82**
+**Fases completas: 2 de 13 · Tareas hechas: 16 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
 | 0 | El proyecto creado y con sus pruebas | 4 de 4 | Terminada |
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
-| 2 | El cerebro que cobra: formas de cobrar y precio | 1 de 8 | **En curso** |
+| 2 | El cerebro que cobra: formas de cobrar y precio | 2 de 8 | **En curso** |
 | 3 | Guardar todo en el teléfono y respaldarlo | 0 de 6 | Pendiente |
 | 4 | Pantallas: ya se puede cotizar con la app | 0 de 11 | Pendiente |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
@@ -34,9 +34,9 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué sigue
 
-1. **F2-T2** · Que calcule el resultado de esas fórmulas.
-2. **F2-T3** · Que junte varias fórmulas en una "forma de cobrar" y revise que esté completa.
-3. **F2-T4** · Que saque el precio completo de un trabajo, renglón por renglón y al centavo.
+1. **F2-T3** · Que junte varias fórmulas en una "forma de cobrar" y revise que esté completa.
+2. **F2-T4** · Que saque el precio completo de un trabajo, renglón por renglón y al centavo.
+3. **F2-T5** · Que arme lo que ve el cliente, repartiendo la utilidad sin mostrarla.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -65,7 +65,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-12, con F2-T1: formato y análisis sin avisos, 361 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-12, con F2-T2: formato y análisis sin avisos, 386 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
