@@ -105,6 +105,7 @@ Si la sesión se alarga y empiezas a perder detalle, termina la tarea en curso, 
 ## Git
 
 - Rama `main`. Al menos un commit por tarea, con su identificador: `F1-T3: optimizador de cortes`.
+- Los commits y los PR van sin firma ni coautoría de ninguna IA: nada de `Co-Authored-By` ni de "generado con". Lo pidió Lino.
 - Etiqueta `fase-N` al cerrar cada fase.
 - Después de cada commit, `git push origin main`; al cerrar una fase, también la etiqueta (`git push origin fase-N`). Lino lo autorizó (D-021). Nunca `push --force`.
 - Sin reescribir historia: nada de `rebase`, `--amend` sobre commits etiquetados ni `reset --hard`.

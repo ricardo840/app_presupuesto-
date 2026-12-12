@@ -77,7 +77,7 @@ Tres tipos: número, booleano y cadena. No hay conversiones automáticas.
 | `min(a, b, …)`, `max(a, b, …)` | de 2 argumentos en adelante |
 | `abs(x)` | |
 | `redondear(x)`, `redondear(x, d)` | redondeo comercial a `d` decimales (entero de 0 a 6) |
-| `techo(x)`, `piso(x)` | con la tolerancia `EPS` del motor |
+| `techo(x)`, `piso(x)` | con la tolerancia `EPS` del motor. A partir de 2⁵³ un número ya es entero: se devuelve igual (también en `redondear` y los múltiplos) |
 | `multiplo_arriba(x, m)` | `techo(x/m)·m`, con `m > 0` |
 | `multiplo_abajo(x, m)` | `piso(x/m)·m` |
 | `multiplo_cercano(x, m)` | `piso(x/m + 0.5)·m` |
@@ -98,8 +98,10 @@ Todo error lleva un código estable; los de sintaxis llevan además la posición
 | `argumentos` | número de argumentos incorrecto, o un argumento fuera de su dominio (decimales, múltiplo) |
 | `tipo` | operando o argumento del tipo equivocado |
 | `division_entre_cero` | |
-| `no_finito` | el resultado no es un número finito |
+| `no_finito` | un número o un resultado no es finito, o una línea de dinero pasa de 2⁵³ centavos y ya no cabe exacta |
 | `articulo_desconocido` | clave que no está en el catálogo |
+
+El `detalle` de un error es un dato técnico, no un mensaje: en `sintaxis`, el texto del componente inesperado (o nada, si el texto se acabó); en los demás, el nombre de la variable, de la función o la clave del artículo, cuando aplica. La posición cuenta unidades de `String` de Dart.
 
 Los mensajes para el usuario se redactan en español a partir del código y del detalle (`"1,5"` → "usa punto decimal"; `"año"` → "los nombres no llevan ñ ni acentos").
 

@@ -178,3 +178,11 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Verificación: revisión del estado sobre `3aa0f07`: formato sin cambios; `flutter analyze` limpio; `flutter test` 331 pruebas en verde; oráculo `ok` en los 9 dorados; `main` y las etiquetas `fase-0` y `fase-1` están en GitHub.
 - Decisiones: D-027.
 - Sigue: F2-T1.
+
+## 2026-12-12 · F2-T1 · Léxico y sintaxis
+
+- Hecho: `lib/motor/recetas/lexico.dart` (`separarComponentes`) y `lib/motor/recetas/sintaxis.dart` (`analizarFormula`, los nodos del árbol y `nombresDe`, que lista variables y funciones). Lo programó el implementador; el director leyó el código y el revisor lo comparó línea por línea con el oráculo: no hay diferencias.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 361 pruebas en verde; los 16 casos de sintaxis de `dorados/casos_formulas.json` dan su código y posición y los demás se analizan; oráculo `ok`.
+- Decisiones: se completó `docs/MOTOR_RECETAS.md` §2: qué trae el `detalle` de un error de sintaxis, que la posición cuenta unidades de `String` de Dart, y qué pasa con números enormes (`no_finito`, y a partir de 2⁵³ un número ya es entero).
+- Para revisar por Lino: desde este commit ya no se agrega la firma de la IA (regla nueva en `AGENTS.md`, sección Git).
+- Sigue: F2-T2.
