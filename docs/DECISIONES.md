@@ -95,3 +95,6 @@ F2-T7 pide recuperar `tarifa_m2_reja` "con error menor que `1e-4`" sin decir de 
 
 **D-030 · 2026-12-12 · Tareas independientes en paralelo.**
 Lino pidió avanzar más rápido. `docs/DIRECCION.md` §6 solo permitía un subagente escribiendo a la vez; ahora se permiten varios cuando sus tareas no dependen entre sí y no comparten archivos. Se estrenó con F2-T6, F2-T7 y F2-T8.
+
+**D-031 · 2026-12-12 · F3-T4 incluye leer de regreso un resultado guardado.**
+Al cerrar la fase 2, `ModeloPiezas` y `Evaluacion` se pueden leer de su JSON, pero `Medicion`, `Problema` y `ResultadoPresupuesto` solo se escriben. Un presupuesto congelado se muestra desde su `resultado` sin recalcularse (`docs/MODELO_DE_DATOS.md` §4), así que hace falta leerlos. Se agrega a F3-T4, donde se usa por primera vez.

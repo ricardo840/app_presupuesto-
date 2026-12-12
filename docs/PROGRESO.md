@@ -235,3 +235,35 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Hecho: `lib/motor/recetas/ayuda.dart` explica en una frase cada cantidad, agregado y función que una fórmula puede usar (55 nombres), y `assets/semillas/recetas.json` trae las cuatro formas de cobrar de ejemplo, marcadas con `es_ejemplo` y con sus acentos. Lo hizo el mecánico; el director revisó todos los textos y reescribió los que sonaban técnicos.
 - Verificación: la misma corrida de F2-T6 (680 pruebas). Una prueba confirma que no falta ni sobra ninguna explicación; las cuatro semillas validan y dan el mismo total que las recetas de prueba en los 5 trabajos.
 - Sigue: cierre de la fase 2.
+
+## 2026-12-12 · Cierre de fase 2
+
+- Hecho: el motor de recetas completo (`docs/MOTOR_RECETAS.md`). La app ya sabe leer y calcular fórmulas, validar una forma de cobrar, sacar el precio renglón por renglón, armar lo que ve el cliente, encontrar una tarifa a partir de precios ya cobrados y explicar cada dato que una fórmula puede usar. `calcularPresupuesto` junta todo: de las medidas al precio en una sola llamada.
+- Verificación: `verify` completo en verde (680 pruebas; oráculo `ok` en los 9 dorados); los 5 trabajos dorados reproducen sus 16 evaluaciones al centavo; `flutter build apk --debug` compila. El portón dorado se calcula en 0.69 ms en la PC de Lino.
+- Requisitos de `docs/ESPECIFICACION.md` §5, en la parte que toca al motor (las pantallas son de la fase 4, salvo R-20):
+  - R-05 (formas de cobrar configurables y validadas): `lib/motor/recetas/receta.dart` y `validacion_receta.dart`; pruebas `receta_test.dart`, `validacion_receta_test.dart` y `evaluar_receta_test.dart`.
+  - R-06 (de dónde sale cada número): el `Rastro` de `lib/motor/recetas/evaluacion.dart`; grupo "rastro" de `evaluar_receta_test.dart`.
+  - R-07 (ajustes por presupuesto): `Ajustes` en `receta.dart`; evaluaciones doradas `despiece_iva_descuento` y `despiece_ajustes_manuales`.
+  - R-20 (calibración): `lib/motor/recetas/calibracion.dart` y `calibracion_test.dart`. El asistente y las pruebas del usuario son de la fase 8.
+  - No quedó ningún requisito de la fase sin cubrir.
+- Decisiones: D-027 a D-031. Las de fondo: los rangos de las constantes, el error relativo de la calibración y el trabajo en paralelo. No se usó ningún valor por defecto de `docs/PENDIENTES_LINO.md`.
+- Pendiente: nada de la fase 2. La fase 3 ganó un paso en F3-T4 (D-031).
+- Para Lino, antes o durante la fase 3: nada bloquea. Ya sirve H-01 (de 3 a 5 cotizaciones reales de Hugo): con eso se ajusta su forma de cobrar. Hay una pregunta nueva, P-12, sobre el motor en las formas de cobrar de ejemplo.
+
+### Para probar en el teléfono — fase 2
+
+Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el teléfono la app se ve igual que antes. El teléfono no estaba conectado al cerrar, así que esta versión no se ha instalado en él.
+
+1. Instala el `app-debug.apk` nuevo (`build/app/outputs/flutter-apk/`) encima del anterior. → Se actualiza sin pedir desinstalar.
+2. Ábrela. → Muestra "LinForge" y "Cotizador de herrería", sin errores.
+3. Ábrela en modo avión. → Abre igual (quedó pendiente desde la fase 1).
+4. Sin teléfono: revisa con Hugo esta tabla. Los precios y tarifas son de EJEMPLO; lo que importa es si alguna de las cuatro maneras se parece a la suya. → Anota en H-01 cuál se parece más y qué le cambiaría.
+
+   | Forma de cobrar | Reja de 1.20 × 1.00 m, instalada | Portón de 3.00 × 2.20 m, con motor e instalado |
+   |---|---|---|
+   | Despiece detallado | $2,800 | $24,400 |
+   | Por metro cuadrado | $1,820 | $12,710 (no suma el motor, P-12) |
+   | Por kilo de acero | $2,100 | $20,100 |
+   | Material por factor | $2,550 | $10,650 (no suma el motor, P-12) |
+
+5. Sin teléfono: pregúntale a Hugo cómo le gusta enseñar el precio (H-04). Con la reja de $2,800 por despiece, el cliente vería: Materiales $1,434.06, Mano de obra $678.92 y Extras $687.02. La utilidad va repartida y no se menciona. → Debe parecerle bien enseñarlo así, o decir qué cambiaría.

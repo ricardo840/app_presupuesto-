@@ -141,11 +141,11 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   *Hecho cuando:* cada transición válida funciona y cada inválida da `transicion_invalida`; un proyecto siempre tiene al menos una opción.
 
 - [ ] **F3-T4 · Instantáneas** · I +R
-  §4, "Duplicar para modificar" y "Usar como base".
+  §4, "Duplicar para modificar" y "Usar como base". Incluye leer de regreso un resultado guardado: `ResultadoPresupuesto.fromJson`, con `Medicion` y `Problema` (D-031).
   *Hecho cuando:* pasan las pruebas (a) y (b) de §4; una opción congelada no se puede editar.
 
 - [ ] **F3-T5 · Semillas** · M +R
-  §7. Catálogo inicial con al menos 40 artículos comunes y sus geometrías correctas; calibres, recetas, tarifas y campos.
+  §7. Catálogo inicial con al menos 40 artículos comunes y sus geometrías correctas; calibres, tarifas y campos. Las recetas ya están en `assets/semillas/recetas.json` (F2-T8); falta cargarlas y atender P-12.
   *Hecho cuando:* una base vacía carga las semillas una sola vez; todo queda con `es_ejemplo`; el revisor comprobó las conversiones de pulgadas y calibres de una muestra.
 
 - [ ] **F3-T6 · Respaldo** · I +R

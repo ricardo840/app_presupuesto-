@@ -93,4 +93,7 @@ Lo que el agente no pudo resolver después de tres intentos. Lo escribe el agent
 
 Dudas que surgieron al trabajar. El agente las escribe con el valor que usó mientras tanto.
 
-- (vacío)
+**P-12 · El motor en las formas de cobrar de ejemplo** — antes de F3-T5
+De las cuatro formas de cobrar de ejemplo, "Por metro cuadrado" y "Material por factor" no tienen un renglón de motor: si marcas "Lleva motor", el precio no cambia. Las otras dos sí lo suman.
+Por defecto: al cargar los ejemplos en la app (F3-T5) se les agrega el motor como cargo aparte, igual que en "Por kilo".
+Respuesta:
