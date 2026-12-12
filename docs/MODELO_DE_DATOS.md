@@ -119,7 +119,7 @@ Mientras una opción no está congelada, se recalcula con el catálogo, las tari
     "catalogo": { "constantes": {}, "articulos": [] }
   },
   "resultado": { "modelo": {}, "medicion": {}, "evaluacion": {} },
-  "presentacion": { "modo": "categorias", "items": [], "impuesto": 0, "total": 0 }
+  "presentacion": { "modo": "categorias", "items": [], "impuesto_centavos": 0, "total_centavos": 0 }
 }
 ```
 

@@ -108,7 +108,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Pasos 4 a 6 de §5, ajustes, §6 y rastro.
   *Hecho cuando:* pasa todo `dorados/casos_recetas_error.json`; todas las `evaluaciones` de los 5 trabajos dorados coinciden al centavo en líneas, agregados, `suma`, `ajuste_redondeo` y `total`; cada línea trae su rastro.
 
-- [ ] **F2-T5 · Presentación al cliente** · I +R
+- [x] **F2-T5 · Presentación al cliente** · I +R
   §7.
   *Hecho cuando:* coinciden todas las `presentaciones` de los dorados; una prueba con muchos casos generados con semilla fija confirma que `Σ items + impuesto = total`.
 

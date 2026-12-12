@@ -3,18 +3,18 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-12
-**Última tarea terminada:** F2-T4 · Evaluación de recetas
-**Tarea siguiente:** F2-T5 · Presentación al cliente
+**Última tarea terminada:** F2-T5 · Presentación al cliente
+**Tarea siguiente:** F2-T6 · `calcularPresupuesto`
 
 ## Avance
 
-**Fases completas: 2 de 13 · Tareas hechas: 18 de 82**
+**Fases completas: 2 de 13 · Tareas hechas: 19 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
 | 0 | El proyecto creado y con sus pruebas | 4 de 4 | Terminada |
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
-| 2 | El cerebro que cobra: formas de cobrar y precio | 4 de 8 | **En curso** |
+| 2 | El cerebro que cobra: formas de cobrar y precio | 5 de 8 | **En curso** |
 | 3 | Guardar todo en el teléfono y respaldarlo | 0 de 6 | Pendiente |
 | 4 | Pantallas: ya se puede cotizar con la app | 0 de 11 | Pendiente |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
@@ -34,9 +34,9 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué sigue
 
-1. **F2-T5** · Que arme lo que ve el cliente, repartiendo la utilidad sin mostrarla.
-2. **F2-T6** · Que de las medidas al precio todo salga en un solo paso.
-3. **F2-T7** · Que encuentre la tarifa de Hugo a partir de trabajos que ya cobró.
+1. **F2-T6** · Que de las medidas al precio todo salga en un solo paso.
+2. **F2-T7** · Que encuentre la tarifa de Hugo a partir de trabajos que ya cobró.
+3. **F2-T8** · Que cada dato tenga su explicación y vengan cuatro formas de cobrar de ejemplo.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -65,7 +65,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-12, con F2-T4: formato y análisis sin avisos, 587 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-12, con F2-T5: formato y análisis sin avisos, 606 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 

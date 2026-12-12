@@ -245,7 +245,7 @@ Casos de error: `test/fixtures/dorados/casos_recetas_error.json`.
 `presentar(evaluación, modo)` arma lo que se enseña y se imprime. Lo que no es visible (la utilidad, los consumibles, el ajuste por redondeo) se reparte entre lo visible; la suma siempre da el total. Todo en centavos enteros.
 
 1. `T = total`, `I = total_impuesto`, `B = base_impuesto`.
-2. Si `I ≠ 0`: `tasa = I / B`; `base_mostrada = redondear(T / (1 + tasa))`; `impuesto_mostrado = T − base_mostrada`. Si no: `base_mostrada = T`, `impuesto_mostrado = 0`.
+2. Si `I ≠ 0`: `tasa = I / B`; `base_mostrada = redondear(T / (1 + tasa))`; `impuesto_mostrado = T − base_mostrada`. Si no: `base_mostrada = T`, `impuesto_mostrado = 0`. Si `I ≠ 0` pero `B` o `B + I` no son positivos (un impuesto fijado a mano sobre nada), no hay tasa que aplicar: `impuesto_mostrado = I` y `base_mostrada = T − I`.
 3. Líneas visibles: las de categoría `material`, `mano_obra`, `global`, `extra` o `descuento` que aplican, son visibles y no valen 0.
 4. Renglones según el modo:
    - `conceptos`: un renglón por línea visible, en orden.
@@ -256,7 +256,9 @@ Casos de error: `test/fixtures/dorados/casos_recetas_error.json`.
    - los centavos que falten (`por_repartir − Σ cociente_i`) van, de uno en uno, a los residuos más grandes; en empate, al renglón que aparece primero;
    - a cada renglón se le suma su parte con el signo de la diferencia.
    - Si no hay renglones positivos, queda un solo renglón "Trabajo de herrería" con `base_mostrada`.
-6. Resultado: `items` (`nombre`, `valor`), `impuesto` y `total`. Se cumple `Σ items + impuesto = total`.
+6. Resultado: `items` (`nombre`, `valor`), `impuesto` y `total`. Se cumple `Σ items + impuesto = total`, salvo en el modo `total`, que no trae renglones.
+
+En el JSON va en centavos enteros: `{ "modo", "items": [{ "nombre", "centavos" }], "impuesto_centavos", "total_centavos" }`. Un documento mal formado da `presentacion_invalida`.
 
 Las multiplicaciones del paso 5 pueden pasar de 2⁵³: usa enteros de 64 bits o `BigInt`, nunca `double`.
 

@@ -207,3 +207,10 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 587 pruebas en verde; las 15 evaluaciones de los 5 trabajos dorados coinciden al centavo y pasa completo `dorados/casos_recetas_error.json`; oráculo `ok`.
 - Decisiones: se definió en `docs/MOTOR_RECETAS.md` §5 el JSON de la evaluación (dinero en centavos, claves terminadas en `centavos`), qué entra al rastro (solo lo que de verdad se consultó) y el límite de 2⁵³ centavos.
 - Sigue: F2-T5.
+
+## 2026-12-12 · F2-T5 · Presentación al cliente
+
+- Hecho: `lib/motor/recetas/presentacion.dart` con `presentar`: arma los renglones en los modos `conceptos`, `categorias` y `total`, y reparte lo oculto (utilidad, consumibles, redondeo) entre lo visible. Lo programó el implementador; el director leyó el código y el revisor lo comparó con el oráculo e hizo a mano la cuenta de la reja: no hay diferencias.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 606 pruebas en verde; coinciden las 5 presentaciones de los dorados; 2000 casos generados con semilla fija confirman que los renglones más el impuesto dan el total; oráculo `ok`.
+- Decisiones: si el impuesto se fija a mano sobre una base que no es positiva, se muestra tal cual, porque no hay tasa que aplicar. El JSON de la presentación va en centavos (`docs/MOTOR_RECETAS.md` §7).
+- Sigue: F2-T6.
