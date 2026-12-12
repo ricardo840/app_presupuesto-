@@ -91,7 +91,7 @@ Un reporte que dice "todo en verde" no cuenta como verificación. Cuenta el coma
 - **Pruebas dirigidas primero** (`flutter test test/motor/medicion`), completas al final.
 - **Salidas compactas.** Cuando una corrida imprime mucho, pide el reporte más breve que ofrezca tu versión de `flutter test` (uno que solo liste las fallas) o encarga la corrida al mecánico y lee su resumen.
 - **Una sesión por bloque de trabajo.** Al terminar una tarea grande o una fase, conviene empezar una sesión nueva: el contexto acumulado se paga en cada mensaje.
-- **Escribir de uno en uno.** Dos subagentes no editan al mismo tiempo. En paralelo solo se lanza trabajo de lectura.
+- **En paralelo, solo lo independiente.** Varios subagentes escriben a la vez si ninguna de sus tareas necesita el resultado de otra y sus archivos permitidos no se cruzan. A cada uno se le avisa de los demás y verifica solo sus archivos; el director corre el `verify` completo y hace un commit por tarea, en el orden del plan. Si hay duda, de uno en uno.
 - **No subir de modelo para "ver si sale".** Si un subagente no puede con una tarea, el problema casi siempre es el encargo.
 
 ## 7. Cuándo trabaja el director solo

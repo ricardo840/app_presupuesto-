@@ -222,3 +222,10 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Tiempo: 0.69 ms de mediana para el portón dorado en la PC de Lino (el límite es 50 ms en un teléfono).
 - Decisiones: si falla la forma de cobrar, el modelo y la medición sí se devuelven, para seguir viendo el plano y los cortes. Las constantes tienen rangos (`constante_invalida`, `docs/MOTOR_MEDICION.md` §1): el revisor hizo notar que nadie las validaba, y una pérdida por corte negativa tronaba y una densidad negativa daba un precio equivocado sin avisar.
 - Sigue: F2-T7.
+
+## 2026-12-12 · F2-T7 · Calibración
+
+- Hecho: `lib/motor/recetas/calibracion.dart` con `calibrar`: barrido de 200 puntos y sección áurea; devuelve el valor, el error por caso y el error medio. Lo programó el implementador en paralelo con F2-T6 y F2-T8. El revisor y el director encontraron que con un rango muy angosto la búsqueda podía no terminar: corregido por el director, con pruebas de rangos extremos.
+- Verificación: la misma corrida de F2-T6 (680 pruebas). Recupera `tarifa_m2_reja` con 5 valores conocidos (extremos incluidos), y también `tarifa_hora` y `factor_material`; el error por caso es de 1 centavo o menos.
+- Decisiones: D-029, el `1e-4` es un error relativo (absoluto es imposible con precios en centavos), y D-030, trabajo en paralelo. Códigos nuevos en `docs/MOTOR_RECETAS.md` §8.
+- Sigue: F2-T8.

@@ -116,7 +116,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   La puerta de entrada. `docs/ARQUITECTURA.md` §3. Incluye el registro estándar con `libre`, `reja_ventana` y `porton_abatible`, y usa `aplicarPlantilla` y `medir` de la fase 1.
   *Hecho cuando:* los 5 dorados pasan desde su `entrada` hasta la evaluación; una entrada inválida regresa `problemas` con código y no lanza; dos llamadas iguales dan JSON idéntico; se mide y anota el tiempo del portón dorado.
 
-- [ ] **F2-T7 · Calibración** · I
+- [x] **F2-T7 · Calibración** · I
   §8.
   *Hecho cuando:* la prueba sintética recupera `tarifa_m2_reja` con error menor que `1e-4`; reporta el error por caso.
 

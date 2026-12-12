@@ -269,10 +269,12 @@ Sirve para que la app aprenda cómo cobra el herrero a partir de trabajos que ya
 `calibrar(receta, parametro, casos, minimo, maximo)`: cada caso trae la medición de un trabajo pasado, sus datos y el precio cobrado. Busca el valor del parámetro que minimiza `Σ ((suma − cobrado) / cobrado)²`, con `suma` sin redondeo del total.
 
 - Barrido de 200 puntos entre `minimo` y `maximo`, y después refinamiento por sección áurea alrededor del mejor, hasta un ancho de `1e-6` del rango.
-- Devuelve el valor, el error por caso (en pesos y en %) y el error medio.
+- Un valor con el que algún caso no se puede evaluar (una división entre cero, por ejemplo) se descarta. Si ninguno sirve, sale el primer error.
+- Devuelve el valor, el error por caso (en pesos y en %) y el error medio, que es el promedio del error de cada caso en % y sin signo.
+- Entradas que no se pueden calibrar: `sin_casos`; `caso_invalido` si un precio cobrado no es mayor que cero (detalle: el nombre del caso); `rango_invalido` si `minimo` no es menor que `maximo`; `parametro_desconocido` si no existe o no es un número; `parametro_sin_efecto` si cambiarlo no mueve ningún precio.
 - Los trabajos pasados quedan guardados como **pruebas del usuario**: cada vez que se edita una receta, la app la vuelve a evaluar contra ellos y muestra la diferencia.
 
-Prueba: genera precios con un valor conocido de `tarifa_m2_reja` sobre los trabajos dorados y comprueba que la calibración lo recupera con error menor que `1e-4`.
+Prueba: genera precios con un valor conocido de `tarifa_m2_reja` sobre los trabajos dorados y comprueba que la calibración lo recupera con error relativo menor que `1e-4` (11 centavos en una tarifa de $1,100). Más fino no tiene sentido: los precios van en centavos, y en una reja de 1.2 m² tarifas que difieren menos de un centavo dan el mismo precio.
 
 ## 9. Recetas de ejemplo
 

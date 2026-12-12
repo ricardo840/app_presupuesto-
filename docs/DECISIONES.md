@@ -89,3 +89,9 @@ Lino pidió un archivo que se actualice con cada avance para analizar el proyect
 
 **D-028 · 2026-12-12 · Commits sin firma de la IA; historial reescrito una sola vez.**
 Lino pidió quitar la firma `Co-Authored-By` del repositorio. Los commits nuevos ya no la llevan (`AGENTS.md`, Git) y, con su autorización expresa, se quitó de los 20 anteriores que la tenían. Es una excepción única a la regla de no reescribir la historia. Se comprobó que los 23 commits conservan contenido, autor, fechas y título; solo cambiaron sus identificadores y las etiquetas `fase-0` y `fase-1` apuntan a los nuevos. El historial anterior está en `.git/respaldo-historial-2026-12-12.bundle`, solo en la PC de Lino.
+
+**D-029 · 2026-12-12 · El `1e-4` de la calibración es un error relativo.**
+F2-T7 pide recuperar `tarifa_m2_reja` "con error menor que `1e-4`" sin decir de qué tipo. Como error absoluto es imposible: cada línea se redondea a centavos, así que en la reja dorada (1.2 m²) todas las tarifas dentro de ±0.004 pesos dan el mismo precio, y el refinamiento que fija la especificación (`1e-6` del rango) ya es más ancho que `1e-4` con cualquier rango mayor que 100 pesos. Se toma como relativo: 11 centavos sobre $1,100. Se aclaró en `docs/MOTOR_RECETAS.md` §8.
+
+**D-030 · 2026-12-12 · Tareas independientes en paralelo.**
+Lino pidió avanzar más rápido. `docs/DIRECCION.md` §6 solo permitía un subagente escribiendo a la vez; ahora se permiten varios cuando sus tareas no dependen entre sí y no comparten archivos. Se estrenó con F2-T6, F2-T7 y F2-T8.
