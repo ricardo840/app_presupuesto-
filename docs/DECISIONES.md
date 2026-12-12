@@ -86,3 +86,6 @@ Al cerrar la fase 1, `RegistroPlantillas` existe pero nadie lo llena con las tre
 
 **D-027 · 2026-12-12 · `docs/ESTADO.md`, una página con la foto del momento.**
 Lino pidió un archivo que se actualice con cada avance para analizar el proyecto más fácil. `docs/PROGRESO.md` es un historial técnico que solo crece; `docs/ESTADO.md` se reescribe en cada tarea, en palabras sencillas, y es parte de "una tarea está terminada cuando". Si no coincide con `docs/PLAN.md`, manda el plan.
+
+**D-028 · 2026-12-12 · Commits sin firma de la IA; historial reescrito una sola vez.**
+Lino pidió quitar la firma `Co-Authored-By` del repositorio. Los commits nuevos ya no la llevan (`AGENTS.md`, Git) y, con su autorización expresa, se quitó de los 20 anteriores que la tenían. Es una excepción única a la regla de no reescribir la historia. Se comprobó que los 23 commits conservan contenido, autor, fechas y título; solo cambiaron sus identificadores y las etiquetas `fase-0` y `fase-1` apuntan a los nuevos. El historial anterior está en `.git/respaldo-historial-2026-12-12.bundle`, solo en la PC de Lino.
