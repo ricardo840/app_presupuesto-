@@ -132,7 +132,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Drift, las tablas de §2 y pruebas en memoria.
   *Hecho cuando:* se crea la base vacía; cada tabla tiene una prueba de inserción y lectura; el dinero es entero y las fechas son UTC.
 
-- [ ] **F3-T2 · Repositorios de configuración** · I
+- [x] **F3-T2 · Repositorios de configuración** · I
   Catálogo con historial, tarifas, campos del trabajo, recetas con versiones, receta por plantilla y ajustes.
   *Hecho cuando:* cambiar un precio agrega una fila al historial; editar una receta crea la versión siguiente; un artículo usado se desactiva en lugar de borrarse; los nombres reservados o repetidos se rechazan.
 

@@ -276,3 +276,10 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
 - Decisiones: D-032 (Drift), D-033 (P-12 por defecto) y D-034 (`archive`). En `docs/MODELO_DE_DATOS.md` §1 se precisó cómo se guardan fechas y documentos y qué se borra en cascada. El total de una opción puede ser negativo, para que un descuento excesivo no impida guardar el borrador.
 - Sin verificar en dispositivo: abrir la base en el teléfono (se prueba con F4-T1, cuando la app la use).
 - Sigue: F3-T2.
+
+## 2026-12-12 · F3-T2 · Repositorios de configuración
+
+- Hecho: `lib/datos/repositorios/` con catálogo e historial de precios (`catalogo.dart`), tarifas, campos y recetas con versiones (`cobro.dart`) y ajustes de la app con constantes y calibres (`ajustes.dart`). Devuelven modelos propios (`modelos/configuracion.dart`), nunca filas. Lo programó el implementador, en paralelo con F3-T3 y F3-T6; el director leyó el código.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 996 pruebas en verde (junto con F3-T3 y F3-T6); con catálogo, tarifas, campos y receta leídos de la base, la reja dorada da su precio al centavo; oráculo `ok`.
+- Decisiones: las reglas de guardado quedaron en `docs/MODELO_DE_DATOS.md` §2.1. Un artículo en uso se busca en las opciones, en los casos de calibración y en las fórmulas, analizándolas.
+- Sigue: F3-T3.

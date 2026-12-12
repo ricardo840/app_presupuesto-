@@ -83,6 +83,32 @@ SQLite en el teléfono, con Drift. Un solo usuario, sin sincronización. Las reg
 
 **`ajustes_app`**: `clave` (llave), `valor_json`. Datos del negocio, condiciones por defecto, constantes del motor, unidades, tema, modelos de IA elegidos. Las claves de servicios no van aquí: van en el almacenamiento seguro.
 
+### 2.1 Reglas al guardar
+
+Configuración:
+
+- Crear un artículo escribe su primera fila de historial; después, una por cada cambio de precio (el mismo precio no agrega ninguna, pero sí renueva `precio_actualizado_en`: el usuario lo confirmó).
+- Editar cualquier cosa sembrada le quita `es_ejemplo`.
+- La `clave` de un artículo, tarifa, campo o receta no cambia después de creada: `clave_inmutable`.
+- Borrar un artículo que aparece en una opción, en un caso de calibración o en una fórmula (`art_kg("clave")`) solo lo desactiva. El catálogo que recibe el motor incluye los desactivados, para que los borradores que los usan sigan calculando; las listas para elegir material, no.
+- Los nombres de tarifas, campos y conceptos siguen `docs/MOTOR_RECETAS.md` §4: se revisan contra las demás tarifas, los campos y los conceptos de la versión vigente de cada receta no archivada.
+- Una tarifa o un campo que usa la versión vigente de alguna receta no archivada no se borra: `en_uso`, con las claves de las recetas en el detalle.
+- Guardar una receta la valida con las tarifas y campos vigentes. Si es igual a la última versión no crea otra.
+- No se archiva una receta asignada a una plantilla: `en_uso`.
+- Un campo sin defecto vale 0, falso o su primera opción, según su tipo.
+
+Trabajos:
+
+- El folio usa el año local de la fecha de creación y un contador por año en `ajustes_app` (`folios`): no se reutiliza aunque se borre el proyecto. Los modelos también llevan folio.
+- Un proyecto se crea junto con su primera opción, y la última no se puede borrar: `proyecto_sin_opciones`.
+- Una opción congelada no se edita ni se borra: `opcion_congelada`.
+- La opción elegida debe ser del mismo proyecto: `opcion_ajena`. Se elige en borrador (como preferencia) o en enviado; para aprobar hace falta una: `falta_elegir_opcion`.
+- En un trabajo `terminado` o `rechazado` no se agregan, editan, borran ni reordenan opciones, y desde `aprobado` la elegida no se cambia ni se borra: `proyecto_cerrado`. Título, cliente, dirección, notas y fotos se pueden editar siempre.
+- Las horas se registran en `en_proceso` y `terminado`; en otro estado, `horas_no_permitidas`.
+- Borrar un proyecto o una foto devuelve las rutas de los archivos que ya nadie usa; quien llama los borra del disco.
+- Cualquier cambio en una opción, foto u hora renueva `actualizado_en` del proyecto.
+- Lo que no existe da `no_encontrado`.
+
 ## 3. Estados de un trabajo
 
 ```
@@ -150,9 +176,13 @@ respaldo.json     { "version", "creado_en", "version_app", "tablas": { "<tabla>"
 fotos/            los archivos de la tabla fotos
 ```
 
-- Exportar incluye todas las tablas y todas las fotos. Las claves de servicios no se exportan.
-- Importar reemplaza todo, después de pedir confirmación y de hacer un respaldo automático de lo que había.
-- Un respaldo de una versión anterior se migra al leerlo. Uno de una versión más nueva se rechaza con un mensaje claro.
+- Exportar incluye todas las tablas y todas las fotos. Las claves de servicios no se exportan: viven en el almacenamiento seguro y, por si alguna llegara a `ajustes_app`, las filas cuya clave parezca un secreto (`api_key`, `token`, `secreto`) se omiten.
+- El JSON lleva además `secuencias` (los contadores de `id`) y `fotos_faltantes` (fotos que la tabla menciona y ya no estaban en el teléfono).
+- `version` es la del esquema de la base (`schemaVersion`). Las filas van con los nombres y valores tal como están en SQLite.
+- Importar reemplaza todo, después de pedir confirmación y de hacer un respaldo automático de lo que había. Es todo o nada: si algo falla, la base y las fotos quedan como estaban.
+- También si el teléfono mata la app a la mitad. La importación deja las fotos viejas en `<fotos>.anteriores` y, dentro de la misma transacción que reemplaza las tablas, escribe `importacion_en_curso` en `ajustes_app`. Al abrir la app, `recuperar()` mira las dos señales: con la marca, la importación sí se confirmó y solo falta limpiar; sin la marca y con `.anteriores`, no se confirmó y las fotos viejas vuelven a su lugar.
+- Antes de tocar nada se revisa el archivo: si no es un respaldo, le falta una tabla o una foto, o trae una ruta que se sale de la carpeta de fotos, `respaldo_invalido`.
+- Un respaldo de una versión anterior se migra al leerlo. Uno de una versión más nueva se rechaza: `respaldo_mas_nuevo`.
 - Prueba obligatoria: exportar, borrar la base, importar y comprobar que cada tabla y cada foto quedaron iguales.
 
 ## 7. Semillas
