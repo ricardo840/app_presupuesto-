@@ -229,3 +229,9 @@ Verificado en dispositivo el 2026-11-19, en el teléfono de Lino (23090RA98G, An
 - Verificación: la misma corrida de F2-T6 (680 pruebas). Recupera `tarifa_m2_reja` con 5 valores conocidos (extremos incluidos), y también `tarifa_hora` y `factor_material`; el error por caso es de 1 centavo o menos.
 - Decisiones: D-029, el `1e-4` es un error relativo (absoluto es imposible con precios en centavos), y D-030, trabajo en paralelo. Códigos nuevos en `docs/MOTOR_RECETAS.md` §8.
 - Sigue: F2-T8.
+
+## 2026-12-12 · F2-T8 · Variables documentadas y recetas semilla
+
+- Hecho: `lib/motor/recetas/ayuda.dart` explica en una frase cada cantidad, agregado y función que una fórmula puede usar (55 nombres), y `assets/semillas/recetas.json` trae las cuatro formas de cobrar de ejemplo, marcadas con `es_ejemplo` y con sus acentos. Lo hizo el mecánico; el director revisó todos los textos y reescribió los que sonaban técnicos.
+- Verificación: la misma corrida de F2-T6 (680 pruebas). Una prueba confirma que no falta ni sobra ninguna explicación; las cuatro semillas validan y dan el mismo total que las recetas de prueba en los 5 trabajos.
+- Sigue: cierre de la fase 2.

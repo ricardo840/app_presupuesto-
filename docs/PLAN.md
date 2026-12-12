@@ -120,7 +120,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §8.
   *Hecho cuando:* la prueba sintética recupera `tarifa_m2_reja` con error menor que `1e-4`; reporta el error por caso.
 
-- [ ] **F2-T8 · Variables documentadas y recetas semilla** · M
+- [x] **F2-T8 · Variables documentadas y recetas semilla** · M
   Lista de variables con su descripción, generada desde el motor, y las cuatro recetas como semilla en `assets/semillas/`.
   *Hecho cuando:* una prueba confirma que cada cantidad estándar, agregado y función tiene descripción; las recetas semilla validan y evalúan.
 
