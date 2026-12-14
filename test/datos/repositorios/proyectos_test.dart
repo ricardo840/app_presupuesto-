@@ -95,6 +95,9 @@ void main() {
       for (final de in EstadoTrabajo.values) {
         for (final a in EstadoTrabajo.values) {
           await ponerEstado(p.id, de);
+          // Congelada, para que enviar o aprobar no recalcule con la receta
+          // de mentira de este archivo.
+          await congelar((await repo.opciones(p.id)).first.id);
           final antes = (await repo.porId(p.id))!;
           ahora = ahora.add(const Duration(hours: 1));
           if (validas.contains((de, a))) {
@@ -131,6 +134,7 @@ void main() {
     test('aprobar exige opción elegida', () async {
       final p = await nuevo();
       await ponerEstado(p.id, EstadoTrabajo.enviado, conElegida: false);
+      await congelar((await repo.opciones(p.id)).first.id);
       await expectLater(
         repo.cambiarEstado(p.id, EstadoTrabajo.aprobado),
         _error('falta_elegir_opcion'),

@@ -94,6 +94,10 @@ Hasta dónde llega cuando algo falla: si la plantilla no se puede generar, solo 
 - Estado con Riverpod. Un controlador por flujo (presupuesto en edición, catálogo, proyectos). Los controladores hablan con repositorios y con `calcularPresupuesto`.
 - Navegación con go_router.
 - El borrador en edición se guarda solo en cada cambio: cerrar la app a medias no pierde nada.
+- `lib/app/`: `app.dart` (la `CupertinoApp` con tema e idioma), `arranque.dart` (abre la base, llama a `recuperar()`, carga las semillas y solo entonces muestra la app; si falla, una pantalla de error con "Reintentar"), `rutas.dart` y `proveedores.dart` (base, reloj, repositorios y servicios; las pruebas los sustituyen).
+- `lib/ui/`: `textos.dart` (todo texto visible y el mensaje de cada código de error), `formato.dart` (dinero, medidas, fechas), `estilo.dart` (colores, tamaños y letra), `componentes/` y una carpeta por sección con sus pantallas y controladores.
+- Rutas: las cinco pestañas son ramas de un `StatefulShellRoute` (`/inicio`, `/proyectos`, `/catalogo`, `/cobro`, `/ajustes`) y cada una conserva su estado. Lo que ocupa toda la pantalla (formulario, resultado, modo cliente) va en el navegador raíz, encima de la barra.
+- Los reintentos automáticos de Riverpod están apagados: un error se muestra con su acción, no se repite a escondidas.
 
 ## 5. Capacidades del teléfono
 

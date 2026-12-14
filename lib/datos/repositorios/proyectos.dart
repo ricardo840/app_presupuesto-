@@ -7,6 +7,7 @@ import '../base.dart';
 import '../error_datos.dart';
 import '../estados.dart';
 import '../modelos/proyecto.dart';
+import '../presupuestos.dart';
 import '../reloj.dart';
 import 'clientes.dart' show normalizarBusqueda;
 
@@ -412,9 +413,43 @@ class RepositorioProyectos {
         if (nuevo == EstadoTrabajo.aprobado && f.opcionElegidaId == null) {
           throw ErrorDatos('falta_elegir_opcion', detalle: 'proyecto $id');
         }
-        // F3-T4: al pasar a `enviado` se congelan aquí todas las opciones,
-        // dentro de esta misma transacción.
+        // Congelar vive aquí, en la misma transacción: no hay forma de
+        // enviar sin congelar (docs/MODELO_DE_DATOS.md §4).
         final ahora = _ahora();
+        final calculador = CalculadorOpciones(_base);
+        final porCongelar = <(int, Congelacion)>[];
+        if (nuevo == EstadoTrabajo.enviado) {
+          final todas = await opciones(id);
+          var validas = 0;
+          for (final o in todas) {
+            if (o.congelada) {
+              if (o.datos.totalCentavos != null) validas++;
+              continue;
+            }
+            final c = await calculador.preparar(o, ahora);
+            if (!c.hayErrores) validas++;
+            porCongelar.add((o.id, c));
+          }
+          if (validas == 0) {
+            throw ErrorDatos('sin_opciones_validas', detalle: 'proyecto $id');
+          }
+        } else if (nuevo == EstadoTrabajo.aprobado) {
+          final e = (await opcion(f.opcionElegidaId!))!;
+          if (e.congelada) {
+            if (e.datos.totalCentavos == null) {
+              throw ErrorDatos('opcion_con_errores', detalle: 'opcion ${e.id}');
+            }
+          } else {
+            final c = await calculador.preparar(e, ahora);
+            if (c.hayErrores) {
+              throw ErrorDatos('opcion_con_errores', detalle: 'opcion ${e.id}');
+            }
+            porCongelar.add((e.id, c));
+          }
+        }
+        for (final (opcionId, c) in porCongelar) {
+          await calculador.escribir(opcionId, c);
+        }
         await (_base.update(
           _base.proyectos,
         )..where((t) => t.id.equals(id))).write(
@@ -434,6 +469,34 @@ class RepositorioProyectos {
         );
       });
 
+  /// Para un trabajo ya enviado con opciones nuevas: congela solo esas y
+  /// renueva `enviado_en`. Sin opciones nuevas no hace nada.
+  Future<void> reenviar(int id) => _base.transaction(() async {
+    final p = _aProyecto(await _fila(id));
+    if (p.estado != EstadoTrabajo.enviado) {
+      throw ErrorDatos(
+        'transicion_invalida',
+        detalle: '${p.estado?.clave ?? 'modelo'} → enviado',
+      );
+    }
+    final nuevas = [
+      for (final o in await opciones(id))
+        if (!o.congelada) o,
+    ];
+    if (nuevas.isEmpty) return;
+    final ahora = _ahora();
+    final calculador = CalculadorOpciones(_base);
+    final listas = <(int, Congelacion)>[
+      for (final o in nuevas) (o.id, await calculador.preparar(o, ahora)),
+    ];
+    for (final (opcionId, c) in listas) {
+      await calculador.escribir(opcionId, c);
+    }
+    await (_base.update(_base.proyectos)..where((t) => t.id.equals(id))).write(
+      ProyectosCompanion(enviadoEn: Value(ahora), actualizadoEn: Value(ahora)),
+    );
+  });
+
   /// Solo en borrador (como preferencia) o enviado; un modelo siempre puede.
   Future<void> elegirOpcion(int id, int? opcionId) =>
       _base.transaction(() async {
@@ -448,6 +511,9 @@ class RepositorioProyectos {
           final o = await _filaOpcion(opcionId);
           if (o.proyectoId != id) {
             throw ErrorDatos('opcion_ajena', detalle: 'opcion $opcionId');
+          }
+          if (o.congelada && o.totalCentavos == null) {
+            throw ErrorDatos('opcion_con_errores', detalle: 'opcion $opcionId');
           }
         }
         await (_base.update(

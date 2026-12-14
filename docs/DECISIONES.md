@@ -107,3 +107,9 @@ Lino no ha respondido P-12. `por_m2` y `material_por_factor` de `assets/semillas
 
 **D-034 · 2026-12-12 · `archive` para el respaldo en zip.**
 Revisado en pub.dev: `archive` 4.7.1 (2026-11-13, MIT, 909 recomendaciones, todas las plataformas). Es el candidato de `docs/ARQUITECTURA.md` §6 y lo usa F3-T6.
+
+**D-035 · 2026-12-14 · Lino pidió no detenerse al cerrar la fase 3.**
+Escribió "tú sigue trabajando hasta que se acaben los tokens". La fase 3 se cierra igual (verificación, etiqueta y lista de prueba), pero la fase 4 empieza sin esperar su revisión. Lo que anote en "Correcciones de Lino" se atiende antes que cualquier otra tarea.
+
+**D-036 · 2026-12-14 · Riverpod, go_router e intl para la interfaz.**
+Revisados en pub.dev: `flutter_riverpod` 3.5.0 (2026-11-06, MIT, dash-overflow.net), `go_router` 18.2.0 (2026-12-07, BSD-3, flutter.dev; ya usa `cupertino_ui`) e `intl` 0.20.3 (2026-06-25, BSD-3, dart.dev). Son los candidatos de `docs/ARQUITECTURA.md` §6. Sin generación de código en Riverpod: los proveedores se escriben a mano para no sumar otro paso de construcción.

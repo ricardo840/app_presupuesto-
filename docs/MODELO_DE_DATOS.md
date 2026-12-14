@@ -154,6 +154,11 @@ Mientras una opción no está congelada, se recalcula con el catálogo, las tari
 ```
 
 - `receta` es el documento completo, no una referencia. `catalogo.articulos` trae solo los artículos que el trabajo usa, con el precio de ese momento.
+- `catalogo.articulos` incluye también los que nombra la receta entre comillas (`art_precio("…")`), los que nombra un dato del trabajo y los de parámetros que esta vez no se usaron, para que la entrada se pueda volver a calcular igual.
+- Un borrador usa la última versión de su receta, aunque se haya creado con otra. Al congelar, `receta_version` queda con la versión usada. Los datos del trabajo son los de la opción sobre los defectos de los campos vigentes; un campo que ya no existe se ignora.
+- Si la receta ya no existe, el resultado trae el problema `receta_desconocida`.
+- Una opción con errores también se congela, sin evaluación ni renglones, pero no se puede elegir: `opcion_con_errores`. Si ninguna se puede calcular, el trabajo no se envía: `sin_opciones_validas`.
+- "Enviar" otra vez un trabajo ya enviado congela solo las opciones nuevas y renueva `enviado_en`; las ya congeladas no se tocan. Al aprobar, si la elegida sigue editable, se congela en ese momento.
 - Una opción congelada se muestra, se imprime y se comparte desde `resultado`; nunca se recalcula.
 - Pruebas obligatorias: (a) después de congelar, cambiar precios, tarifas y receta no altera lo que se muestra; (b) `calcularPresupuesto(instantanea.entrada)` reproduce `instantanea.resultado` exactamente.
 
@@ -193,5 +198,7 @@ Al primer arranque se cargan desde `assets/semillas/`, todo marcado como EJEMPLO
 - tabla de calibres;
 - las cuatro recetas de ejemplo y su asignación por plantilla;
 - tarifas y campos del trabajo iniciales (los de `test/fixtures/entradas/parametros.json`).
+
+Se cargan una sola vez, todas o ninguna, y queda la marca `semillas` en `ajustes_app` con su versión y fecha. Si el usuario borra los ejemplos, no vuelven. Una base que ya trae datos (un respaldo) no las recibe.
 
 Las semillas de la app pueden cambiar con el tiempo. Los archivos de `test/fixtures/` no: son de las pruebas.

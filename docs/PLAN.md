@@ -140,7 +140,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Clientes, proyectos, opciones, fotos y horas. Folio consecutivo por año. Estados de §3.
   *Hecho cuando:* cada transición válida funciona y cada inválida da `transicion_invalida`; un proyecto siempre tiene al menos una opción.
 
-- [ ] **F3-T4 · Instantáneas** · I +R
+- [x] **F3-T4 · Instantáneas** · I +R
   §4, "Duplicar para modificar" y "Usar como base". Incluye leer de regreso un resultado guardado: `ResultadoPresupuesto.fromJson`, con `Medicion` y `Problema` (D-031).
   *Hecho cuando:* pasan las pruebas (a) y (b) de §4; una opción congelada no se puede editar.
 

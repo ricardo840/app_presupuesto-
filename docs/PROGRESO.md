@@ -299,3 +299,10 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
 - Sin verificar en dispositivo: exportar e importar en el teléfono, y elegir el archivo (llega con F4-T11).
 - Para revisar por Lino: nada. Un descuido de los agentes dejó dos procesos de prueba abiertos que bloqueaban las pruebas; se identificaron como propios y se cerraron.
 - Sigue: F3-T4.
+
+## 2026-12-14 · F3-T4 · Instantáneas
+
+- Hecho: `lib/datos/presupuestos.dart` (`ServicioPresupuestos`: calcular en vivo, leer lo congelado, duplicar para modificar y usar como base) y `modelos/instantanea.dart`. Congelar vive dentro de `cambiarEstado`, en la misma transacción: no hay forma de enviar sin congelar. Antes de guardar una instantánea se comprueba que se pueda volver a calcular idéntica. Lo programó el implementador; lo leyeron el director y el revisor.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 1065 pruebas en verde (junto con F3-T5); las pruebas (a) y (b) de `docs/MODELO_DE_DATOS.md` §4 pasan con los 5 trabajos dorados y las 4 recetas; oráculo `ok`.
+- Decisiones: las reglas que faltaban (opciones con errores, reenviar, aprobar una opción editable) están en `docs/MODELO_DE_DATOS.md` §4. El revisor hizo notar que un material nombrado en un dato del trabajo no entraba a la instantánea y bloqueaba el envío: corregido por el director, con su prueba.
+- Sigue: F3-T5.
