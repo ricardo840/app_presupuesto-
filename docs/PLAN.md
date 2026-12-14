@@ -156,7 +156,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
 
 `docs/ESPECIFICACION.md` §3 y §4, `.claude/rules/interfaz.md`. Al cerrar, Lino puede cotizar un trabajo real en el teléfono.
 
-- [ ] **F4-T1 · Arranque, navegación y componentes** · D→I
+- [x] **F4-T1 · Arranque, navegación y componentes** · D→I
   Tema claro y oscuro, cinco pestañas, estado y rutas, componentes base, `textos.dart`, formato de dinero y medidas. El arranque abre la base, llama a `recuperar()` y carga las semillas (`docs/ARQUITECTURA.md` §4).
   *Hecho cuando:* una prueba de widget recorre las cinco pestañas; los formatos `$12,345.00` y `1.20 m` tienen pruebas.
 

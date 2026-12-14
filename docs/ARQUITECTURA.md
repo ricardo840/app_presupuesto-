@@ -99,6 +99,15 @@ Hasta dónde llega cuando algo falla: si la plantilla no se puede generar, solo 
 - Rutas: las cinco pestañas son ramas de un `StatefulShellRoute` (`/inicio`, `/proyectos`, `/catalogo`, `/cobro`, `/ajustes`) y cada una conserva su estado. Lo que ocupa toda la pantalla (formulario, resultado, modo cliente) va en el navegador raíz, encima de la barra.
 - Los reintentos automáticos de Riverpod están apagados: un error se muestra con su acción, no se repite a escondidas.
 
+### 4.1 El presupuesto en edición
+
+- Un controlador (`lib/ui/presupuesto/controlador_edicion.dart`) tiene los datos de la opción y su resultado. Cada cambio recalcula en el momento, en memoria, con un **contexto de cálculo** ya leído de la base (catálogo, tarifas, campos, recetas vigentes); si algo de eso cambia en otra pantalla, el contexto se renueva y se recalcula.
+- Un campo con texto que no se entiende ("abc", `1..2`) se queda como lo escribió el usuario, con su error al lado, y mientras tanto no hay total: nunca se calcula con un valor que no está en pantalla.
+- El trabajo se crea en la base con el primer cambio, como borrador, y desde ahí se guarda solo: se junta lo escrito en 400 ms y se escribe en orden; también al salir de la pantalla y al mandar la app al fondo. Entrar y salir sin tocar nada no deja un borrador vacío.
+- El título se pone solo ("Reja de ventana 1.20 × 1.00 m") hasta que el usuario escribe el suyo.
+- Los materiales con que empieza un trabajo nuevo son los últimos que se usaron en ese tipo de trabajo (`ajustes_app`, `ultimos_materiales`); la primera vez, los de las semillas. Si uno ya no está activo, el campo queda vacío y lo pide.
+- Unidades en el formulario: las medidas que no pasan de 1 m (separación, holguras, anclas) se capturan en centímetros; las demás, en la unidad elegida en Ajustes (metros por defecto).
+
 ## 5. Capacidades del teléfono
 
 Cada capacidad va detrás de una interfaz propia, con una implementación real y un doble para pruebas:

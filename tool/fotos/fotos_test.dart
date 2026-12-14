@@ -1,0 +1,88 @@
+/// Fotografía las pantallas sin teléfono, para revisarlas a simple vista.
+///
+///     flutter test tool/fotos/fotos_test.dart
+///
+/// Deja un PNG por pantalla en `build/fotos/`. No compara nada: no es parte de
+/// la verificación.
+library;
+
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:linforge/app/app.dart';
+
+import '../../test/ui/soporte_ui.dart';
+
+const Size _telefono = Size(393, 852);
+const String _destino = 'build/fotos';
+
+/// En las pruebas la letra es de cuadritos; aquí se carga una de verdad.
+Future<void> _cargarLetras() async {
+  final flutter = Directory(Platform.resolvedExecutable).path
+      .replaceAll(r'\', '/')
+      .split('/bin/cache/')
+      .first;
+  Future<ByteData> leer(String ruta) async =>
+      ByteData.sublistView(File(ruta).readAsBytesSync());
+  final material = '$flutter/bin/cache/artifacts/material_fonts';
+  for (final familia in ['FlutterTest', 'Ahem', 'CupertinoSystemText']) {
+    final letra = FontLoader(familia);
+    for (final peso in ['regular', 'medium', 'bold']) {
+      letra.addFont(leer('$material/roboto-$peso.ttf'));
+    }
+    await letra.load();
+  }
+  final paquetes = File('.dart_tool/package_config.json').readAsStringSync();
+  final iconos = RegExp(r'"rootUri": "file:///([^"]*cupertino_icons[^"]*)"')
+      .firstMatch(paquetes)!
+      .group(1)!;
+  await (FontLoader(
+    'packages/cupertino_icons/CupertinoIcons',
+  )..addFont(leer('$iconos/assets/CupertinoIcons.ttf'))).load();
+}
+
+Future<void> _foto(WidgetTester tester, String nombre) async {
+  final capa = tester.renderObject<RenderObject>(find.byType(LinForgeApp));
+  RenderObject? nodo = capa;
+  while (nodo != null && !nodo.isRepaintBoundary) {
+    nodo = nodo.parent;
+  }
+  await tester.runAsync(() async {
+    final capaPintada = nodo!.debugLayer! as OffsetLayer;
+    final imagen = await capaPintada.toImage(
+      Offset.zero & _telefono,
+      pixelRatio: 2,
+    );
+    final bytes = await imagen.toByteData(format: ui.ImageByteFormat.png);
+    File('$_destino/$nombre.png')
+      ..createSync(recursive: true)
+      ..writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  setUpAll(_cargarLetras);
+
+  for (final (tema, brillo) in [
+    ('claro', Brightness.light),
+    ('oscuro', Brightness.dark),
+  ]) {
+    testWidgets('pestañas en $tema', (tester) async {
+      await montarApp(tester, tamano: _telefono, brillo: brillo);
+      for (final pestana in [
+        'Inicio',
+        'Proyectos',
+        'Catálogo',
+        'Cobro',
+        'Ajustes',
+      ]) {
+        await tocarPestana(tester, pestana);
+        await tester.pump(const Duration(milliseconds: 300));
+        await _foto(tester, '${pestana.toLowerCase()}_$tema');
+      }
+    });
+  }
+}

@@ -336,3 +336,12 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 1. Sin teléfono: lee la lista de los 59 materiales de ejemplo (`assets/semillas/catalogo.json`) con Hugo. → Dice cuáles usa, cuáles sobran y cuáles faltan; anótalo en H-02. Los precios son inventados.
 2. Sin teléfono: dile los estados de un trabajo: borrador, enviado, aprobado, en proceso, terminado o rechazado. → Deben alcanzarle para su forma de trabajar; si falta uno ("con anticipo", por ejemplo), anótalo en "Correcciones de Lino".
 3. Sin teléfono: confírmale que, al enviar un presupuesto, el precio queda fijo aunque suba el acero, y que para cambiarlo se hace una copia. → Debe parecerle bien.
+
+## 2026-12-14 · F4-T1 · Arranque, navegación y componentes
+
+- Hecho: la app ya abre con cinco secciones (Inicio, Proyectos, Catálogo, Cobro y Ajustes), tema claro y oscuro, y arranca abriendo la base, recuperando lo que haya quedado a medias y cargando las semillas. `lib/app/` tiene arranque, rutas y proveedores; `lib/ui/` tiene estilo, formatos, textos con el mensaje de cada código de error, y los componentes. El director fijó el contrato; lo programó el implementador.
+- En paralelo se adelantaron, en sus propios commits: las ayudas de las medidas en palabras del taller y el contexto de cálculo en memoria (F4-T4), y la lógica del editor simple (F4-T7).
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 1215 pruebas en verde; una prueba recorre las cinco pestañas con la base y las semillas reales; todas caben en 360×640 con la letra al 200 %; el contraste de cada color es de 4.5 o más; oráculo `ok`.
+- Decisiones: D-036 (Riverpod y go_router) y D-037 (fotos de las pantallas sin teléfono). El director revisó las pantallas en imagen y corrigió dos desalineaciones.
+- Sin verificar en dispositivo: abrir la base y cargar las semillas en el teléfono. Lino lo conectará más tarde.
+- Sigue: F4-T2.

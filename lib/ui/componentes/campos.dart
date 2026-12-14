@@ -1,0 +1,650 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
+
+import '../estilo.dart';
+import '../formato.dart';
+import '../textos.dart';
+
+/// Encabezado y pie comunes de un campo: etiqueta arriba; ayuda o error
+/// debajo.
+class _MarcoCampo extends StatelessWidget {
+  const _MarcoCampo({
+    required this.etiqueta,
+    required this.campo,
+    this.ayuda,
+    this.error,
+  });
+
+  final String etiqueta;
+  final Widget campo;
+  final String? ayuda;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(etiqueta, style: Estilo.negrita(context)),
+        const SizedBox(height: Espacio.xs),
+        campo,
+        if (error != null) ...[
+          const SizedBox(height: Espacio.xs),
+          Text(error!, style: Estilo.chica(context, color: p.error)),
+        ] else if (ayuda != null) ...[
+          const SizedBox(height: Espacio.xs),
+          Text(ayuda!, style: Estilo.chica(context)),
+        ],
+      ],
+    );
+  }
+}
+
+/// Campo que lee lo escrito con [leer]. Conserva el texto del usuario aunque
+/// esté mal y solo entrega el valor ya convertido (o `null`).
+class _CampoLeido<T> extends StatefulWidget {
+  const _CampoLeido({
+    required this.etiqueta,
+    required this.valor,
+    required this.alCambiar,
+    required this.leer,
+    required this.escribir,
+    required this.mensajeInvalido,
+    required this.teclado,
+    this.unidad,
+    this.prefijo,
+    this.ayuda,
+    this.error,
+  });
+
+  final String etiqueta;
+  final T? valor;
+  final ValueChanged<T?> alCambiar;
+  final T? Function(String texto) leer;
+  final String Function(T valor) escribir;
+  final String mensajeInvalido;
+  final TextInputType teclado;
+  final String? unidad;
+
+  /// Va antes de lo escrito (`$`).
+  final String? prefijo;
+  final String? ayuda;
+  final String? error;
+
+  @override
+  State<_CampoLeido<T>> createState() => _CampoLeidoState<T>();
+}
+
+class _CampoLeidoState<T> extends State<_CampoLeido<T>> {
+  late final TextEditingController _c = TextEditingController(
+    text: widget.valor == null ? '' : widget.escribir(widget.valor as T),
+  );
+  bool _invalido = false;
+
+  @override
+  void didUpdateWidget(_CampoLeido<T> viejo) {
+    super.didUpdateWidget(viejo);
+    // Un valor nuevo desde fuera reemplaza el texto; el eco de lo que el
+    // usuario acaba de escribir no.
+    if (widget.valor != viejo.valor && widget.valor != widget.leer(_c.text)) {
+      _c.text = widget.valor == null ? '' : widget.escribir(widget.valor as T);
+      _invalido = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _cambio(String texto) {
+    final v = widget.leer(texto);
+    final vacio = texto.trim().isEmpty;
+    setState(() => _invalido = v == null && !vacio);
+    widget.alCambiar(v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    final error = widget.error ?? (_invalido ? widget.mensajeInvalido : null);
+    return _MarcoCampo(
+      etiqueta: widget.etiqueta,
+      ayuda: widget.ayuda,
+      error: error,
+      campo: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: Espacio.toque),
+        child: CupertinoTextField(
+          controller: _c,
+          keyboardType: widget.teclado,
+          onChanged: _cambio,
+          style: Estilo.base(context),
+          cursorColor: p.acento,
+          padding: const EdgeInsets.symmetric(
+            horizontal: Espacio.m,
+            vertical: Espacio.m,
+          ),
+          decoration: BoxDecoration(
+            color: p.superficie,
+            border: Border.all(
+              color: error != null ? p.error : p.borde,
+              width: error != null ? 2 : 1,
+            ),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          prefix: widget.prefijo == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(left: Espacio.m),
+                  child: Text(widget.prefijo!, style: Estilo.suave(context)),
+                ),
+          suffix: widget.unidad == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsets.only(right: Espacio.m),
+                  child: Text(widget.unidad!, style: Estilo.suave(context)),
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Texto libre.
+class CampoTexto extends StatelessWidget {
+  const CampoTexto({
+    super.key,
+    required this.etiqueta,
+    required this.valor,
+    required this.alCambiar,
+    this.ayuda,
+    this.error,
+    this.teclado = TextInputType.text,
+  });
+
+  final String etiqueta;
+  final String valor;
+  final ValueChanged<String> alCambiar;
+  final String? ayuda;
+  final String? error;
+  final TextInputType teclado;
+
+  @override
+  Widget build(BuildContext context) => _CampoLeido<String>(
+    etiqueta: etiqueta,
+    valor: valor,
+    alCambiar: (v) => alCambiar(v ?? ''),
+    leer: (t) => t,
+    escribir: (v) => v,
+    mensajeInvalido: '',
+    teclado: teclado,
+    ayuda: ayuda,
+    error: error,
+  );
+}
+
+/// Número decimal (cantidades, porcentajes). Entrega `null` si está vacío o
+/// mal escrito.
+class CampoNumero extends StatelessWidget {
+  const CampoNumero({
+    super.key,
+    required this.etiqueta,
+    required this.valor,
+    required this.alCambiar,
+    this.unidad,
+    this.ayuda,
+    this.error,
+  });
+
+  final String etiqueta;
+  final double? valor;
+  final ValueChanged<double?> alCambiar;
+  final String? unidad;
+  final String? ayuda;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) => _CampoLeido<double>(
+    etiqueta: etiqueta,
+    valor: valor,
+    alCambiar: alCambiar,
+    leer: leerNumero,
+    escribir: (v) => numero(v, decimales: 4),
+    mensajeInvalido: Textos.numeroInvalido,
+    teclado: const TextInputType.numberWithOptions(decimal: true),
+    unidad: unidad,
+    ayuda: ayuda,
+    error: error,
+  );
+}
+
+/// Dinero. Entrega centavos enteros.
+class CampoDinero extends StatelessWidget {
+  const CampoDinero({
+    super.key,
+    required this.etiqueta,
+    required this.centavos,
+    required this.alCambiar,
+    this.ayuda,
+    this.error,
+  });
+
+  final String etiqueta;
+  final int? centavos;
+  final ValueChanged<int?> alCambiar;
+  final String? ayuda;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) => _CampoLeido<int>(
+    etiqueta: etiqueta,
+    valor: centavos,
+    alCambiar: alCambiar,
+    leer: leerDinero,
+    escribir: (v) => dinero(v).replaceFirst('\$', ''),
+    mensajeInvalido: Textos.dineroInvalido,
+    teclado: const TextInputType.numberWithOptions(decimal: true),
+    prefijo: '\$',
+    ayuda: ayuda,
+    error: error,
+  );
+}
+
+/// Medida: el usuario escribe en [unidad] y el campo entrega milímetros.
+class CampoMedida extends StatelessWidget {
+  const CampoMedida({
+    super.key,
+    required this.etiqueta,
+    required this.mm,
+    required this.alCambiar,
+    this.unidad = UnidadMedida.metros,
+    this.ayuda,
+    this.error,
+  });
+
+  final String etiqueta;
+  final double? mm;
+  final ValueChanged<double?> alCambiar;
+  final UnidadMedida unidad;
+  final String? ayuda;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) => _CampoLeido<double>(
+    etiqueta: etiqueta,
+    valor: mm,
+    alCambiar: alCambiar,
+    leer: (t) => leerMedida(t, unidad),
+    escribir: (v) => textoMedida(v, unidad),
+    mensajeInvalido: Textos.medidaInvalida,
+    teclado: const TextInputType.numberWithOptions(decimal: true),
+    unidad: unidad.sufijo,
+    ayuda: ayuda,
+    error: error,
+  );
+}
+
+/// Sí o no. Toda la fila se toca.
+class CampoInterruptor extends StatelessWidget {
+  const CampoInterruptor({
+    super.key,
+    required this.etiqueta,
+    required this.valor,
+    required this.alCambiar,
+    this.ayuda,
+  });
+
+  final String etiqueta;
+  final bool valor;
+  final ValueChanged<bool> alCambiar;
+  final String? ayuda;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    return Semantics(
+      toggled: valor,
+      label: etiqueta,
+      excludeSemantics: true,
+      onTap: () => alCambiar(!valor),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => alCambiar(!valor),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: Espacio.toque),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(etiqueta, style: Estilo.base(context)),
+                    if (ayuda != null)
+                      Text(ayuda!, style: Estilo.chica(context)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: Espacio.m),
+              IgnorePointer(
+                child: CupertinoSwitch(
+                  value: valor,
+                  activeTrackColor: p.acento,
+                  onChanged: (_) {},
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class OpcionCampo<T> {
+  const OpcionCampo(this.valor, this.texto);
+
+  final T valor;
+  final String texto;
+}
+
+/// Elegir una opción. Pocas opciones quedan a la vista; si son muchas, se
+/// elige de una lista en una hoja.
+class CampoOpciones<T> extends StatelessWidget {
+  const CampoOpciones({
+    super.key,
+    required this.etiqueta,
+    required this.opciones,
+    required this.valor,
+    required this.alCambiar,
+    this.ayuda,
+    this.error,
+    this.maximoVisibles = 4,
+  });
+
+  final String etiqueta;
+  final List<OpcionCampo<T>> opciones;
+  final T? valor;
+  final ValueChanged<T> alCambiar;
+  final String? ayuda;
+  final String? error;
+  final int maximoVisibles;
+
+  OpcionCampo<T>? get _actual {
+    for (final o in opciones) {
+      if (o.valor == valor) return o;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    final Widget campo;
+    if (opciones.length <= maximoVisibles) {
+      campo = Wrap(
+        spacing: Espacio.s,
+        runSpacing: Espacio.s,
+        children: [
+          for (final o in opciones)
+            _Opcion(
+              texto: o.texto,
+              elegida: o.valor == valor,
+              alTocar: () => alCambiar(o.valor),
+            ),
+        ],
+      );
+    } else {
+      campo = Semantics(
+        button: true,
+        label: '$etiqueta: ${_actual?.texto ?? Textos.sinElegir}',
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () async {
+            final r = await showCupertinoModalPopup<OpcionCampo<T>>(
+              context: context,
+              builder: (c) => _HojaOpciones<T>(
+                titulo: etiqueta,
+                opciones: opciones,
+                valor: valor,
+              ),
+            );
+            if (r != null) alCambiar(r.valor);
+          },
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: p.superficie,
+              border: Border.all(color: error != null ? p.error : p.borde),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: Espacio.toque),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Espacio.m,
+                  vertical: Espacio.m,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        _actual?.texto ?? Textos.sinElegir,
+                        style: Estilo.base(context),
+                      ),
+                    ),
+                    Icon(
+                      CupertinoIcons.chevron_down,
+                      size: 20,
+                      color: p.textoSuave,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return _MarcoCampo(
+      etiqueta: etiqueta,
+      campo: campo,
+      ayuda: ayuda,
+      error: error,
+    );
+  }
+}
+
+class _Opcion extends StatelessWidget {
+  const _Opcion({
+    required this.texto,
+    required this.elegida,
+    required this.alTocar,
+  });
+
+  final String texto;
+  final bool elegida;
+  final VoidCallback alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    return Semantics(
+      button: true,
+      selected: elegida,
+      label: texto,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: alTocar,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: Espacio.toque,
+            minWidth: Espacio.toque,
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: elegida ? p.acento : p.superficie,
+              border: Border.all(color: elegida ? p.acento : p.borde),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Espacio.l,
+                vertical: Espacio.m,
+              ),
+              child: Text(
+                texto,
+                textAlign: TextAlign.center,
+                style: Estilo.base(
+                  context,
+                  color: elegida ? p.textoSobreAcento : p.texto,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HojaOpciones<T> extends StatelessWidget {
+  const _HojaOpciones({
+    required this.titulo,
+    required this.opciones,
+    required this.valor,
+  });
+
+  final String titulo;
+  final List<OpcionCampo<T>> opciones;
+  final T? valor;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    final alto = MediaQuery.sizeOf(context).height * 0.7;
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: p.superficie,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: alto),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(Espacio.l),
+                  child: Text(titulo, style: Estilo.negrita(context)),
+                ),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final o in opciones)
+                        _FilaOpcion(
+                          texto: o.texto,
+                          elegida: o.valor == valor,
+                          alTocar: () => Navigator.of(context).pop(o),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FilaOpcion extends StatelessWidget {
+  const _FilaOpcion({
+    required this.texto,
+    required this.elegida,
+    required this.alTocar,
+  });
+
+  final String texto;
+  final bool elegida;
+  final VoidCallback alTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    return Semantics(
+      button: true,
+      selected: elegida,
+      label: texto,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: alTocar,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: Espacio.toque),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Espacio.l,
+              vertical: Espacio.m,
+            ),
+            child: Row(
+              children: [
+                Expanded(child: Text(texto, style: Estilo.base(context))),
+                if (elegida)
+                  Icon(CupertinoIcons.checkmark, size: 22, color: p.acento),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Caja de búsqueda con el icono de lupa y botón para borrar.
+class Buscador extends StatelessWidget {
+  const Buscador({
+    super.key,
+    required this.alCambiar,
+    this.controlador,
+    this.sugerencia = Textos.buscar,
+  });
+
+  final ValueChanged<String> alCambiar;
+  final TextEditingController? controlador;
+  final String sugerencia;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: Espacio.toque),
+      child: CupertinoTextField(
+        controller: controlador,
+        onChanged: alCambiar,
+        placeholder: sugerencia,
+        placeholderStyle: Estilo.suave(context),
+        style: Estilo.base(context),
+        clearButtonMode: OverlayVisibilityMode.editing,
+        clearButtonSemanticLabel: Textos.limpiarBusqueda,
+        padding: const EdgeInsets.all(Espacio.m),
+        prefix: Padding(
+          padding: const EdgeInsets.only(left: Espacio.m),
+          child: Icon(CupertinoIcons.search, color: p.textoSuave),
+        ),
+        decoration: BoxDecoration(
+          color: p.superficie,
+          border: Border.all(color: p.borde),
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+  }
+}

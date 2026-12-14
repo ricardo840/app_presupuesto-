@@ -111,5 +111,8 @@ Revisado en pub.dev: `archive` 4.7.1 (2026-11-13, MIT, 909 recomendaciones, toda
 **D-035 · 2026-12-14 · Lino pidió no detenerse al cerrar la fase 3.**
 Escribió "tú sigue trabajando hasta que se acaben los tokens". La fase 3 se cierra igual (verificación, etiqueta y lista de prueba), pero la fase 4 empieza sin esperar su revisión. Lo que anote en "Correcciones de Lino" se atiende antes que cualquier otra tarea.
 
-**D-036 · 2026-12-14 · Riverpod, go_router e intl para la interfaz.**
-Revisados en pub.dev: `flutter_riverpod` 3.5.0 (2026-11-06, MIT, dash-overflow.net), `go_router` 18.2.0 (2026-12-07, BSD-3, flutter.dev; ya usa `cupertino_ui`) e `intl` 0.20.3 (2026-06-25, BSD-3, dart.dev). Son los candidatos de `docs/ARQUITECTURA.md` §6. Sin generación de código en Riverpod: los proveedores se escriben a mano para no sumar otro paso de construcción.
+**D-036 · 2026-12-14 · Riverpod y go_router para la interfaz.**
+Revisados en pub.dev: `flutter_riverpod` 3.5.0 (2026-11-06, MIT, dash-overflow.net) y `go_router` 18.2 (2026-12-07, BSD-3, flutter.dev; ya usa `cupertino_ui`). Son los candidatos de `docs/ARQUITECTURA.md` §6. `intl` no hizo falta: los formatos de dinero, medidas y fechas son funciones propias con sus pruebas. Sin generación de código en Riverpod: los proveedores se escriben a mano para no sumar otro paso de construcción.
+
+**D-037 · 2026-12-14 · Fotos de las pantallas sin teléfono.**
+`flutter test tool/fotos/fotos_test.dart` deja en `build/fotos/` una imagen de cada pantalla, en claro y oscuro, con letra de verdad. El director las revisa en cada tarea de interfaz: en la primera corrida mostraron dos desalineaciones que las pruebas no veían. No compara nada y no forma parte de `verify`. Se corre sola, sin mezclarla con `test/` en el mismo comando.
