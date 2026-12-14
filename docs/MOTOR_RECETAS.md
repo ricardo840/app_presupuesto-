@@ -319,3 +319,37 @@ Con el modo `categorias`, la utilidad, los consumibles y el redondeo (762.23 en 
 | Calibración | prueba sintética de la sección 8 |
 
 El dinero se compara exacto, al centavo.
+
+## 12. Editor simple
+
+El herrero arma su forma de cobrar sin ver fórmulas: elige **qué** se cobra y **a cuánto**. `lib/motor/recetas/editor_simple.dart` convierte esa descripción en un concepto, y reconoce cuándo un concepto existente se puede mostrar así. Lo que no se reconoce se edita en el editor avanzado; nunca se simplifica perdiendo algo.
+
+Una **línea simple** tiene nombre, categoría, visibilidad, una condición y uno o más **términos** que se suman (`$500 fijos + $12 por cada km`). Un término es una base por un valor:
+
+| Base | Fórmula | Se lee | Categoría sugerida |
+|---|---|---|---|
+| `fija` | `V` | cantidad fija | `extra` |
+| `area` | `area_m2 * V` | por metro cuadrado | `global` |
+| `largo` | `largo_m * V` | por metro lineal | `global` |
+| `peso` | `kg_acero * V` | por kilo de acero | `global` |
+| `hojas` | `num_hojas * V` | por hoja | `global` |
+| `pintura` | `m2_pintura * V` | por metro cuadrado pintado | `material` |
+| `uniones` | `uniones * V` | por unión soldada | `mano_obra` |
+| `cortes` | `cortes * V` | por corte | `mano_obra` |
+| `material` | `costo_material_compra * V` | sobre el material comprado | `material` |
+| `herrajes` | `costo_herrajes * V` | sobre los herrajes | `material` |
+| `dato` | `<campo> * V` | por cada unidad de un dato del trabajo (número) | `extra` |
+| `sobre_material` | `total_material * V` | % sobre lo cobrado de material | `mano_obra` |
+| `sobre_costo` | `costo_directo * V` | % de utilidad sobre el costo | `utilidad` |
+| `descuento` | `-subtotal * V` | % de descuento | `descuento` |
+| `impuesto` | `base_impuesto * V` | % de IVA | `impuesto` |
+
+`descuento` e `impuesto` van solos, sin otros términos, y solo en su categoría. `sobre_costo` solo va en `utilidad`. Así nunca se arma un ciclo.
+
+Un **valor** `V` es: un número (`1850`), un porcentaje (`30%`), una tarifa (`tarifa_m2_porton`), "el costo más un porcentaje" (`(1 + merma)`, `(1 + 5%)`) o uno distinto por tipo de trabajo (`si(tipo == "porton_abatible", 1850, 1100)`, anidado si hay más tipos; el último vale para los demás).
+
+La **condición** es una de tres: siempre; si un dato o tarifa de sí o no está activo (`con_instalacion`); o si una tarifa es mayor que cero (`pct_descuento > 0`).
+
+Reconocer compara el árbol de la fórmula, no el texto: los espacios y los paréntesis de sobra no importan; el orden sí (`V * area_m2` no se reconoce). Escribir y volver a reconocer da la misma línea simple, y la fórmula escrita da siempre el mismo resultado que la original.
+
+**Claves.** El usuario nunca escribe una clave: `clavePara(nombre, ocupados)` la saca del nombre ("Mano de obra" → `mano_de_obra`), sin acentos ni ñ, y agrega `_2`, `_3`… si está ocupada o reservada.

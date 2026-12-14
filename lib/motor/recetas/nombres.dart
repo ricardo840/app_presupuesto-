@@ -92,6 +92,47 @@ bool esNombreReservado(String nombre) =>
     funcionesFormula.contains(nombre) ||
     nombre.startsWith('x_');
 
+const Map<String, String> _acentos = {
+  'á': 'a', 'à': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a', //
+  'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e', //
+  'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i', //
+  'ó': 'o', 'ò': 'o', 'ô': 'o', 'ö': 'o', 'õ': 'o', //
+  'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u', //
+  'ñ': 'n', 'ç': 'c',
+};
+
+/// Largo máximo de la parte sacada del nombre, sin el sufijo `_2`, `_3`…
+const int _largoMaximoClave = 40;
+
+/// Clave sacada de un nombre para mostrar: minúsculas, sin acentos ni `ñ`,
+/// lo demás como `_`. Si choca con [ocupados] o con un reservado agrega `_2`,
+/// `_3`… No modifica [ocupados]. El resultado cumple [esClaveValida].
+String clavePara(String nombre, Set<String> ocupados) {
+  final b = StringBuffer();
+  for (final r in nombre.toLowerCase().runes) {
+    final ch = String.fromCharCode(r);
+    if (_minuscula(r) || _digito(r)) {
+      b.write(ch);
+    } else {
+      b.write(_acentos[ch] ?? '_');
+    }
+  }
+  var base = b.toString().replaceAll(RegExp('_+'), '_');
+  base = base.replaceAll(RegExp('^_|_\$'), '');
+  if (base.length > _largoMaximoClave) {
+    base = base.substring(0, _largoMaximoClave).replaceAll(RegExp('_\$'), '');
+  }
+  if (base.isEmpty || _digito(base.codeUnitAt(0)) || base.startsWith('x_')) {
+    base = 'c_$base';
+  }
+  bool libre(String c) => !ocupados.contains(c) && !esNombreReservado(c);
+  if (libre(base)) return base;
+  for (var n = 2; ; n++) {
+    final candidata = base.endsWith('_') ? '$base$n' : '${base}_$n';
+    if (libre(candidata)) return candidata;
+  }
+}
+
 /// Lanza `clave_invalida`, `nombre_reservado` o `nombre_duplicado` (detalle:
 /// el nombre). No agrega [nombre] a [ocupados]: lo hace quien llama.
 void comprobarNombre(String nombre, Set<String> ocupados) {
