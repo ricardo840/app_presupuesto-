@@ -313,3 +313,26 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
 - Verificación: la misma corrida de F3-T4 (1065 pruebas). Una carga completa tarda unos 65 ms en la PC de Lino.
 - Decisiones: D-033, el motor se cobra aparte en las cuatro formas de ejemplo (P-12 por defecto).
 - Sigue: cierre de la fase 3.
+
+## 2026-12-14 · Cierre de fase 3
+
+- Hecho: la capa de datos completa (`docs/MODELO_DE_DATOS.md`). Materiales con historial de precios, tarifas, formas de cobrar con versiones, clientes, trabajos con folio y estado, fotos y horas se guardan en el teléfono. Al enviar, el presupuesto se congela. Todo se respalda en un archivo y se recupera, aunque el teléfono se apague a la mitad. La primera vez, la app se llena con datos de ejemplo.
+- Verificación: `verify` completo en verde (1065 pruebas; oráculo `ok` en los 9 dorados); `flutter build apk --debug` compila con SQLite incluido.
+- Requisitos de `docs/ESPECIFICACION.md` §5, en la parte que toca a los datos (las pantallas son de la fase 4):
+  - R-03 (precios con fecha e historial): `lib/datos/repositorios/catalogo.dart`; `test/datos/repositorios/catalogo_test.dart`.
+  - R-04 (tarifas y campos propios): `lib/datos/repositorios/cobro.dart`; `cobro_test.dart`.
+  - R-08 (proyectos con estados): `lib/datos/estados.dart` y `repositorios/proyectos.dart`; `estados_test.dart` y `proyectos_test.dart`.
+  - R-10 (un presupuesto enviado no cambia): `lib/datos/presupuestos.dart`; grupos (a) y (b) de `test/datos/instantaneas_test.dart`.
+  - R-24 (respaldo y restauración): `lib/datos/respaldo/servicio_respaldo.dart`; `test/datos/respaldo/`.
+  - No quedó ningún requisito de la fase sin cubrir.
+- Decisiones: D-032 a D-036. Por defecto se usó P-12 (el motor se cobra aparte en las formas de ejemplo). Las reglas de guardado que no estaban escritas quedaron en `docs/MODELO_DE_DATOS.md` §2.1, §4, §6 y §7.
+- Pendiente: nada de la fase 3. La fase 4 empieza sin esperar la revisión, como pidió Lino (D-035).
+- Sin verificar en dispositivo: abrir la base, cargar las semillas, y exportar e importar un respaldo en el teléfono. Se prueba con F4-T1 y F4-T11.
+
+### Para probar en el teléfono — fase 3
+
+Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba conectado: conviene esperar a la versión con las cinco secciones (F4-T1) para instalar.
+
+1. Sin teléfono: lee la lista de los 59 materiales de ejemplo (`assets/semillas/catalogo.json`) con Hugo. → Dice cuáles usa, cuáles sobran y cuáles faltan; anótalo en H-02. Los precios son inventados.
+2. Sin teléfono: dile los estados de un trabajo: borrador, enviado, aprobado, en proceso, terminado o rechazado. → Deben alcanzarle para su forma de trabajar; si falta uno ("con anticipo", por ejemplo), anótalo en "Correcciones de Lino".
+3. Sin teléfono: confírmale que, al enviar un presupuesto, el precio queda fijo aunque suba el acero, y que para cambiarlo se hace una copia. → Debe parecerle bien.

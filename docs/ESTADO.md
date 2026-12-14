@@ -3,20 +3,20 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-14
-**Última tarea terminada:** F3-T5 · Semillas
+**Última tarea terminada:** F3-T5 · Semillas (y cierre de la fase 3)
 **Tarea siguiente:** F4-T1 · Arranque, navegación y componentes
 
 ## Avance
 
-**Fases completas: 3 de 13 · Tareas hechas: 28 de 82**
+**Fases completas: 4 de 13 · Tareas hechas: 28 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
 | 0 | El proyecto creado y con sus pruebas | 4 de 4 | Terminada |
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
-| 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | **En curso** |
-| 4 | Pantallas: ya se puede cotizar con la app | 0 de 11 | Pendiente |
+| 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
+| 4 | Pantallas: ya se puede cotizar con la app | 0 de 11 | **Sigue** |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
@@ -31,7 +31,8 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 - **En el teléfono:** la app se instala y abre, pero solo muestra el nombre. Todavía no cotiza.
 - **Por dentro:** ya mide rejas de ventana, portones abatibles y trabajos libres. De las medidas saca la lista de piezas, cuántos tramos comprar, cómo cortarlos, el peso y una frase que describe el trabajo.
 - **También por dentro:** ya calcula el precio completo con cuatro formas de cobrar de ejemplo, dice de dónde sale cada número, arma lo que ve el cliente sin mostrar la utilidad, y encuentra una tarifa a partir de trabajos ya cobrados.
-- **Todavía no:** guardar (fase 3) ni capturar datos en pantalla (fase 4).
+- **Y también por dentro:** guarda materiales, tarifas, clientes y trabajos; congela el precio al enviar; respalda todo en un archivo y lo recupera. Ya trae 59 materiales de ejemplo.
+- **Todavía no:** capturar datos en pantalla (fase 4, la que sigue).
 
 ## Qué sigue
 
@@ -48,7 +49,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 | H-01 · De 3 a 5 cotizaciones reales de Hugo | **ya sirve** | se usan formas de cobrar de ejemplo |
 | H-02 a H-04 · Sus materiales y precios, qué más considera al cotizar y cómo presenta el precio | antes de la fase 4 | se usan datos de ejemplo |
 | Validar con Hugo los supuestos del oficio (bisagras, anclas, separación de barrotes, corte) | cuanto antes | se quedan los valores anotados |
-| P-12 · Si "por metro cuadrado" y "material por factor" deben cobrar el motor aparte | durante la fase 3 | sí, como cargo aparte |
+| P-12 · Si "por metro cuadrado" y "material por factor" deben cobrar el motor aparte | cuando puedas | ya quedó así: como cargo aparte |
 | P-04 · Qué significa la sección "Opciones" | antes de la fase 4 | modelos guardados y presupuestos con alternativas |
 | P-05 · Datos del taller para el PDF | antes de la fase 5 | campos vacíos, 50 % de anticipo, 15 días de vigencia, sin IVA |
 | P-06 · Servicio de IA | antes de la fase 7 | Claude, con clave propia |
@@ -61,13 +62,13 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 - **Bloqueos:** ninguno.
 - **Correcciones de Lino por atender:** ninguna.
-- **Falta probar en el teléfono:** instalar la versión de la fase 2 y abrirla en modo avión.
-- **Falta revisar sin teléfono:** que las frases de los 5 trabajos de ejemplo suenen como las diría Hugo (están en la entrada de F1-T10 de `docs/PROGRESO.md`), y que alguna de las cuatro formas de cobrar se parezca a la suya (tabla del cierre de la fase 2).
+- **Falta probar en el teléfono:** abrir la app en modo avión. Conviene esperar a la versión con las cinco secciones.
+- **Falta revisar sin teléfono:** que las frases de los 5 trabajos de ejemplo suenen como las diría Hugo (están en la entrada de F1-T10 de `docs/PROGRESO.md`), y que alguna de las cuatro formas de cobrar se parezca a la suya (tabla del cierre de la fase 2). También la lista de materiales de ejemplo (cierre de la fase 3).
 - **Casos de referencia cambiados que esperen revisión:** ninguno.
 
 ## Última verificación
 
-2026-12-14, con F3-T5: formato y análisis sin avisos, 1065 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-14, al cerrar la fase 3: formato y análisis sin avisos, 1065 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
