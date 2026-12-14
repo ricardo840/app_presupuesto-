@@ -26,9 +26,10 @@ const List<String> _archivosSemilla = [
   'calibres',
   'parametros',
   'recetas',
+  'iniciales',
 ];
 
-/// Los cuatro archivos de semillas, leídos de forma síncrona.
+/// Los archivos de semillas, leídos de forma síncrona.
 Map<String, String> leerSemillasDelDisco() => {
   for (final n in _archivosSemilla)
     'assets/semillas/$n.json': File('assets/semillas/$n.json')

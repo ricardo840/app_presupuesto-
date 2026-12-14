@@ -6,27 +6,22 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../ui/ajustes/pantalla_ajustes.dart';
+import '../ui/ajustes/rutas_ajustes.dart';
 import '../ui/catalogo/pantalla_catalogo.dart';
+import '../ui/catalogo/rutas_catalogo.dart';
 import '../ui/cobro/pantalla_cobro.dart';
+import '../ui/cobro/rutas_cobro.dart';
 import '../ui/componentes/componentes.dart';
 import '../ui/estilo.dart';
 import '../ui/inicio/pantalla_inicio.dart';
 import '../ui/navegacion/andamio_pestanas.dart';
+import '../ui/presupuesto/rutas_presupuesto.dart';
 import '../ui/proyectos/pantalla_proyectos.dart';
+import '../ui/proyectos/rutas_proyectos.dart';
 import '../ui/textos.dart';
+import 'claves.dart';
 
-abstract final class Rutas {
-  static const String inicio = '/inicio';
-  static const String proyectos = '/proyectos';
-  static const String catalogo = '/catalogo';
-  static const String cobro = '/cobro';
-  static const String ajustes = '/ajustes';
-}
-
-/// Navegador raíz: lo que va por encima de la barra de pestañas.
-final GlobalKey<NavigatorState> claveRaiz = GlobalKey<NavigatorState>(
-  debugLabel: 'raiz',
-);
+export 'claves.dart';
 
 /// Crea un router nuevo; cada prueba (y cada arranque) tiene el suyo.
 GoRouter crearRouter({String ubicacionInicial = Rutas.inicio}) => GoRouter(
@@ -50,6 +45,7 @@ GoRouter crearRouter({String ubicacionInicial = Rutas.inicio}) => GoRouter(
             GoRoute(
               path: Rutas.proyectos,
               builder: (_, _) => const PantallaProyectos(),
+              routes: rutasProyectos,
             ),
           ],
         ),
@@ -58,6 +54,7 @@ GoRouter crearRouter({String ubicacionInicial = Rutas.inicio}) => GoRouter(
             GoRoute(
               path: Rutas.catalogo,
               builder: (_, _) => const PantallaCatalogo(),
+              routes: rutasCatalogo,
             ),
           ],
         ),
@@ -66,6 +63,7 @@ GoRouter crearRouter({String ubicacionInicial = Rutas.inicio}) => GoRouter(
             GoRoute(
               path: Rutas.cobro,
               builder: (_, _) => const PantallaCobro(),
+              routes: rutasCobro,
             ),
           ],
         ),
@@ -74,11 +72,13 @@ GoRouter crearRouter({String ubicacionInicial = Rutas.inicio}) => GoRouter(
             GoRoute(
               path: Rutas.ajustes,
               builder: (_, _) => const PantallaAjustes(),
+              routes: rutasAjustes,
             ),
           ],
         ),
       ],
     ),
+    ...rutasPresupuesto,
   ],
 );
 

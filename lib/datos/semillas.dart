@@ -67,6 +67,7 @@ class _Semillas {
     required this.campos,
     required this.recetas,
     required this.porPlantilla,
+    required this.materialesIniciales,
   });
 
   final Constantes constantes;
@@ -76,6 +77,9 @@ class _Semillas {
   final List<_CampoSemilla> campos;
   final List<Receta> recetas;
   final Map<String, String> porPlantilla;
+
+  /// Plantilla → parámetro → clave de artículo.
+  final Map<String, Map<String, String>> materialesIniciales;
 }
 
 class CargadorSemillas {
@@ -174,6 +178,7 @@ class CargadorSemillas {
     final calibres = await _archivo('calibres');
     final parametros = await _archivo('parametros');
     final recetas = await _archivo('recetas');
+    final iniciales = await _archivo('iniciales');
 
     T en<T>(String nombre, T Function() f) {
       try {
@@ -235,6 +240,13 @@ class CargadorSemillas {
         () => {
           for (final e in (recetas['por_plantilla']! as Map).entries)
             e.key as String: e.value! as String,
+        },
+      ),
+      materialesIniciales: en(
+        'iniciales',
+        () => {
+          for (final e in mapa(iniciales['materiales']).entries)
+            e.key: {for (final m in e.value.entries) m.key: m.value! as String},
         },
       ),
     );
@@ -338,6 +350,21 @@ class CargadorSemillas {
       for (final e in s.porPlantilla.entries) {
         await recetas.asignar(e.key, e.value);
       }
+    });
+
+    await _paso('iniciales', () async {
+      final claves = {for (final a in s.articulos) a.clave};
+      for (final clave in s.materialesIniciales.values.expand(
+        (m) => m.values,
+      )) {
+        if (!claves.contains(clave)) {
+          throw ErrorDatos('no_encontrado', detalle: 'articulo $clave');
+        }
+      }
+      await ajustes.guardar(
+        ClaveAjuste.ultimosMateriales,
+        s.materialesIniciales,
+      );
     });
   }
 }

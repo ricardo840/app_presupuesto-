@@ -5,17 +5,27 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linforge/datos/base.dart';
 import 'package:linforge/datos/error_datos.dart';
+import 'package:linforge/datos/modelos/proyecto.dart';
+import 'package:linforge/datos/presupuestos.dart';
 import 'package:linforge/datos/repositorios/ajustes.dart';
 import 'package:linforge/datos/repositorios/catalogo.dart';
 import 'package:linforge/datos/repositorios/cobro.dart';
 import 'package:linforge/datos/semillas.dart';
 import 'package:linforge/motor/catalogo/articulo.dart';
+import 'package:linforge/motor/plantillas/plantilla.dart';
+import 'package:linforge/motor/plantillas/registro_estandar.dart';
 import 'package:linforge/motor/presupuesto.dart';
 import 'package:linforge/motor/recetas/receta.dart';
 
 import 'soporte_base.dart';
 
-const _archivos = ['catalogo', 'calibres', 'parametros', 'recetas'];
+const _archivos = [
+  'catalogo',
+  'calibres',
+  'parametros',
+  'recetas',
+  'iniciales',
+];
 
 String _ruta(String n) => 'assets/semillas/$n.json';
 
@@ -112,6 +122,53 @@ void main() {
     expect(await cargador().cargarSiHaceFalta(), false);
     expect(await conteos(), antes);
   });
+
+  test(
+    'cada tipo de trabajo calcula con solo sus materiales iniciales',
+    () async {
+      await cargador().cargarSiHaceFalta();
+      final guardados =
+          (await RepositorioAjustes(db).leer(ClaveAjuste.ultimosMateriales))!
+              as Map<Object?, Object?>;
+      expect(guardados, _json('iniciales')['materiales']);
+
+      final contexto = await ServicioPresupuestos(db).observarContexto().first;
+      for (final p in plantillasEstandar.todas) {
+        if (p.id == 'libre') continue; // se captura pieza por pieza
+        final iniciales = (guardados[p.id]! as Map).cast<String, Object?>();
+        // Todo material que la plantilla puede pedir tiene con qué empezar.
+        expect(iniciales.keys.toSet(), {
+          for (final d in p.esquema)
+            if (d.tipo == TipoParametro.articulo) d.clave,
+        }, reason: p.id);
+        final r = contexto.calcular(
+          DatosOpcion(
+            nombre: 'Opción 1',
+            plantilla: p.id,
+            parametros: iniciales,
+            datosTrabajo: const {},
+            ajustes: const Ajustes(),
+            recetaClave: 'despiece',
+            recetaVersion: 1,
+          ),
+        );
+        expect(r.resultado.problemas.where((x) => x.esError), isEmpty);
+        expect(r.resultado.evaluacion!.total, greaterThan(0), reason: p.id);
+      }
+    },
+  );
+
+  test(
+    'un material inicial que no está en el catálogo: semilla_invalida',
+    () async {
+      final j = _json('iniciales');
+      ((j['materiales']! as Map)['reja_ventana'] as Map)['marco'] = 'no-existe';
+      await debeFallarVacia(
+        _lectorCon('iniciales', jsonEncode(j)),
+        'iniciales',
+      );
+    },
+  );
 
   test('lo leído por los repositorios es igual a los archivos', () async {
     await cargador().cargarSiHaceFalta();

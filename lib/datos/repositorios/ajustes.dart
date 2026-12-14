@@ -20,6 +20,9 @@ abstract final class ClaveAjuste {
   static const String modelosIa = 'modelos_ia';
   static const String folios = 'folios';
   static const String semillas = 'semillas';
+
+  /// Plantilla → parámetro → clave del último artículo usado.
+  static const String ultimosMateriales = 'ultimos_materiales';
 }
 
 class RepositorioAjustes {

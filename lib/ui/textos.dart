@@ -23,7 +23,12 @@ abstract final class Textos {
   static const String tituloAjustes = 'Ajustes';
 
   // Generales
+  static const String atras = 'Atrás';
   static const String cancelar = 'Cancelar';
+  static const String guardar = 'Guardar';
+  static const String agregar = 'Agregar';
+  static const String borrar = 'Borrar';
+  static const String editar = 'Editar';
   static const String entendido = 'Entendido';
   static const String reintentar = 'Reintentar';
   static const String irAlInicio = 'Ir al inicio';

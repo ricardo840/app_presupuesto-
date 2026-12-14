@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "nota": "Materiales de EJEMPLO con que empieza cada tipo de trabajo. Después, la app propone los últimos que se usaron.",
+  "materiales": {
+    "reja_ventana": {
+      "marco": "angulo-1x1-8",
+      "barrote": "cuadrado-1-2",
+      "travesano": "solera-1x1-8",
+      "ancla": "solera-1x1-8"
+    },
+    "porton_abatible": {
+      "bastidor": "ptr-2x2-c14",
+      "barrote": "tubular-1x1-c18",
+      "lamina": "lamina-c18",
+      "travesano": "ptr-2x2-c14",
+      "bisagra": "bisagra-tejuelo",
+      "pasador": "pasador-portacandado",
+      "picaporte": "picaporte-piso"
+    }
+  }
+}
