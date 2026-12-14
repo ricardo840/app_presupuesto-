@@ -306,3 +306,10 @@ Esta fase es el "cerebro" que cobra; todavía no tiene pantallas, así que en el
 - Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 1065 pruebas en verde (junto con F3-T5); las pruebas (a) y (b) de `docs/MODELO_DE_DATOS.md` §4 pasan con los 5 trabajos dorados y las 4 recetas; oráculo `ok`.
 - Decisiones: las reglas que faltaban (opciones con errores, reenviar, aprobar una opción editable) están en `docs/MODELO_DE_DATOS.md` §4. El revisor hizo notar que un material nombrado en un dato del trabajo no entraba a la instantánea y bloqueaba el envío: corregido por el director, con su prueba.
 - Sigue: F3-T5.
+
+## 2026-12-14 · F3-T5 · Semillas
+
+- Hecho: `lib/datos/semillas.dart` carga una sola vez los archivos de `assets/semillas/`: 59 materiales, calibres, 19 tarifas, 3 campos y 4 formas de cobrar, todo marcado como ejemplo. Lee y valida todo antes de escribir; si algo falla, la base queda vacía y lo intenta la próxima vez. Lo programaron el mecánico (archivos) y el implementador (carga); lo leyeron el director y el revisor, que comprobó a mano la geometría de 24 materiales.
+- Verificación: la misma corrida de F3-T4 (1065 pruebas). Una carga completa tarda unos 65 ms en la PC de Lino.
+- Decisiones: D-033, el motor se cobra aparte en las cuatro formas de ejemplo (P-12 por defecto).
+- Sigue: cierre de la fase 3.

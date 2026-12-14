@@ -19,6 +19,7 @@ abstract final class ClaveAjuste {
   static const String tema = 'tema';
   static const String modelosIa = 'modelos_ia';
   static const String folios = 'folios';
+  static const String semillas = 'semillas';
 }
 
 class RepositorioAjustes {
