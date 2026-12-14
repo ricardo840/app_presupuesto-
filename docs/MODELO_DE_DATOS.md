@@ -197,7 +197,8 @@ Al primer arranque se cargan desde `assets/semillas/`, todo marcado como EJEMPLO
 - catálogo con los perfiles, láminas y herrajes más comunes, con precios de ejemplo;
 - tabla de calibres;
 - las cuatro recetas de ejemplo y su asignación por plantilla;
-- tarifas y campos del trabajo iniciales (los de `test/fixtures/entradas/parametros.json`).
+- tarifas y campos del trabajo iniciales (los de `test/fixtures/entradas/parametros.json`);
+- los materiales con que empieza cada tipo de trabajo (`iniciales.json`, que se guarda en el ajuste `ultimos_materiales`).
 
 Se cargan una sola vez, todas o ninguna, y queda la marca `semillas` en `ajustes_app` con su versión y fecha. Si el usuario borra los ejemplos, no vuelven. Una base que ya trae datos (un respaldo) no las recibe.
 

@@ -32,7 +32,7 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 3000,
       min: 600,
       max: 8000,
-      ayuda: 'Ancho libre del vano donde va el portón, en mm.',
+      ayuda: 'El hueco donde va el portón, de lado a lado.',
     ),
     ParametroDef(
       clave: 'alto',
@@ -41,7 +41,7 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 2200,
       min: 600,
       max: 4000,
-      ayuda: 'Alto libre del vano donde va el portón, en mm.',
+      ayuda: 'El hueco donde va el portón, del piso hacia arriba.',
     ),
     ParametroDef(
       clave: 'hojas',
@@ -50,7 +50,7 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 2,
       min: 1,
       max: 2,
-      ayuda: 'Cuántas hojas (puertas que abren) tiene el portón: 1 o 2.',
+      ayuda: 'Cuántas puertas abren: 1 o 2.',
     ),
     ParametroDef(
       clave: 'holgura_lateral',
@@ -59,7 +59,8 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 10,
       min: 0,
       max: 50,
-      ayuda: 'Espacio entre cada orilla del vano y la hoja, en mm.',
+      ayuda: 'Espacio entre cada orilla del hueco y la hoja.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'holgura_central',
@@ -68,7 +69,8 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 10,
       min: 0,
       max: 50,
-      ayuda: 'Espacio entre las dos hojas, en mm; con una hoja no se usa.',
+      ayuda: 'Espacio entre las dos hojas. Con una hoja no se usa.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'holgura_piso',
@@ -77,7 +79,8 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 50,
       min: 0,
       max: 200,
-      ayuda: 'Espacio entre el piso y la parte baja de la hoja, en mm.',
+      ayuda: 'Espacio entre el piso y la hoja.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'bastidor',
@@ -85,7 +88,7 @@ class PlantillaPortonAbatible implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.perfil},
       familias: {Familia.tubular, Familia.angulo},
-      ayuda: 'Clave del perfil con el que se hace el marco de cada hoja.',
+      ayuda: 'Con qué se hace el marco de cada hoja.',
     ),
     ParametroDef(
       clave: 'relleno',
@@ -94,9 +97,12 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 'mixto',
       opciones: ['mixto', 'barrotes', 'lamina'],
       codigoOpcionInvalida: 'relleno_no_soportado',
-      ayuda:
-          'Cómo se llena cada hoja: mixto (lámina abajo y barrotes arriba), '
-          'barrotes (todo de barrotes) o lamina (tablero completo).',
+      etiquetasOpciones: {
+        'mixto': 'Lámina abajo y barrotes arriba',
+        'barrotes': 'Todo de barrotes',
+        'lamina': 'Todo de lámina',
+      },
+      ayuda: 'Con qué se llena cada hoja.',
     ),
     ParametroDef(
       clave: 'barrote',
@@ -110,7 +116,7 @@ class PlantillaPortonAbatible implements Plantilla {
         Familia.tubo,
       },
       requeridoSi: SiEsOpcion('relleno', ['mixto', 'barrotes']),
-      ayuda: 'Clave del perfil de los barrotes; se pide en mixto y barrotes.',
+      ayuda: 'Con qué se hacen los barrotes.',
     ),
     ParametroDef(
       clave: 'separacion_max',
@@ -120,7 +126,7 @@ class PlantillaPortonAbatible implements Plantilla {
       min: 30,
       max: 300,
       requeridoSi: SiEsOpcion('relleno', ['mixto', 'barrotes']),
-      ayuda: 'Hueco libre máximo entre barrotes en mm.',
+      ayuda: 'El hueco más grande que puede quedar entre barrotes.',
     ),
     ParametroDef(
       clave: 'lamina',
@@ -128,7 +134,7 @@ class PlantillaPortonAbatible implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.lamina},
       requeridoSi: SiEsOpcion('relleno', ['mixto', 'lamina']),
-      ayuda: 'Clave de la lámina del relleno; se pide en mixto y lamina.',
+      ayuda: 'Qué lámina lleva.',
     ),
     ParametroDef(
       clave: 'alto_zoclo',
@@ -138,7 +144,7 @@ class PlantillaPortonAbatible implements Plantilla {
       min: 100,
       max: 3000,
       requeridoSi: SiEsOpcion('relleno', ['mixto']),
-      ayuda: 'Altura en mm de la lámina inferior de cada hoja; solo en mixto.',
+      ayuda: 'Qué tan alta es la lámina de abajo.',
     ),
     ParametroDef(
       clave: 'travesano',
@@ -146,7 +152,8 @@ class PlantillaPortonAbatible implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.perfil},
       requeridoSi: SiEsOpcion('relleno', ['mixto', 'lamina']),
-      ayuda: 'Clave del perfil del travesaño de cada hoja; en mixto y lamina.',
+      ayuda: 'Con qué se hace el travesaño de cada hoja.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'paso_punteo',
@@ -155,14 +162,16 @@ class PlantillaPortonAbatible implements Plantilla {
       defecto: 150,
       min: 50,
       max: 500,
-      ayuda: 'Distancia en mm entre puntos de soldadura de la lámina.',
+      ayuda: 'Cada cuánto se puntea la lámina.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'bisagra',
       etiqueta: 'Bisagra',
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.herraje},
-      ayuda: 'Clave de la bisagra; se usan 2 por hoja, o 3 si la hoja pasa de 2 m.',
+      ayuda: 'Van 2 por hoja, o 3 si la hoja mide más de 2 m de alto.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'pasador',
@@ -170,7 +179,8 @@ class PlantillaPortonAbatible implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.herraje},
       requerido: false,
-      ayuda: 'Clave del pasador; opcional, se pone uno por portón.',
+      ayuda: 'Se pone uno por portón. Puede quedar sin pasador.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'picaporte',
@@ -178,7 +188,8 @@ class PlantillaPortonAbatible implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.herraje},
       requerido: false,
-      ayuda: 'Clave del picaporte; opcional, solo se usa con 2 hojas.',
+      ayuda: 'Solo se usa con 2 hojas. Puede quedar sin picaporte.',
+      avanzado: true,
     ),
   ];
 

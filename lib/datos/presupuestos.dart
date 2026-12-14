@@ -128,7 +128,60 @@ Set<String> _cadenasDeReceta(Receta receta) {
   return salida;
 }
 
-/// Calcula con lo vigente y arma la instantánea. Lo comparten
+/// Todo lo que el cálculo necesita de la base, ya leído: el formulario en vivo
+/// recalcula en cada tecla sin volver a consultarla.
+class ContextoCalculo {
+  ContextoCalculo({
+    required this.catalogo,
+    required Map<String, Object> tarifas,
+    required Map<String, Object> iniciales,
+    required Map<String, Receta> recetas,
+  }) : tarifas = Map.unmodifiable(tarifas),
+       iniciales = Map.unmodifiable(iniciales),
+       recetas = Map.unmodifiable(recetas);
+
+  /// Con los artículos desactivados y las constantes vigentes.
+  final Catalogo catalogo;
+  final Map<String, Object> tarifas;
+
+  /// Valor con que empieza cada campo del trabajo.
+  final Map<String, Object> iniciales;
+
+  /// Última versión de cada receta, también de las archivadas.
+  final Map<String, Receta> recetas;
+
+  /// Presupuesto de [d] con lo vigente. No toca la base.
+  PresupuestoDeOpcion calcular(DatosOpcion d) {
+    final receta = recetas[d.recetaClave];
+    if (receta == null) {
+      return PresupuestoDeOpcion(resultado: _sinReceta(d.recetaClave));
+    }
+    final entrada = EntradaPresupuesto(
+      plantilla: d.plantilla,
+      parametros: d.parametros,
+      datosTrabajo: {
+        ...iniciales,
+        for (final e in d.datosTrabajo.entries)
+          if (iniciales.containsKey(e.key)) e.key: e.value,
+      },
+      catalogo: catalogo,
+      parametrosUsuario: tarifas,
+      receta: receta,
+      ajustes: d.ajustes,
+    );
+    final resultado = calcularPresupuesto(entrada);
+    final ev = resultado.evaluacion;
+    return PresupuestoDeOpcion(
+      entrada: entrada,
+      resultado: resultado,
+      presentacion: (resultado.hayErrores || ev == null)
+          ? null
+          : presentar(ev, d.presentacion),
+    );
+  }
+}
+
+/// Lee el contexto y arma la instantánea. Lo comparten
 /// [ServicioPresupuestos] y `RepositorioProyectos.cambiarEstado`.
 class CalculadorOpciones {
   CalculadorOpciones(this._base)
@@ -145,47 +198,24 @@ class CalculadorOpciones {
   final RepositorioRecetas _recetas;
   final RepositorioAjustes _ajustes;
 
-  /// Con el catálogo, las tarifas, los campos y la última versión de la receta.
-  /// Devuelve también la versión de receta usada.
+  Future<ContextoCalculo> contexto() async => ContextoCalculo(
+    catalogo: await _catalogo.catalogoDelMotor(await _ajustes.constantes()),
+    tarifas: await _tarifas.valores(),
+    iniciales: await _campos.valoresIniciales(),
+    recetas: {
+      for (final r in await _recetas.listar(incluirArchivadas: true))
+        r.receta.clave: r.receta,
+    },
+  );
+
+  /// Con lo vigente. Devuelve también la versión de receta usada.
   Future<({PresupuestoDeOpcion presupuesto, int recetaVersion})> calcular(
     DatosOpcion d,
   ) async {
-    final receta = await _recetas.vigente(d.recetaClave);
-    if (receta == null) {
-      return (
-        presupuesto: PresupuestoDeOpcion(resultado: _sinReceta(d.recetaClave)),
-        recetaVersion: d.recetaVersion,
-      );
-    }
-    final constantes = await _ajustes.constantes();
-    final catalogo = await _catalogo.catalogoDelMotor(constantes);
-    final defectos = {
-      for (final c in await _campos.listar()) c.clave: c.valorInicial,
-    };
-    final entrada = EntradaPresupuesto(
-      plantilla: d.plantilla,
-      parametros: d.parametros,
-      datosTrabajo: {
-        ...defectos,
-        for (final e in d.datosTrabajo.entries)
-          if (defectos.containsKey(e.key)) e.key: e.value,
-      },
-      catalogo: catalogo,
-      parametrosUsuario: await _tarifas.valores(),
-      receta: receta.receta,
-      ajustes: d.ajustes,
-    );
-    final resultado = calcularPresupuesto(entrada);
-    final ev = resultado.evaluacion;
+    final p = (await contexto()).calcular(d);
     return (
-      presupuesto: PresupuestoDeOpcion(
-        entrada: entrada,
-        resultado: resultado,
-        presentacion: (resultado.hayErrores || ev == null)
-            ? null
-            : presentar(ev, d.presentacion),
-      ),
-      recetaVersion: receta.receta.version,
+      presupuesto: p,
+      recetaVersion: p.entrada?.receta.version ?? d.recetaVersion,
     );
   }
 
@@ -283,9 +313,46 @@ class ServicioPresupuestos {
     ahora: _ahora,
   );
 
-  /// Con lo vigente, para el formulario en vivo.
+  /// Con lo vigente.
   Future<PresupuestoDeOpcion> calcular(DatosOpcion datos) async =>
       (await _calculador.calcular(datos)).presupuesto;
+
+  /// El contexto de ahora y uno nuevo cada vez que cambian el catálogo, las
+  /// tarifas, los campos, las recetas o los ajustes.
+  Stream<ContextoCalculo> observarContexto() => Stream.multi((salida) {
+    var leyendo = false;
+    var hayCambios = false;
+    Future<void> leer() async {
+      // Si algo cambia mientras se lee, se vuelve a leer al terminar.
+      hayCambios = true;
+      if (leyendo) return;
+      leyendo = true;
+      while (hayCambios && !salida.isClosed) {
+        hayCambios = false;
+        try {
+          final c = await _calculador.contexto();
+          if (!salida.isClosed && !hayCambios) salida.add(c);
+        } on Object catch (e, pila) {
+          if (!salida.isClosed) salida.addError(e, pila);
+        }
+      }
+      leyendo = false;
+    }
+
+    final cambios = _base
+        .tableUpdates(
+          TableUpdateQuery.onAllTables([
+            _base.articulos,
+            _base.parametros,
+            _base.camposTrabajo,
+            _base.recetas,
+            _base.ajustesApp,
+          ]),
+        )
+        .listen((_) => leer());
+    salida.onCancel = cambios.cancel;
+    leer();
+  });
 
   /// Una opción congelada se lee de su instantánea y no se recalcula.
   Future<PresupuestoDeOpcion> deOpcion(Opcion opcion) async {

@@ -491,6 +491,58 @@ void main() {
     },
   );
 
+  group('contexto de cálculo', () {
+    test('calcula en memoria lo mismo que desde la base', () async {
+      final contexto = await servicio.observarContexto().first;
+      for (final receta in _recetas) {
+        final d = datosDeDorado('porton_3000x2200', receta: receta);
+        final enMemoria = contexto.calcular(d);
+        final desdeBase = await servicio.calcular(d);
+        expect(enMemoria.resultado, desdeBase.resultado, reason: receta);
+        expect(enMemoria.presentacion, desdeBase.presentacion, reason: receta);
+        expect(enMemoria.entrada, desdeBase.entrada, reason: receta);
+      }
+    });
+
+    test('se renueva al cambiar un precio, una tarifa o una receta', () async {
+      final d = datosDeDorado('reja_1200x1000');
+      final totales = <int?>[];
+      final sub = servicio.observarContexto().listen(
+        (c) => totales.add(c.calcular(d).resultado.evaluacion?.total),
+      );
+      await pumpEventQueue();
+      expect(totales, [280000]);
+
+      final a = (await catalogoRepo.porClave('cuadrado-1-2'))!;
+      await catalogoRepo.cambiarPrecio(a.id, 100000);
+      await pumpEventQueue();
+      expect(totales.last, greaterThan(280000));
+
+      final antes = totales.last!;
+      final t = (await tarifas.listar()).firstWhere(
+        (t) => t.clave == 'tarifa_hora',
+      );
+      await tarifas.editar(t.id, valor: 600);
+      await pumpEventQueue();
+      expect(totales.last, greaterThan(antes));
+
+      await sub.cancel();
+      final cuantos = totales.length;
+      await tarifas.editar(t.id, valor: 10);
+      await pumpEventQueue();
+      expect(totales, hasLength(cuantos));
+    });
+
+    test('una forma de cobrar que no existe es un problema', () async {
+      final contexto = await servicio.observarContexto().first;
+      final p = contexto.calcular(
+        datosDeDorado('reja_1200x1000').copyWith(recetaClave: 'no_existe'),
+      );
+      expect(p.resultado.problemas.single.codigo, 'receta_desconocida');
+      expect(p.entrada, isNull);
+    });
+  });
+
   group('transiciones con congelado', () {
     test('enviar con una buena y otra con errores congela las dos', () async {
       final p = await nuevo(datosDeDorado('reja_1200x1000'));

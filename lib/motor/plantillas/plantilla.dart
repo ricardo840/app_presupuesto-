@@ -85,12 +85,14 @@ class ParametroDef {
     this.min,
     this.max,
     this.opciones = const [],
+    this.etiquetasOpciones = const {},
     this.codigoOpcionInvalida = 'fuera_de_rango',
     this.tiposArticulo = const {},
     this.familias = const {},
     this.requerido = true,
     this.requeridoSi,
     this.ayuda = '',
+    this.avanzado = false,
     this.campos = const [],
   });
 
@@ -110,6 +112,9 @@ class ParametroDef {
   /// Valores válidos de un parámetro `opcion`, en el orden en que se ofrecen.
   final List<String> opciones;
 
+  /// Cómo se lee cada opción en pantalla; la que falta se muestra tal cual.
+  final Map<String, String> etiquetasOpciones;
+
   /// Código cuando la opción no está en [opciones] (`relleno_no_soportado`).
   final String codigoOpcionInvalida;
 
@@ -128,6 +133,9 @@ class ParametroDef {
   /// Una frase que explica el parámetro; también la lee la IA.
   final String ayuda;
 
+  /// Casi nunca se cambia: el formulario lo guarda bajo "Más opciones".
+  final bool avanzado;
+
   /// Esquema de cada elemento de un parámetro `lista`.
   final List<ParametroDef> campos;
 
@@ -139,12 +147,14 @@ class ParametroDef {
     if (min != null) 'min': min,
     if (max != null) 'max': max,
     if (opciones.isNotEmpty) 'opciones': opciones,
+    if (etiquetasOpciones.isNotEmpty) 'etiquetas_opciones': etiquetasOpciones,
     if (tiposArticulo.isNotEmpty)
       'tipos_articulo': [for (final t in tiposArticulo) t.name],
     if (familias.isNotEmpty) 'familias': [for (final f in familias) f.name],
     'requerido': requerido,
     if (requeridoSi != null) 'requerido_si': requeridoSi!.toJson(),
     if (ayuda.isNotEmpty) 'ayuda': ayuda,
+    if (avanzado) 'avanzado': true,
     if (campos.isNotEmpty) 'campos': [for (final c in campos) c.toJson()],
   };
 }

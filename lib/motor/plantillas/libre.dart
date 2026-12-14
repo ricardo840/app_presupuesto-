@@ -26,7 +26,7 @@ class PlantillaLibre implements Plantilla {
       tipo: TipoParametro.longitud,
       min: 1,
       max: 50000,
-      ayuda: 'Ancho general del trabajo en mm; sirve para calcular el área.',
+      ayuda: 'Medida total de lado a lado. Sirve para cobrar por metro.',
     ),
     ParametroDef(
       clave: 'alto',
@@ -34,28 +34,28 @@ class PlantillaLibre implements Plantilla {
       tipo: TipoParametro.longitud,
       min: 1,
       max: 50000,
-      ayuda: 'Alto general del trabajo en mm; sirve para calcular el área.',
+      ayuda: 'Medida total de arriba a abajo. Sirve para cobrar por metro.',
     ),
     ParametroDef(
       clave: 'piezas',
       etiqueta: 'Piezas',
       tipo: TipoParametro.lista,
       defecto: <Object?>[],
-      ayuda: 'Lista de barras de perfil que se cortan, cada una con su largo.',
+      ayuda: 'Los tramos que se cortan, cada uno con su largo.',
       campos: [
         ParametroDef(
           clave: 'grupo',
           etiqueta: 'Grupo',
           tipo: TipoParametro.texto,
           defecto: 'piezas',
-          ayuda: 'Nombre del conjunto de la pieza, por ejemplo postes.',
+          ayuda: 'A qué parte pertenece, por ejemplo: postes.',
         ),
         ParametroDef(
           clave: 'articulo',
           etiqueta: 'Artículo',
           tipo: TipoParametro.articulo,
           tiposArticulo: {TipoArticulo.perfil},
-          ayuda: 'Clave del perfil del catálogo con el que se hace la pieza.',
+          ayuda: 'De qué perfil es la pieza.',
         ),
         ParametroDef(
           clave: 'largo',
@@ -63,7 +63,7 @@ class PlantillaLibre implements Plantilla {
           tipo: TipoParametro.longitud,
           min: 1,
           max: 50000,
-          ayuda: 'Largo de corte de la pieza en mm.',
+          ayuda: 'A qué largo se corta.',
         ),
         ParametroDef(
           clave: 'cantidad',
@@ -79,7 +79,8 @@ class PlantillaLibre implements Plantilla {
           tipo: TipoParametro.opcion,
           defecto: 'recto',
           opciones: ['recto', 'inglete'],
-          ayuda: 'Recto es a escuadra; inglete es a 45 grados en los extremos.',
+          etiquetasOpciones: {'recto': 'Recto', 'inglete': 'A inglete (45°)'},
+          ayuda: 'Recto es a escuadra; a inglete, a 45 grados.',
         ),
       ],
     ),
@@ -88,21 +89,21 @@ class PlantillaLibre implements Plantilla {
       etiqueta: 'Paneles',
       tipo: TipoParametro.lista,
       defecto: <Object?>[],
-      ayuda: 'Lista de rectángulos de lámina que se cortan.',
+      ayuda: 'Los pedazos de lámina que se cortan.',
       campos: [
         ParametroDef(
           clave: 'grupo',
           etiqueta: 'Grupo',
           tipo: TipoParametro.texto,
           defecto: 'paneles',
-          ayuda: 'Nombre del conjunto del panel, por ejemplo hojas.',
+          ayuda: 'A qué parte pertenece, por ejemplo: hojas.',
         ),
         ParametroDef(
           clave: 'articulo',
           etiqueta: 'Artículo',
           tipo: TipoParametro.articulo,
           tiposArticulo: {TipoArticulo.lamina},
-          ayuda: 'Clave de la lámina del catálogo con la que se hace el panel.',
+          ayuda: 'De qué lámina es.',
         ),
         ParametroDef(
           clave: 'ancho',
@@ -110,7 +111,7 @@ class PlantillaLibre implements Plantilla {
           tipo: TipoParametro.longitud,
           min: 1,
           max: 50000,
-          ayuda: 'Ancho del panel en mm.',
+          ayuda: 'Ancho del pedazo.',
         ),
         ParametroDef(
           clave: 'alto',
@@ -118,7 +119,7 @@ class PlantillaLibre implements Plantilla {
           tipo: TipoParametro.longitud,
           min: 1,
           max: 50000,
-          ayuda: 'Alto del panel en mm.',
+          ayuda: 'Alto del pedazo.',
         ),
         ParametroDef(
           clave: 'cantidad',
@@ -126,7 +127,7 @@ class PlantillaLibre implements Plantilla {
           tipo: TipoParametro.entero,
           min: 1,
           max: 10000,
-          ayuda: 'Cuántos paneles iguales se necesitan.',
+          ayuda: 'Cuántos iguales se necesitan.',
         ),
       ],
     ),
@@ -135,14 +136,14 @@ class PlantillaLibre implements Plantilla {
       etiqueta: 'Herrajes',
       tipo: TipoParametro.lista,
       defecto: <Object?>[],
-      ayuda: 'Lista de herrajes que se compran por pieza.',
+      ayuda: 'Bisagras, chapas y lo que se compra por pieza.',
       campos: [
         ParametroDef(
           clave: 'articulo',
           etiqueta: 'Artículo',
           tipo: TipoParametro.articulo,
           tiposArticulo: {TipoArticulo.herraje},
-          ayuda: 'Clave del herraje del catálogo.',
+          ayuda: 'Qué herraje es.',
         ),
         ParametroDef(
           clave: 'cantidad',
@@ -150,7 +151,7 @@ class PlantillaLibre implements Plantilla {
           tipo: TipoParametro.entero,
           min: 1,
           max: 10000,
-          ayuda: 'Cuántas piezas del herraje se necesitan.',
+          ayuda: 'Cuántos se necesitan.',
         ),
       ],
     ),
@@ -161,7 +162,7 @@ class PlantillaLibre implements Plantilla {
       defecto: 0,
       min: 0,
       max: 100000,
-      ayuda: 'Número de uniones soldadas, contadas a mano.',
+      ayuda: 'Cuántas uniones se sueldan. Cuéntalas a mano.',
     ),
   ];
 

@@ -31,7 +31,7 @@ class PlantillaRejaVentana implements Plantilla {
       defecto: 1200,
       min: 200,
       max: 6000,
-      ayuda: 'Ancho exterior del marco en mm.',
+      ayuda: 'De orilla a orilla del marco.',
     ),
     ParametroDef(
       clave: 'alto',
@@ -40,7 +40,7 @@ class PlantillaRejaVentana implements Plantilla {
       defecto: 1000,
       min: 200,
       max: 3000,
-      ayuda: 'Alto exterior del marco en mm.',
+      ayuda: 'De arriba a abajo del marco.',
     ),
     ParametroDef(
       clave: 'marco',
@@ -48,7 +48,7 @@ class PlantillaRejaVentana implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.perfil},
       familias: {Familia.angulo, Familia.tubular, Familia.solera},
-      ayuda: 'Clave del perfil con el que se hace el marco perimetral.',
+      ayuda: 'Con qué se hace el marco.',
     ),
     ParametroDef(
       clave: 'barrote',
@@ -61,7 +61,7 @@ class PlantillaRejaVentana implements Plantilla {
         Familia.tubular,
         Familia.tubo,
       },
-      ayuda: 'Clave del perfil de los barrotes verticales.',
+      ayuda: 'Con qué se hacen los barrotes.',
     ),
     ParametroDef(
       clave: 'separacion_max',
@@ -70,7 +70,7 @@ class PlantillaRejaVentana implements Plantilla {
       defecto: 120,
       min: 30,
       max: 300,
-      ayuda: 'Hueco libre máximo entre barrotes en mm.',
+      ayuda: 'El hueco más grande que puede quedar entre barrotes.',
     ),
     ParametroDef(
       clave: 'travesanos',
@@ -79,7 +79,7 @@ class PlantillaRejaVentana implements Plantilla {
       defecto: 1,
       min: 0,
       max: 6,
-      ayuda: 'Cuántas soleras de amarre horizontales lleva por detrás.',
+      ayuda: 'Cuántos amarres horizontales lleva por detrás.',
     ),
     ParametroDef(
       clave: 'travesano',
@@ -87,7 +87,7 @@ class PlantillaRejaVentana implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.perfil},
       requeridoSi: SiMayorQue('travesanos', 0),
-      ayuda: 'Clave del perfil de los travesaños; se pide si hay travesaños.',
+      ayuda: 'Con qué se hacen los amarres.',
     ),
     ParametroDef(
       clave: 'anclas',
@@ -96,7 +96,8 @@ class PlantillaRejaVentana implements Plantilla {
       defecto: 4,
       min: 0,
       max: 12,
-      ayuda: 'Cuántas anclas fijan la reja al muro.',
+      ayuda: 'Cuántas anclas la fijan al muro.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'ancla',
@@ -104,7 +105,8 @@ class PlantillaRejaVentana implements Plantilla {
       tipo: TipoParametro.articulo,
       tiposArticulo: {TipoArticulo.perfil},
       requeridoSi: SiMayorQue('anclas', 0),
-      ayuda: 'Clave del perfil de las anclas; se pide si hay anclas.',
+      ayuda: 'Con qué se hacen las anclas.',
+      avanzado: true,
     ),
     ParametroDef(
       clave: 'largo_ancla',
@@ -113,7 +115,8 @@ class PlantillaRejaVentana implements Plantilla {
       defecto: 100,
       min: 30,
       max: 300,
-      ayuda: 'Largo de cada ancla en mm.',
+      ayuda: 'Qué tan larga es cada ancla.',
+      avanzado: true,
     ),
   ];
 
