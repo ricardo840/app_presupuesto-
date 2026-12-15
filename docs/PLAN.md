@@ -167,7 +167,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
 - [x] **F4-T3 · Tarifas y datos del trabajo** · I
   *Hecho cuando:* se editan, agregan y quitan tarifas y campos con validación de nombres; lo usado por una receta avisa antes de borrarse.
 
-- [ ] **F4-T4 · Formulario generado y cálculo en vivo** · D→I +R
+- [x] **F4-T4 · Formulario generado y cálculo en vivo** · D→I +R
   §4.1. Controlador del presupuesto en edición, formulario desde el esquema, errores junto al campo, total en vivo y guardado automático.
   *Hecho cuando:* con la reja dorada y la receta `despiece` el total en pantalla es $2,800.00; cambiar una medida recalcula; un valor fuera de rango muestra su mensaje; el borrador sobrevive a reabrir.
 

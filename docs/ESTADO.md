@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-14
-**Última tarea terminada:** F4-T10 · Negocio, condiciones y preferencias
-**Tarea siguiente:** F4-T4 · Formulario generado y cálculo en vivo
+**Última tarea terminada:** F4-T4 · Formulario generado y cálculo en vivo
+**Tarea siguiente:** F4-T5 · Resultado
 
 ## Avance
 
-**Fases completas: 4 de 13 · Tareas hechas: 32 de 82**
+**Fases completas: 4 de 13 · Tareas hechas: 33 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -16,7 +16,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
-| 4 | Pantallas: ya se puede cotizar con la app | 4 de 11 | **En curso** |
+| 4 | Pantallas: ya se puede cotizar con la app | 5 de 11 | **En curso** |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
@@ -28,17 +28,17 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué se puede hacer hoy
 
-- **En el teléfono:** la app se instala y abre, pero solo muestra el nombre. Todavía no cotiza.
+- **En el teléfono:** ya se cotizan rejas y portones: se eligen medidas y materiales y el total aparece al momento. También se ven y cambian materiales, precios, tarifas y los datos del taller.
 - **Por dentro:** ya mide rejas de ventana, portones abatibles y trabajos libres. De las medidas saca la lista de piezas, cuántos tramos comprar, cómo cortarlos, el peso y una frase que describe el trabajo.
 - **También por dentro:** ya calcula el precio completo con cuatro formas de cobrar de ejemplo, dice de dónde sale cada número, arma lo que ve el cliente sin mostrar la utilidad, y encuentra una tarifa a partir de trabajos ya cobrados.
 - **Y también por dentro:** guarda materiales, tarifas, clientes y trabajos; congela el precio al enviar; respalda todo en un archivo y lo recupera. Ya trae 59 materiales de ejemplo.
-- **Todavía no:** capturar datos en pantalla (fase 4, la que sigue).
+- **Todavía no:** el desglose completo del precio, guardar con cliente, ajustar un presupuesto ni editar formas de cobrar (resto de la fase 4).
 
 ## Qué sigue
 
-1. **F4-T4** · La pantalla para cotizar: medidas, materiales y el total al momento.
-2. **F4-T5** · El precio desglosado, la lista de compra y la de cortes.
-3. **F4-T6** · Cotizar lo que no cabe en una plantilla.
+1. **F4-T5** · El precio desglosado, la lista de compra y la de cortes.
+2. **F4-T6** · Cotizar lo que no cabe en una plantilla.
+3. **F4-T7** · Que Hugo arme su manera de cobrar.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -62,13 +62,13 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 - **Bloqueos:** ninguno.
 - **Correcciones de Lino por atender:** ninguna.
-- **Falta probar en el teléfono:** abrir la app en modo avión. Conviene esperar a la versión con las cinco secciones.
+- **Falta probar en el teléfono:** cotizar una reja y un portón, cerrar la app a medias y volver a abrirla, y abrirla en modo avión.
 - **Falta revisar sin teléfono:** que las frases de los 5 trabajos de ejemplo suenen como las diría Hugo (están en la entrada de F1-T10 de `docs/PROGRESO.md`), y que alguna de las cuatro formas de cobrar se parezca a la suya (tabla del cierre de la fase 2). También la lista de materiales de ejemplo (cierre de la fase 3).
 - **Casos de referencia cambiados que esperen revisión:** ninguno.
 
 ## Última verificación
 
-2026-12-14, con F4-T10: formato y análisis sin avisos, 1219 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-14, con F4-T4: formato y análisis sin avisos, 1467 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 

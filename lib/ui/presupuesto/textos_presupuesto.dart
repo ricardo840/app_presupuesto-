@@ -1,0 +1,102 @@
+/// Textos de las pantallas para cotizar. Sin jerga: nada de claves ni de
+/// milímetros sueltos.
+library;
+
+abstract final class TextosPresupuesto {
+  // Elegir el tipo de trabajo
+  static const String tituloNuevo = 'Nuevo presupuesto';
+  static const String elegirTipo = '¿Qué vas a cotizar?';
+  static const String muyPronto = 'Muy pronto';
+  static const String tipoCargando = 'Cargando…';
+
+  // Formulario
+  static const String seccionMedidas = 'Medidas y materiales';
+  static const String masOpciones = 'Más opciones';
+  static const String seccionDatos = 'Datos del trabajo';
+  static const String seccionCobro = 'Forma de cobrar';
+  static const String formaDeCobrar = 'Forma de cobrar';
+  static const String campoTitulo = 'Título del trabajo';
+  static const String ayudaTitulo =
+      'Se llena solo con el tipo y las medidas; puedes escribir el tuyo.';
+  static const String listaPendiente =
+      'Esta parte se captura en la pantalla de trabajo libre. Muy pronto.';
+  static const String sinElegir = 'Sin elegir';
+  static const String buscarMaterial = 'Buscar material';
+  static const String sinResultados = 'No hay materiales con ese nombre.';
+  static const String sinMateriales =
+      'No hay materiales activos de este tipo en tu catálogo.';
+  static const String materialDesactivado =
+      'Este material está desactivado en tu catálogo. Puedes cambiarlo.';
+  static const String materialInactivo = 'Material desactivado';
+  static const String materialNoEsta = 'Material que ya no está';
+  static const String materialNoEstaAviso =
+      'Ese material ya no está en tu catálogo. Elige otro.';
+  static const String materialCargando = 'Cargando…';
+  static const String sinValor = '—';
+  static const String trabajoPerdido =
+      'Este trabajo ya no existe, así que no se pudo guardar.';
+  static const String guardarComoNuevo = 'Guardar como nuevo';
+  static const String cerrar = 'Cerrar';
+
+  static String sin(String etiqueta) => 'Sin ${_minuscula(etiqueta)}';
+
+  static String disminuir(String etiqueta) => 'Quitar uno: $etiqueta';
+  static String aumentar(String etiqueta) => 'Agregar uno: $etiqueta';
+
+  // Pie
+  static const String total = 'Total';
+  static const String verResultado = 'Ver resultado';
+  static const String faltanDatosSolo = 'Faltan datos';
+  static String faltanDatos(int n) => 'Faltan datos · $n';
+  static String revisaMedidas(int n) => 'Revisa las medidas · $n';
+  static String masAvisos(String aviso, int otros) =>
+      otros == 0 ? aviso : '$aviso (y $otros más)';
+
+  // Guardado
+  static const String noSeGuardo =
+      'No se pudo guardar el borrador. Se intentará de nuevo con el '
+      'siguiente cambio.';
+  static const String guardando = 'Guardando…';
+  static const String guardado = 'Borrador guardado';
+
+  // Solo lectura
+  static const String soloLectura =
+      'Este presupuesto ya se envió y no se puede cambiar.';
+  static const String duplicar = 'Duplicar para modificar';
+  static const String duplicarFallo =
+      'No se pudo hacer la copia. Inténtalo de nuevo.';
+
+  // Mensajes por campo
+  static const String escribeMedida =
+      'Escribe una medida válida, por ejemplo 1.20.';
+  static const String escribeEntero = 'Escribe un número entero.';
+  static const String escribeNumero = 'Escribe un número, por ejemplo 2.5.';
+  static const String escribeTexto = 'Escribe un texto.';
+  static const String eligeOpcion = 'Elige una de las opciones.';
+  static const String materialNoExiste =
+      'Ese material ya no existe en tu catálogo. Elige otro.';
+  static const String materialNoSirve =
+      'Ese material no sirve para esta parte. Elige otro.';
+  static String elige(String etiqueta) => 'Elige ${_minuscula(etiqueta)}';
+  static String falta(String etiqueta) => 'Falta ${_minuscula(etiqueta)}';
+  static String entreMedidas(String min, String max, String unidad) =>
+      'Debe medir entre $min y $max $unidad';
+  static String almenosMedida(String min, String unidad) =>
+      'Debe medir al menos $min $unidad';
+  static String amasMedida(String max, String unidad) =>
+      'Debe medir máximo $max $unidad';
+  static String entreNumeros(String min, String max) =>
+      'Debe ser un número entre $min y $max';
+  static const String revisaFormaDeCobrar =
+      'Revisa la forma de cobrar de este trabajo.';
+
+  // Resultado
+  static const String tituloResultado = 'Resultado';
+  static const String resultadoTotal = 'Total';
+  static const String resultadoSinLineas = 'Sin renglones para mostrar.';
+  static const String resultadoSinTotal =
+      'Este presupuesto aún no tiene total. Regresa y revisa los datos.';
+
+  static String _minuscula(String t) =>
+      t.isEmpty ? t : t[0].toLowerCase() + t.substring(1);
+}

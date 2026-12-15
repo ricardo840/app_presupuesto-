@@ -365,3 +365,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: formato sin cambios; `flutter analyze` limpio; todo se guarda y se lee tras reabrir; las pruebas de las secciones terminadas, las comunes y las de `test/app` en verde.
 - Verificado en dispositivo: la versión de F4-T1 se instaló en el teléfono de Lino (23090RA98G, Android 13), abrió en 2.9 s y creó la base con los 59 materiales, 19 tarifas, 3 datos y 4 formas de cobrar de ejemplo.
 - Sigue: terminar F4-T4.
+
+## 2026-12-14 · F4-T4 · Formulario generado y cálculo en vivo
+
+- Hecho: ya se puede cotizar. Inicio tiene "Nuevo presupuesto" y los pendientes recientes; se elige el tipo de trabajo con su dibujo; el formulario se genera solo desde el esquema de la plantilla (lo poco usado bajo "Más opciones") y el total cambia al momento. El borrador se guarda solo: se crea con el primer cambio, junta lo escrito, guarda al salir y al pasar al fondo, y reintenta si falla. Una opción ya enviada se abre en solo lectura. Lo programó el implementador; lo leyeron el director y el revisor, y el director revisó cada pantalla en imagen.
+- Verificación: formato sin cambios; `flutter analyze` limpio; `flutter test` 1467 pruebas en verde (todas las secciones juntas); con la reja dorada y la receta `despiece` el total en pantalla es $2,800.00; cambiar una medida recalcula; fuera de rango muestra el rango en metros; el borrador sobrevive a cerrar y abrir la app; oráculo `ok`.
+- Decisiones: un campo vacío o mal escrito deja el presupuesto sin total; nunca se calcula con un valor que no está en pantalla. En una foto de la pantalla el director vio que, mientras cargaba la lista, los materiales aparecían como "desactivados": corregido.
+- Sin verificar en dispositivo: el teclado real, el paso al fondo y el gesto de volver.
+- Sigue: F4-T5.
