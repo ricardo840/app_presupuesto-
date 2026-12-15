@@ -96,10 +96,9 @@ class PantallaAjustes extends ConsumerWidget {
             Seccion(
               titulo: TextosAjustes.acercaDe,
               filas: [
-                // TODO(F4-T11): abrir la pantalla de respaldo.
-                const FilaLista(
+                FilaLista(
                   titulo: TextosAjustes.respaldo,
-                  valor: TextosAjustes.muyPronto,
+                  alTocar: () => router.push(RutasAjustes.respaldo),
                 ),
                 FilaLista(
                   titulo: Textos.version,

@@ -122,3 +122,6 @@ Cuatro agentes armaron pantallas a la vez y tres resolvieron por su cuenta el mi
 
 **D-039 · 2026-12-15 · Las medidas del trabajo van en pulgadas por defecto.**
 Lino lo pidió al probar la app: "te faltan pulgadas, es lo principal". La unidad `pulgadas` se agregó a las de Ajustes y es la que se usa cuando no se ha elegido otra. Se escribe como en la cinta (`47 1/2`, `47-1/2`, `47.5`) con un teclado que trae la diagonal y el guion, se guarda al milímetro y se ve al dieciseisavo más cercano. Un dieciseisavo guardado al mm vuelve a verse igual, y los rangos del mensaje se redondean hacia adentro para que lo que dice se pueda escribir. El motor sigue en mm. Las longitudes de compra (tramos de 6 m), los m² y la frase que describe el trabajo siguen en métrico.
+
+**D-040 · 2026-12-15 · Compartir y elegir archivos con `share_plus` y `file_picker`.**
+Para el respaldo desde Ajustes (F4-T11): `share_plus` 13.3.1 (BSD-3) manda el .zip a Drive, WhatsApp o correo con la hoja del sistema; `file_picker` 13.6.3 (MIT) abre el selector del sistema para elegir el respaldo, sin pedir permisos. Las dos tienen mantenimiento activo, piden Android 5 (minSdk 21) y no requieren cambios en `android/`. Cada una vive detrás de su interfaz (`Compartidor`, `SelectorDeArchivos`, en `lib/app/capacidades/`) con un doble para pruebas; fuera de Android e iOS el botón se desactiva con aviso.

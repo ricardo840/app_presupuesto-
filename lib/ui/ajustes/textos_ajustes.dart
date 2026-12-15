@@ -9,7 +9,6 @@ abstract final class TextosAjustes {
   static const String condiciones = 'Condiciones';
   static const String medidasYCalculo = 'Medidas y cálculo';
   static const String respaldo = 'Respaldo';
-  static const String muyPronto = 'Muy pronto';
   static const String acercaDe = 'Acerca de';
   static String resumenCondiciones(int anticipo, int dias) =>
       'Anticipo $anticipo %, vigencia $dias días';
@@ -104,5 +103,51 @@ abstract final class TextosAjustes {
       'Cotizador de herrería para calcular precio, despiece y cortes con '
       'las mismas medidas.';
 
-  // Guardado
+  // Respaldo
+  static const String respaldoAyuda =
+      'Un respaldo es una copia de todo lo tuyo: trabajos, clientes, '
+      'materiales, tarifas y fotos. Guárdalo en un lugar seguro, como tu '
+      'Drive o tu correo, para no perder nada si cambias o pierdes el '
+      'teléfono.';
+  static const String guardarRespaldo = 'Guardar un respaldo';
+  static const String guardarRespaldoAyuda =
+      'Se crea la copia y eliges a dónde mandarla.';
+  static const String recuperarRespaldo = 'Recuperar un respaldo';
+  static const String recuperarRespaldoAyuda =
+      'Elige un archivo de respaldo que guardaste antes.';
+  static const String nuncaRespaldo = 'Aún no has guardado ningún respaldo.';
+  static String ultimoRespaldo(String fecha) => 'Último respaldo: $fecha';
+  static const String sinCompartir =
+      'Este teléfono no puede abrir la hoja para compartir, así que no se '
+      'puede guardar un respaldo desde aquí.';
+  static const String sinSelector =
+      'Este teléfono no puede abrir el selector de archivos, así que no se '
+      'puede recuperar un respaldo desde aquí.';
+  static const String respaldoTituloCompartir = 'Respaldo del cotizador';
+  static const String respaldoNoSeCompartio =
+      'El respaldo se creó, pero no se pudo abrir la hoja para compartirlo. '
+      'Inténtalo otra vez.';
+  static const String respaldoNoSeCreo =
+      'No se pudo crear el respaldo. Revisa que el teléfono tenga espacio y '
+      'vuelve a intentarlo.';
+  static const String confirmarTitulo = '¿Recuperar este respaldo?';
+  static String confirmarMensaje(
+    String fecha,
+    String trabajos,
+    String materiales,
+    String fotos,
+  ) =>
+      'Es del $fecha y trae $trabajos, $materiales y $fotos.\n\n'
+      'Va a reemplazar TODO lo que tienes ahora en la app. Antes, la app '
+      'guarda sola un respaldo de lo que tienes, por si necesitas volver.';
+  static String trabajos(int n) => n == 1 ? '1 trabajo' : '$n trabajos';
+  static String fotos(int n) => n == 1 ? '1 foto' : '$n fotos';
+  static const String recuperar = 'Recuperar';
+  static const String respaldoRecuperado =
+      'Listo, el respaldo quedó recuperado. La app ya muestra tus datos '
+      'recuperados. Si quieres volver a lo de antes, el respaldo automático '
+      'quedó guardado en el teléfono.';
+  static const String respaldoNoRecuperado =
+      'No se pudo recuperar el respaldo. No se cambió nada: tus datos de '
+      'ahora siguen igual. Inténtalo otra vez o elige otro archivo.';
 }

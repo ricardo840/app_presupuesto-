@@ -9,6 +9,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linforge/app/app.dart';
 import 'package:linforge/app/proveedores.dart';
@@ -91,6 +92,7 @@ Future<EntornoApp> montarApp(
   BaseDatos? base,
   ServicioRespaldo Function(BaseDatos base, Carpetas carpetas)? crearRespaldo,
   bool esperarArranque = true,
+  List<Override> overrides = const [],
 }) async {
   configurarPantalla(
     tester,
@@ -136,6 +138,7 @@ Future<EntornoApp> montarApp(
         carpetasProvider.overrideWith((ref) async => carpetas),
         lectorRecursosProvider.overrideWithValue(lectorFinal),
         respaldoProvider.overrideWith((ref) async => respaldo),
+        ...overrides,
       ],
       child: const LinForgeApp(),
     ),

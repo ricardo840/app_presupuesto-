@@ -118,7 +118,8 @@ Cada capacidad va detrás de una interfaz propia, con una implementación real y
 | `Transcriptor` | voz a texto |
 | `Locutor` | texto a voz |
 | `SelectorDeFotos` | cámara y galería |
-| `Compartidor` | enviar PDF o imagen a otra app |
+| `Compartidor` | enviar PDF, imagen o respaldo a otra app |
+| `SelectorDeArchivos` | elegir un respaldo para recuperarlo |
 | `AlmacenSeguro` | claves de servicios |
 | `ArchivosDeApp` | carpeta de fotos y respaldos |
 

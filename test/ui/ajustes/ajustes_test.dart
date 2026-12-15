@@ -587,14 +587,14 @@ void main() {
   });
 
   group('Lista principal', () {
-    testWidgets('el respaldo dice Muy pronto y Acerca de muestra la versión', (
+    testWidgets('el respaldo abre su pantalla y Acerca de muestra la versión', (
       tester,
     ) async {
       await montarApp(tester);
       await tocarPestana(tester, 'Ajustes');
       await _ver(tester, find.text('Respaldo'));
       expect(find.text('Respaldo'), findsOneWidget);
-      expect(find.text('Muy pronto'), findsOneWidget);
+      expect(find.text('Muy pronto'), findsNothing);
 
       await _abrir(tester, 'Versión');
       expect(find.text('Acerca de'), findsWidgets);
