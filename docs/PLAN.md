@@ -226,7 +226,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   `docs/ESPECIFICACION.md` §4.5.
   *Hecho cuando:* una prueba confirma que no aparecen utilidad, costos ni rastro; se sale con el gesto definido.
 
-- [ ] **F5-T6 · Homografía** · I +R
+- [x] **F5-T6 · Homografía** · I +R
   `calcularHomografia`. §4.
   *Hecho cuando:* pasan las tres pruebas de §4.
 

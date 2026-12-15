@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-15
-**Última tarea terminada:** cierre de la fase 4
+**Última tarea terminada:** F5-T6 · Homografía
 **Tarea siguiente:** F5-T1 · Plano 2D
 
 ## Avance
 
-**Fases completas: 5 de 13 · Tareas hechas: 39 de 83**
+**Fases completas: 5 de 13 · Tareas hechas: 40 de 83**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -17,7 +17,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
 | 4 | Pantallas: ya se puede cotizar con la app | 11 de 11 | Terminada |
-| 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 8 | **En curso** |
+| 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 1 de 8 | **En curso** |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
 | 8 | Comparar opciones y aprender cómo cobra Hugo | 0 de 6 | Pendiente |
@@ -42,7 +42,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 1. **F5-T1** · El dibujo del trabajo con sus medidas.
 2. **F5-T2** · Ver el dibujo mientras se cotiza.
-3. **F5-T8** · El dibujo con cada pieza marcada y cuánto mide, para armar.
+3. **F5-T8** · El dibujo con cada pieza marcada y cuánto mide.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -72,7 +72,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-15, cierre de la fase 4: formato y análisis sin avisos, 1650 pruebas en verde, los 9 casos de referencia coinciden y la app compila.
+2026-12-15, con F5-T6: formato y análisis sin avisos, 1661 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 

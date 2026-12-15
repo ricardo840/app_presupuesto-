@@ -460,3 +460,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 9. "Nuevo presupuesto" → "Trabajo libre": agrega dos piezas con su material, largo y cantidad (toca el número para escribirlo). → Sale el total y la lista de cortes.
 10. Ajustes → Respaldo → "Guardar un respaldo". → Se abre la hoja para mandarlo a Drive o WhatsApp. Guárdalo, y después prueba "Recuperar un respaldo" con ese archivo. → Pide confirmar y todo queda igual.
 11. En Cobro abre "Despiece detallado" y cambia la tarifa de la mano de obra en un renglón. → La vista previa muestra el total nuevo antes de guardar.
+
+## 2026-12-15 · F5-T6 · Homografía
+
+- Hecho: `lib/visual/montaje/homografia.dart`: `calcularHomografia` resuelve el sistema de 8 × 8 con pivoteo parcial y da la matriz para deformar el dibujo sobre las cuatro esquinas del vano en la foto. `ErrorVisual` con `puntos_invalidos` y su mensaje para el herrero. Lo programó el implementador, en paralelo con F5-T1; lo leyó el revisor.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1661 pruebas en verde y oráculo `ok`. Las cuatro esquinas caen en sus puntos (1e-6), un rectángulo igual da la identidad, y tres puntos en línea, puntos repetidos o un cuadrilátero cruzado o cóncavo dan `puntos_invalidos`.
+- Decisiones: tres puntos cuentan como en línea si el seno del ángulo entre sus lados es menor que 0.001, una medida que no depende del tamaño de la foto. El cuadrilátero debe ser convexo (agregado a `docs/VISUAL.md` §4). La prueba de que cada código de error tiene su mensaje ahora recorre también `lib/visual`.
+- Sigue: F5-T1.
