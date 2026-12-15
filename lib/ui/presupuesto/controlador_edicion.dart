@@ -240,6 +240,7 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
       parametros: valores,
       datosTrabajo: datos,
       recetaClave: o.datos.recetaClave,
+      ajustes: o.datos.ajustes,
       titulo: p.titulo,
       tituloManual: !esTituloAutomatico(p.titulo, _plantilla.nombre, valores),
     );
@@ -347,6 +348,13 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
 
   void cambiarReceta(String clave) =>
       _aplicar((s) => s.copyWith(recetaClave: clave));
+
+  /// Ajustes solo de este presupuesto: recalcula y se guardan solos.
+  void cambiarAjustes(Ajustes ajustes) {
+    if (_s.cargando || _s.soloLectura || _cerrado) return;
+    _ajustesOpcion = ajustes;
+    _aplicar((s) => s.copyWith(ajustes: ajustes));
+  }
 
   /// Un título vacío devuelve el automático.
   void cambiarTitulo(String texto) {

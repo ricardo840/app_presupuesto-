@@ -16,6 +16,7 @@ import '../textos.dart';
 import 'estado_edicion.dart';
 import 'logica_formulario.dart';
 import 'logica_resultado.dart';
+import 'pantalla_ajustar.dart';
 import 'proveedores_presupuesto.dart';
 import 'proveedores_resultado.dart';
 import 'rutas_presupuesto.dart';
@@ -229,6 +230,13 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
           ocupado: _ocupado,
           alTocar: () => _guardar(e),
         ),
+        if (!e.soloLectura) ...[
+          const SizedBox(height: Espacio.s),
+          BotonSecundario(
+            texto: TextosPresupuesto.ajustar,
+            alTocar: _ocupado ? null : () => _ajustar(),
+          ),
+        ],
         if (_sePuedeAgregar(e)) ...[
           const SizedBox(height: Espacio.s),
           BotonSecundario(
@@ -239,6 +247,12 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
       ],
     );
   }
+
+  Future<void> _ajustar() => Navigator.of(context).push<void>(
+    CupertinoPageRoute<void>(
+      builder: (_) => PantallaAjustar(args: widget.args),
+    ),
+  );
 
   bool _sePuedeAgregar(EstadoEdicion e) {
     final id = e.proyectoId;

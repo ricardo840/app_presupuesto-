@@ -139,6 +139,42 @@ abstract final class TextosPresupuesto {
       ? 'Hay 1 empalme: una pieza es más larga que el tramo y se une.'
       : 'Hay $n empalmes: algunas piezas son más largas que el tramo y se unen.';
 
+  // Ajustes del presupuesto
+  static const String ajustar = 'Ajustar';
+  static const String tituloAjustar = 'Ajustar este presupuesto';
+  static const String ajIntro =
+      'Estos cambios valen solo para este trabajo. Tu forma de cobrar no '
+      'se toca.';
+  static const String ajUsual = 'Descuento e IVA';
+  static const String ajDescuento = 'Descuento';
+  static const String ajDescuentoUnidad = '%';
+  static const String ajDescuentoFuera = 'El descuento va de 0 a 100 %.';
+  static String ajNormal(String valor) => 'Valor normal: $valor';
+  static const String ajIva = 'Agregar IVA';
+  static const String ajVolverNormal = 'Volver al valor normal';
+  static const String ajTarifaTitulo = 'Cambiar una tarifa solo aquí';
+  static const String ajTarifa = 'Tarifa';
+  static const String ajTarifaValor = 'Valor en este trabajo';
+  static const String ajCambiadas = 'Cambiadas en este trabajo';
+  static String ajCambiadaFila(String normal) => 'Normal: $normal';
+  static const String ajFijarTitulo = 'Fijar un renglón a mano';
+  static const String ajRenglon = 'Renglón';
+  static const String ajMonto = 'Monto';
+  static const String ajFijadoAMano = 'Fijado a mano';
+  static const String ajQuitar = 'Quitar';
+  static const String ajTarifaVieja = 'Una tarifa que ya no existe';
+  static const String ajRenglonViejo = 'Un renglón que ya no existe';
+  static const String ajExtraTitulo = 'Agregar un renglón extra';
+  static const String ajExtraNombre = 'Nombre del renglón';
+  static const String ajExtraCategoria = 'Categoría';
+  static const String ajExtraAgregar = 'Agregar renglón';
+  static const String ajExtraFalta = 'Escribe un nombre y un monto.';
+  static const String ajExtraLista = 'Renglones agregados';
+  static const String ajListo = 'Listo';
+  static const String ajTotal = 'Total';
+  static const String ajSinTotal = 'Sin total por ahora';
+  static const String ajSinTarifas = 'No hay tarifas para cambiar.';
+
   static String _minuscula(String t) =>
       t.isEmpty ? t : t[0].toLowerCase() + t.substring(1);
 }

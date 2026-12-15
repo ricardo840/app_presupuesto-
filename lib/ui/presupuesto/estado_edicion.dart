@@ -5,6 +5,7 @@ library;
 import '../../datos/presupuestos.dart';
 import '../../motor/catalogo/catalogo.dart';
 import '../../motor/problema.dart';
+import '../../motor/recetas/receta.dart' show Ajustes;
 
 /// Qué se está editando: un tipo de trabajo nuevo (`plantilla`) o una opción
 /// que ya existe (`proyecto` y `opcion`).
@@ -27,6 +28,7 @@ class EstadoEdicion {
     Map<String, Object?> parametros = const {},
     Map<String, Object?> datosTrabajo = const {},
     this.recetaClave = '',
+    this.ajustes = const Ajustes(),
     this.titulo = '',
     this.tituloManual = false,
     Set<String> vacios = const {},
@@ -66,6 +68,9 @@ class EstadoEdicion {
   /// Valores de los campos del trabajo (`null` si el texto no se entiende).
   final Map<String, Object?> datosTrabajo;
   final String recetaClave;
+
+  /// Ajustes solo de este presupuesto (tarifas, renglones fijos y extra).
+  final Ajustes ajustes;
   final String titulo;
 
   /// El usuario escribió su título: deja de seguir a las medidas.
@@ -114,6 +119,7 @@ class EstadoEdicion {
     Map<String, Object?>? parametros,
     Map<String, Object?>? datosTrabajo,
     String? recetaClave,
+    Ajustes? ajustes,
     String? titulo,
     bool? tituloManual,
     Set<String>? vacios,
@@ -136,6 +142,7 @@ class EstadoEdicion {
     parametros: parametros ?? this.parametros,
     datosTrabajo: datosTrabajo ?? this.datosTrabajo,
     recetaClave: recetaClave ?? this.recetaClave,
+    ajustes: ajustes ?? this.ajustes,
     titulo: titulo ?? this.titulo,
     tituloManual: tituloManual ?? this.tituloManual,
     vacios: vacios ?? this.vacios,
