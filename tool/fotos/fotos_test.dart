@@ -12,6 +12,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:linforge/app/app.dart';
@@ -19,9 +20,15 @@ import 'package:linforge/app/app.dart';
 import 'package:linforge/ui/navegacion/andamio_pestanas.dart';
 
 import 'package:linforge/datos/estados.dart';
+import 'package:linforge/motor/catalogo/catalogo.dart';
+import 'package:linforge/motor/medicion/modelo.dart';
+import 'package:linforge/ui/formato.dart';
+import 'package:linforge/visual/plano/pintor_plano.dart';
+import 'package:linforge/visual/plano/plano.dart';
 import 'package:linforge/ui/presupuesto/rutas_presupuesto.dart';
 import 'package:linforge/ui/proyectos/rutas_proyectos.dart';
 
+import '../../test/soporte/fixtures.dart';
 import '../../test/ui/proyectos/ayudas_proyectos.dart';
 import '../../test/ui/soporte_ui.dart';
 
@@ -92,6 +99,62 @@ Future<void> _foto(WidgetTester tester, String nombre) async {
 
 void main() {
   setUpAll(_cargarLetras);
+
+  testWidgets('plano de la reja y del portón dorados', (tester) async {
+    final catalogo = Catalogo.fromJson(cargarEntrada('catalogo'));
+    for (final nombre in ['reja_1200x1000', 'porton_3000x2200']) {
+      final modelo = ModeloPiezas.fromJson(
+        (cargarDorado(nombre)['esperado']! as Map<String, Object?>)['modelo']!
+            as Map<String, Object?>,
+      );
+      final plano = construirPlano(
+        modelo,
+        OpcionesPlano(
+          catalogo: catalogo,
+          escribirMedida: (mm) => medida(mm, unidad: UnidadMedida.pulgadas),
+        ),
+      );
+      final clave = GlobalKey();
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: RepaintBoundary(
+              key: clave,
+              child: Container(
+                color: const Color(0xFFFFFFFF),
+                width: 393,
+                height: 420,
+                child: CustomPaint(
+                  painter: PintorPlano(
+                    plano: plano,
+                    estilo: const EstiloPlano(
+                      familiaLetra: 'CupertinoSystemText',
+                      perfil: Color(0xFF475467),
+                      lamina: Color(0xFFB9C2CF),
+                      contorno: Color(0xFF1B2430),
+                      cota: Color(0xFFB5430A),
+                      texto: Color(0xFF1B2430),
+                      fondo: Color(0xFFFFFFFF),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.runAsync(() async {
+        final borde =
+            clave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final imagen = await borde.toImage(pixelRatio: 2);
+        final bytes = await imagen.toByteData(format: ui.ImageByteFormat.png);
+        File('$_destino/plano_$nombre.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(bytes!.buffer.asUint8List());
+      });
+    }
+  });
 
   for (final (tema, brillo) in [
     ('claro', Brightness.light),

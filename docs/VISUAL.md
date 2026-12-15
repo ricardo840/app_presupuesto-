@@ -33,10 +33,12 @@ Cotas, fuera del dibujo, con líneas de referencia y flechas o marcas:
 | Ancho de cada hoja | si hay 2 hojas |
 | Hueco libre entre barrotes | una sola vez, en el primer hueco |
 | Alto del zoclo | relleno `mixto` |
-| Holgura al piso | si es mayor que 0 |
+| Holgura al piso | portón, si es mayor que 0 (el modelo del portón pone el piso en y = 0) |
 
 - El texto de la cota va en las unidades del usuario (`1.20 m`), calculado desde los milímetros del modelo.
-- `PintorPlano` (un `CustomPainter`) pinta el `Plano` ajustándolo al espacio disponible, con zoom y desplazamiento.
+- Cada cota dice su `lado` (abajo, arriba, izquierda, derecha) y su `nivel` (0 es el más cercano al dibujo); el total va un nivel más afuera que las parciales. La distancia no se decide en mm del modelo, porque la letra mide en px.
+- `disponerPlano(plano, espacio, medirTexto)` acomoda en px: reserva en cada lado el margen de sus niveles según el alto del texto, ajusta el dibujo al resto con la misma escala en X y Y, y pone cada texto del lado de afuera de su línea, sin cruzar otra. La usan el pintor (midiendo con `TextPainter`) y el PDF (midiendo con su fuente).
+- `PintorPlano` (un `CustomPainter`) solo pinta esa disposición, con un fondo detrás de cada texto. El zoom y el desplazamiento van afuera (F5-T2).
 - Estilo: perfiles con relleno sólido y contorno fino; lámina con relleno más claro. En modo cliente, sin cotas secundarias.
 - La misma función alimenta la vista en vivo del formulario, la pantalla de resultado y el PDF (dibujo vectorial, no imagen).
 
