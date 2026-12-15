@@ -6,18 +6,18 @@ import 'package:linforge/motor/error_motor.dart';
 import 'package:linforge/motor/problema.dart';
 import 'package:linforge/ui/textos.dart';
 
-/// Códigos que el código fuente de `lib/motor` y `lib/datos` pone en un
-/// `ErrorMotor`, `ErrorDatos`, `Problema` o `Advertencia`, o pasa a los
-/// ayudantes que los lanzan.
+/// Códigos que el código fuente de `lib/motor`, `lib/datos` y `lib/visual`
+/// pone en un `ErrorMotor`, `ErrorDatos`, `ErrorVisual`, `Problema` o
+/// `Advertencia`, o pasa a los ayudantes que los lanzan.
 Set<String> _codigosDelCodigoFuente() {
   final constructores = RegExp(
-    r"\b(?:ErrorMotor|ErrorDatos|Problema|Advertencia|_fallar|_fallo)\(\s*(?:codigo:\s*)?'([a-z][a-z_0-9]*)'",
+    r"\b(?:ErrorMotor|ErrorDatos|ErrorVisual|Problema|Advertencia|_fallar|_fallo)\(\s*(?:codigo:\s*)?'([a-z][a-z_0-9]*)'",
   );
   // Los que devuelve la validación de plantillas: (valor, 'codigo', texto).
   final tuplas = RegExp(r"\([a-z]+,\s*'([a-z_]+)',\s*texto\)");
   final ternarios = RegExp(r"\?\s*null\s*:\s*'([a-z_]+)'");
   final codigos = <String>{};
-  for (final carpeta in ['lib/motor', 'lib/datos']) {
+  for (final carpeta in ['lib/motor', 'lib/datos', 'lib/visual']) {
     for (final f in Directory(carpeta).listSync(recursive: true)) {
       if (f is! File || !f.path.endsWith('.dart')) continue;
       if (f.path.endsWith('.g.dart')) continue;

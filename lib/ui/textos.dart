@@ -6,6 +6,7 @@ library;
 import '../datos/error_datos.dart';
 import '../motor/error_motor.dart';
 import '../motor/problema.dart';
+import '../visual/error_visual.dart';
 
 abstract final class Textos {
   static const String nombreApp = 'LinForge';
@@ -122,6 +123,10 @@ String mensajeDeError(Object error) => switch (error) {
     codigo,
     detalle: detalle,
   ),
+  ErrorVisual(:final codigo, :final detalle) => mensajeDeCodigo(
+    codigo,
+    detalle: detalle,
+  ),
   _ => Textos.errorGenerico,
 };
 
@@ -225,6 +230,11 @@ const Map<String, String> mensajesPorCodigo = {
       'vez.',
   'resultado_invalido':
       'El resultado guardado está dañado. Vuelve a calcular el trabajo.',
+
+  // Montaje sobre la foto
+  'puntos_invalidos':
+      'Las cuatro esquinas no forman un hueco. Acomódalas en las esquinas '
+      'del vano.',
 
   // Datos guardados
   'documento_invalido':

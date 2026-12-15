@@ -120,7 +120,7 @@ Se resuelve el sistema lineal de 8 × 8 por eliminación gaussiana con pivoteo. 
 | h31  h32  0   1  |
 ```
 
-- Puntos colineales o repetidos: `puntos_invalidos`.
+- Puntos colineales o repetidos, o un cuadrilátero que no es convexo (cruzado o cóncavo): `puntos_invalidos`. Tres puntos cuentan como en línea si el seno del ángulo entre sus lados es menor que 0.001.
 - Lo que se deforma es el dibujo con fondo transparente: el plano relleno o, desde la fase 6, la captura frontal del visor.
 - Controles: lupa al arrastrar cada punto, opacidad, acabado. Se guarda la imagen compuesta como foto de tipo `montaje`, junto con sus cuatro puntos.
 - Lleva la leyenda "Imagen ilustrativa".
