@@ -219,14 +219,20 @@ void main() {
         router.pop();
         await asentar(tester);
       }
-      // El resultado de la primera opción, con sus pestañas.
       final opcion = (await banco.repo.opciones(ids.first)).first.id;
+      // El formulario de la reja ya guardada, con su plano arriba.
+      unawaited(router.push<void>(RutasPresupuesto.opcion(ids.first, opcion)));
+      await asentar(tester);
+      await _foto(tester, 'formulario_reja_$tema');
+      router.pop();
+      await asentar(tester);
+      // El resultado de la primera opción, con sus pestañas.
       unawaited(
         router.push<void>(RutasPresupuesto.resultado(ids.first, opcion)),
       );
       await asentar(tester);
       await _foto(tester, 'resultado_$tema');
-      for (final pestana in ['Materiales', 'Cortes']) {
+      for (final pestana in ['Plano', 'Materiales', 'Cortes']) {
         await tocar(tester, find.text(pestana));
         await asentar(tester);
         await _foto(tester, 'resultado_${pestana.toLowerCase()}_$tema');

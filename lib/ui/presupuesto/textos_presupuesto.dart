@@ -97,10 +97,17 @@ abstract final class TextosPresupuesto {
   static const String cambiar = 'Cambiar';
   static const String cambiarFormaTitulo = '¿Cómo quieres cobrar?';
   static const String formaSinTotal = 'No se puede calcular';
+  static const String pestanaPlano = 'Plano';
   static const String pestanaDesglose = 'Desglose';
   static const String pestanaMateriales = 'Materiales';
   static const String pestanaCortes = 'Cortes';
   static const String pestanas = 'Ver';
+  static const String planoEspera =
+      'El dibujo aparece cuando las medidas estén completas';
+  static const String planoCerrar = 'Cerrar';
+  static const String planoAbrir = 'Abrir el dibujo en pantalla completa';
+  static String planoDescripcion(String ancho, String alto) =>
+      'Dibujo del trabajo: $ancho por $alto';
   static const String volverMedidas = 'Volver a las medidas';
   static const String faltaParaTotal = 'Falta esto para calcular el total:';
 

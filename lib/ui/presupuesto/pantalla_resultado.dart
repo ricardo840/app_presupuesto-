@@ -15,12 +15,14 @@ import '../formato.dart';
 import '../textos.dart';
 import 'estado_edicion.dart';
 import 'logica_formulario.dart';
+import 'logica_plano.dart';
 import 'logica_resultado.dart';
 import 'pantalla_ajustar.dart';
 import 'proveedores_presupuesto.dart';
 import 'proveedores_resultado.dart';
 import 'rutas_presupuesto.dart';
 import 'textos_presupuesto.dart';
+import 'vista_plano.dart';
 import 'vistas_resultado.dart';
 
 /// Resultado del presupuesto: total, forma de cobrar y, en pestañas, el
@@ -36,7 +38,7 @@ class PantallaResultado extends ConsumerStatefulWidget {
 }
 
 class _EstadoResultado extends ConsumerState<PantallaResultado> {
-  int _pestana = 0;
+  _Vista _vista = _Vista.desglose;
   bool _ocupado = false;
 
   @override
@@ -147,21 +149,32 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
       }
     }
 
+    final dibujo = planoDelTrabajo(
+      presupuesto: presupuesto,
+      hayErrores: e.hayErrores,
+      catalogo: e.catalogo,
+      unidad: unidad,
+    );
+    // El plano va primero y solo si hay dibujo (no en el trabajo libre).
+    final vistas = [if (dibujo != null) _Vista.plano, ..._Vista.sinPlano];
+    final vista = vistas.contains(_vista) ? _vista : _Vista.desglose;
+
     final medicion = resultado.medicion;
-    final Widget cuerpo = switch (_pestana) {
-      1 =>
+    final Widget cuerpo = switch (vista) {
+      _Vista.plano => PlanoGrande(dibujo: dibujo!),
+      _Vista.materiales =>
         medicion == null
             ? const SizedBox.shrink()
             : VistaMateriales(
                 lista: armarListaDeCompra(medicion, entrada.catalogo),
               ),
-      2 =>
+      _Vista.cortes =>
         medicion == null
             ? const SizedBox.shrink()
             : VistaCortes(
                 perfiles: armarCortes(medicion, entrada.catalogo, unidad),
               ),
-      _ => VistaDesglose(
+      _Vista.desglose => VistaDesglose(
         desglose: armarDesglose(ev),
         alTocarLinea: (l) => mostrarOrigen(context, origenDeLinea(l, nombres)),
         alTocarSubtotal: (f) =>
@@ -212,13 +225,9 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
         ],
         const SizedBox(height: Espacio.l),
         SelectorPestanas(
-          etiquetas: const [
-            TextosPresupuesto.pestanaDesglose,
-            TextosPresupuesto.pestanaMateriales,
-            TextosPresupuesto.pestanaCortes,
-          ],
-          elegida: _pestana,
-          alElegir: (i) => setState(() => _pestana = i),
+          etiquetas: [for (final v in vistas) v.etiqueta],
+          elegida: vistas.indexOf(vista),
+          alElegir: (i) => setState(() => _vista = vistas[i]),
         ),
         const SizedBox(height: Espacio.l),
         cuerpo,
@@ -332,6 +341,20 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
     );
     if (elegida != null && elegida != actual) ctrl.cambiarReceta(elegida);
   }
+}
+
+/// Pestañas del resultado, en el orden en que se muestran.
+enum _Vista {
+  plano(TextosPresupuesto.pestanaPlano),
+  desglose(TextosPresupuesto.pestanaDesglose),
+  materiales(TextosPresupuesto.pestanaMateriales),
+  cortes(TextosPresupuesto.pestanaCortes);
+
+  const _Vista(this.etiqueta);
+
+  final String etiqueta;
+
+  static const List<_Vista> sinPlano = [desglose, materiales, cortes];
 }
 
 class _FormaDeCobrar extends StatelessWidget {

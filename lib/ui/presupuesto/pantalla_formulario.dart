@@ -19,10 +19,12 @@ import 'controlador_edicion.dart';
 import 'estado_edicion.dart';
 import 'formulario_generado.dart';
 import 'logica_formulario.dart';
+import 'logica_plano.dart';
 import 'pie_total.dart';
 import 'proveedores_presupuesto.dart';
 import 'rutas_presupuesto.dart';
 import 'textos_presupuesto.dart';
+import 'vista_plano.dart';
 
 class PantallaFormulario extends ConsumerStatefulWidget {
   const PantallaFormulario({super.key, required this.args});
@@ -88,6 +90,12 @@ class _PantallaFormularioState extends ConsumerState<PantallaFormulario> {
             errores.avisos.length - 1,
           );
     final p = Paleta.de(context);
+    final dibujo = planoDelTrabajo(
+      presupuesto: e.presupuesto,
+      hayErrores: e.hayErrores,
+      catalogo: e.catalogo,
+      unidad: unidad,
+    );
 
     final cuerpo = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -129,6 +137,11 @@ class _PantallaFormularioState extends ConsumerState<PantallaFormulario> {
               ],
             ),
           ),
+        // El trabajo libre no tiene dibujo automático: no reserva espacio.
+        if (e.plantilla != 'libre') ...[
+          PlanoCompacto(dibujo: dibujo, reservar: true),
+          const SizedBox(height: Espacio.l),
+        ],
         _Titulo(TextosPresupuesto.seccionMedidas),
         Tarjeta(
           child: FormularioGenerado(
