@@ -160,7 +160,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Tema claro y oscuro, cinco pestañas, estado y rutas, componentes base, `textos.dart`, formato de dinero y medidas. El arranque abre la base, llama a `recuperar()` y carga las semillas (`docs/ARQUITECTURA.md` §4).
   *Hecho cuando:* una prueba de widget recorre las cinco pestañas; los formatos `$12,345.00` y `1.20 m` tienen pruebas.
 
-- [ ] **F4-T2 · Catálogo** · I
+- [x] **F4-T2 · Catálogo** · I
   §4.9: lista con búsqueda sin acentos, filtro por tipo, alta y edición con campos según la familia, actualización rápida de precio, antigüedad del precio y marca EJEMPLO.
   *Hecho cuando:* pruebas de buscar, crear un PTR desde pulgadas y calibre, y cambiar un precio.
 

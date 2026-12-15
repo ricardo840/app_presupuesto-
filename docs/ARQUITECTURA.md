@@ -106,6 +106,7 @@ Hasta dónde llega cuando algo falla: si la plantilla no se puede generar, solo 
 - El trabajo se crea en la base con el primer cambio, como borrador, y desde ahí se guarda solo: se junta lo escrito en 400 ms y se escribe en orden; también al salir de la pantalla y al mandar la app al fondo. Entrar y salir sin tocar nada no deja un borrador vacío.
 - El título se pone solo ("Reja de ventana 1.20 × 1.00 m") hasta que el usuario escribe el suyo.
 - Los materiales con que empieza un trabajo nuevo son los últimos que se usaron en ese tipo de trabajo (`ajustes_app`, `ultimos_materiales`); la primera vez, los de las semillas. Si uno ya no está activo, el campo queda vacío y lo pide.
+- Las medidas se capturan al milímetro (`1.2345 m` se guarda como 1235 mm), para que lo escrito, lo guardado y lo que se ve al volver a abrir coincidan.
 - Unidades en el formulario: las medidas que no pasan de 1 m (separación, holguras, anclas) se capturan en centímetros; las demás, en la unidad elegida en Ajustes (metros por defecto).
 
 ## 5. Capacidades del teléfono

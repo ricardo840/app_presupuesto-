@@ -137,7 +137,11 @@ double? _desplazar(String t, int lugares) {
 /// Lee una medida escrita en [unidad] y la da en mm. Acepta punto decimal y
 /// coma decimal (`1,20`); `1,200` es ambiguo: en metros y centímetros da
 /// `null`, en milímetros es 1200.
-double? leerMedida(String texto, UnidadMedida unidad) {
+double? leerMedida(
+  String texto,
+  UnidadMedida unidad, {
+  bool alMilimetro = false,
+}) {
   var t = texto.replaceAll(RegExp(r'\s'), '').toLowerCase();
   if (t.endsWith(unidad.sufijo)) {
     t = t.substring(0, t.length - unidad.sufijo.length);
@@ -155,11 +159,15 @@ double? leerMedida(String texto, UnidadMedida unidad) {
       return null;
     }
   }
-  return switch (unidad) {
+  final mm = switch (unidad) {
     UnidadMedida.metros => _desplazar(t, 3),
     UnidadMedida.centimetros => _desplazar(t, 1),
     UnidadMedida.milimetros => _desplazar(t, 0),
   };
+  // Las medidas de un trabajo se capturan al milímetro, como en el taller: así
+  // lo escrito, lo guardado y lo que se ve al volver a abrir coinciden. Las de
+  // un material (1/2" = 12.7 mm) se leen exactas.
+  return alMilimetro ? mm?.roundToDouble() : mm;
 }
 
 /// Lee un número decimal con punto o coma decimal (no acepta miles).

@@ -6,18 +6,36 @@
 /// la verificación.
 library;
 
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:linforge/app/app.dart';
+
+import 'package:linforge/ui/navegacion/andamio_pestanas.dart';
 
 import '../../test/ui/soporte_ui.dart';
 
 const Size _telefono = Size(393, 852);
 const String _destino = 'build/fotos';
+
+/// Pantallas internas que se fotografían, además de las cinco pestañas.
+const List<String> _internas = [
+  '/ajustes/taller',
+  '/ajustes/condiciones',
+  '/ajustes/medidas',
+  '/cobro/tarifas',
+  '/cobro/tarifas/nueva',
+  '/cobro/datos',
+  '/cobro/datos/nuevo',
+  '/presupuesto/nuevo',
+  '/presupuesto/nuevo/reja_ventana',
+  '/presupuesto/nuevo/porton_abatible',
+];
 
 /// En las pruebas la letra es de cuadritos; aquí se carga una de verdad.
 Future<void> _cargarLetras() async {
@@ -82,6 +100,16 @@ void main() {
         await tocarPestana(tester, pestana);
         await tester.pump(const Duration(milliseconds: 300));
         await _foto(tester, '${pestana.toLowerCase()}_$tema');
+      }
+      // Pantallas internas: cada sección agrega las suyas aquí.
+      final router = GoRouter.of(tester.element(find.byType(AndamioPestanas)));
+      for (final ruta in _internas) {
+        unawaited(router.push<void>(ruta));
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.pump(const Duration(milliseconds: 600));
+        await _foto(tester, '${ruta.substring(1).replaceAll('/', '_')}_$tema');
+        router.pop();
+        await tester.pump(const Duration(milliseconds: 600));
       }
     });
   }

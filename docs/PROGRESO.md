@@ -345,3 +345,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-036 (Riverpod y go_router) y D-037 (fotos de las pantallas sin teléfono). El director revisó las pantallas en imagen y corrigió dos desalineaciones.
 - Sin verificar en dispositivo: abrir la base y cargar las semillas en el teléfono. Lino lo conectará más tarde.
 - Sigue: F4-T2.
+
+## 2026-12-14 · F4-T2 · Catálogo
+
+- Hecho: `lib/ui/catalogo/`: lista con búsqueda sin acentos (`2 14` encuentra el PTR de 2" cal. 14), filtro por tipo, precio con su unidad, antigüedad del precio y EJEMPLO; detalle con medidas en pulgadas y calibre, peso calculado e historial; cambio rápido de precio desde la lista; alta y edición con los campos de cada familia, medidas en pulgadas o mm y espesor por calibre. Lo programó el implementador, en paralelo con F4-T3, F4-T4 y F4-T10; el director revisó las pantallas en imagen.
+- Verificación: `flutter analyze` limpio; 75 pruebas de la sección en verde, más las comunes; crear un PTR desde "2 x 2 cal. 14" guarda 50.8 × 50.8 × 1.905 mm y el precio en centavos; cambiar un precio agrega historial y quita EJEMPLO; las pantallas caben con la letra al 200 %. La corrida completa va con el cierre de F4-T10.
+- Decisiones: los componentes comunes ganaron lo que tres secciones resolvieron por separado: el buscador con botón de borrar de 48 px, el encabezado interno con "Atrás" de 48 px y título de dos renglones (D-038), y los campos de varios renglones. Las medidas de un trabajo se capturan al milímetro; las de un material se leen exactas.
+- Sigue: F4-T3.

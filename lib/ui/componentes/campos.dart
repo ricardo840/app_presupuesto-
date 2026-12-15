@@ -3,6 +3,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import '../estilo.dart';
 import '../formato.dart';
 import '../textos.dart';
+import 'botones.dart';
 
 /// Encabezado y pie comunes de un campo: etiqueta arriba; ayuda o error
 /// debajo.
@@ -44,6 +45,7 @@ class _MarcoCampo extends StatelessWidget {
 /// esté mal y solo entrega el valor ya convertido (o `null`).
 class _CampoLeido<T> extends StatefulWidget {
   const _CampoLeido({
+    super.key,
     required this.etiqueta,
     required this.valor,
     required this.alCambiar,
@@ -55,6 +57,7 @@ class _CampoLeido<T> extends StatefulWidget {
     this.prefijo,
     this.ayuda,
     this.error,
+    this.lineas = 1,
   });
 
   final String etiqueta;
@@ -70,6 +73,9 @@ class _CampoLeido<T> extends StatefulWidget {
   final String? prefijo;
   final String? ayuda;
   final String? error;
+
+  /// Más de una: el campo crece al escribir y Enter baja de renglón.
+  final int lineas;
 
   @override
   State<_CampoLeido<T>> createState() => _CampoLeidoState<T>();
@@ -117,7 +123,11 @@ class _CampoLeidoState<T> extends State<_CampoLeido<T>> {
         constraints: const BoxConstraints(minHeight: Espacio.toque),
         child: CupertinoTextField(
           controller: _c,
-          keyboardType: widget.teclado,
+          keyboardType: widget.lineas > 1
+              ? TextInputType.multiline
+              : widget.teclado,
+          minLines: widget.lineas > 1 ? widget.lineas : null,
+          maxLines: widget.lineas > 1 ? null : 1,
           onChanged: _cambio,
           style: Estilo.base(context),
           cursorColor: p.acento,
@@ -161,6 +171,7 @@ class CampoTexto extends StatelessWidget {
     this.ayuda,
     this.error,
     this.teclado = TextInputType.text,
+    this.lineas = 1,
   });
 
   final String etiqueta;
@@ -169,6 +180,9 @@ class CampoTexto extends StatelessWidget {
   final String? ayuda;
   final String? error;
   final TextInputType teclado;
+
+  /// Renglones visibles; más de uno para notas y direcciones.
+  final int lineas;
 
   @override
   Widget build(BuildContext context) => _CampoLeido<String>(
@@ -181,6 +195,7 @@ class CampoTexto extends StatelessWidget {
     teclado: teclado,
     ayuda: ayuda,
     error: error,
+    lineas: lineas,
   );
 }
 
@@ -261,6 +276,7 @@ class CampoMedida extends StatelessWidget {
     this.unidad = UnidadMedida.metros,
     this.ayuda,
     this.error,
+    this.alMilimetro = true,
   });
 
   final String etiqueta;
@@ -270,12 +286,17 @@ class CampoMedida extends StatelessWidget {
   final String? ayuda;
   final String? error;
 
+  /// Redondea al milímetro lo escrito (medidas de un trabajo).
+  final bool alMilimetro;
+
   @override
   Widget build(BuildContext context) => _CampoLeido<double>(
+    // Con otra unidad el texto se vuelve a escribir desde el valor.
+    key: ValueKey(unidad),
     etiqueta: etiqueta,
     valor: mm,
     alCambiar: alCambiar,
-    leer: (t) => leerMedida(t, unidad),
+    leer: (t) => leerMedida(t, unidad, alMilimetro: alMilimetro),
     escribir: (v) => textoMedida(v, unidad),
     mensajeInvalido: Textos.medidaInvalida,
     teclado: const TextInputType.numberWithOptions(decimal: true),
@@ -608,8 +629,9 @@ class _FilaOpcion extends StatelessWidget {
   }
 }
 
-/// Caja de búsqueda con el icono de lupa y botón para borrar.
-class Buscador extends StatelessWidget {
+/// Caja de búsqueda con lupa y botón de borrar de 48 px. Si no recibe
+/// [controlador], usa uno propio.
+class Buscador extends StatefulWidget {
   const Buscador({
     super.key,
     required this.alCambiar,
@@ -622,23 +644,66 @@ class Buscador extends StatelessWidget {
   final String sugerencia;
 
   @override
+  State<Buscador> createState() => _BuscadorState();
+}
+
+class _BuscadorState extends State<Buscador> {
+  TextEditingController? _propio;
+
+  TextEditingController get _c =>
+      widget.controlador ?? (_propio ??= TextEditingController());
+
+  @override
+  void initState() {
+    super.initState();
+    _c.addListener(_cambio);
+  }
+
+  @override
+  void didUpdateWidget(Buscador viejo) {
+    super.didUpdateWidget(viejo);
+    if (viejo.controlador != widget.controlador) {
+      (viejo.controlador ?? _propio)?.removeListener(_cambio);
+      _c.addListener(_cambio);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.removeListener(_cambio);
+    _propio?.dispose();
+    super.dispose();
+  }
+
+  void _cambio() => setState(() {});
+
+  @override
   Widget build(BuildContext context) {
     final p = Paleta.de(context);
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: Espacio.toque),
       child: CupertinoTextField(
-        controller: controlador,
-        onChanged: alCambiar,
-        placeholder: sugerencia,
+        controller: _c,
+        onChanged: widget.alCambiar,
+        placeholder: widget.sugerencia,
         placeholderStyle: Estilo.suave(context),
         style: Estilo.base(context),
-        clearButtonMode: OverlayVisibilityMode.editing,
-        clearButtonSemanticLabel: Textos.limpiarBusqueda,
+        cursorColor: p.acento,
         padding: const EdgeInsets.all(Espacio.m),
         prefix: Padding(
           padding: const EdgeInsets.only(left: Espacio.m),
           child: Icon(CupertinoIcons.search, color: p.textoSuave),
         ),
+        suffix: _c.text.isEmpty
+            ? null
+            : BotonIcono(
+                icono: CupertinoIcons.clear_circled_solid,
+                etiqueta: Textos.limpiarBusqueda,
+                alTocar: () {
+                  _c.clear();
+                  widget.alCambiar('');
+                },
+              ),
         decoration: BoxDecoration(
           color: p.superficie,
           border: Border.all(color: p.borde),

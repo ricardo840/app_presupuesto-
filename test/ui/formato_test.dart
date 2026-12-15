@@ -85,6 +85,16 @@ void main() {
       expect(leerMedida('2', UnidadMedida.metros), 2000);
       expect(leerMedida('120', UnidadMedida.centimetros), 1200);
       expect(leerMedida('12.5', UnidadMedida.centimetros), 125);
+      // Las de un trabajo, al milímetro; las de un material, exactas.
+      expect(leerMedida('1.2345', UnidadMedida.metros), 1234.5);
+      expect(
+        leerMedida('1.2345', UnidadMedida.metros, alMilimetro: true),
+        1235,
+      );
+      expect(
+        leerMedida('12.55', UnidadMedida.centimetros, alMilimetro: true),
+        126,
+      );
       expect(leerMedida('1200', UnidadMedida.milimetros), 1200);
       expect(leerMedida('.5', UnidadMedida.metros), 500);
     });

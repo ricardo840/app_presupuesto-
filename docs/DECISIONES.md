@@ -116,3 +116,6 @@ Revisados en pub.dev: `flutter_riverpod` 3.5.0 (2026-11-06, MIT, dash-overflow.n
 
 **D-037 · 2026-12-14 · Fotos de las pantallas sin teléfono.**
 `flutter test tool/fotos/fotos_test.dart` deja en `build/fotos/` una imagen de cada pantalla, en claro y oscuro, con letra de verdad. El director las revisa en cada tarea de interfaz: en la primera corrida mostraron dos desalineaciones que las pruebas no veían. No compara nada y no forma parte de `verify`. Se corre sola, sin mezclarla con `test/` en el mismo comando.
+
+**D-038 · 2026-12-14 · Lo común sale de lo que cada sección resolvió mejor.**
+Cuatro agentes armaron pantallas a la vez y tres resolvieron por su cuenta el mismo hueco de los componentes comunes (el botón "Atrás" sin nombre para el lector de pantalla y de 44 px, el botón de borrar la búsqueda de 30 px). El director adoptó la mejor versión de cada uno como componente común y quitó las copias. En adelante, lo que falte en `lib/ui/componentes/` se pide en el reporte y lo agrega el director, para no tener varias versiones.

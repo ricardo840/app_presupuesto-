@@ -62,9 +62,10 @@ class Pantalla extends StatelessWidget {
   }
 }
 
-/// Pantalla interna: barra con botón de regreso, contenido que se desplaza y,
-/// si hace falta, un [pie] fijo abajo (el total, "Guardar") que sube con el
-/// teclado.
+/// Pantalla interna: encabezado con "Atrás" (48 px, con nombre para el lector
+/// de pantalla) y un título que puede ocupar dos renglones con letra grande;
+/// contenido que se desplaza y, si hace falta, un [pie] fijo abajo (el total,
+/// "Guardar") que sube con el teclado. [accion] va a la derecha.
 class PantallaInterna extends StatelessWidget {
   const PantallaInterna({
     super.key,
@@ -76,8 +77,6 @@ class PantallaInterna extends StatelessWidget {
 
   final String titulo;
   final List<Widget> hijos;
-
-  /// A la derecha de la barra.
   final Widget? accion;
   final Widget? pie;
 
@@ -86,20 +85,62 @@ class PantallaInterna extends StatelessWidget {
     final p = Paleta.de(context);
     return CupertinoPageScaffold(
       backgroundColor: p.fondo,
-      navigationBar: CupertinoNavigationBar(
-        backgroundColor: p.superficie,
-        border: Border(bottom: BorderSide(color: p.borde)),
-        previousPageTitle: Textos.atras,
-        middle: Text(
-          titulo,
-          style: Estilo.negrita(context),
-          overflow: TextOverflow.ellipsis,
-        ),
-        trailing: accion,
-      ),
       child: SafeArea(
         child: Column(
           children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: p.superficie,
+                border: Border(bottom: BorderSide(color: p.borde)),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Row(
+                  children: [
+                    Semantics(
+                      button: true,
+                      label: Textos.atras,
+                      excludeSemantics: true,
+                      child: CupertinoButton(
+                        key: const Key('atras'),
+                        minimumSize: const Size(Espacio.toque, Espacio.toque),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Espacio.s,
+                        ),
+                        onPressed: () => Navigator.of(context).maybePop(),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              CupertinoIcons.chevron_back,
+                              color: p.acento,
+                              size: 24,
+                            ),
+                            Text(
+                              Textos.atras,
+                              style: Estilo.base(context, color: p.acento),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          titulo,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Estilo.negrita(context),
+                        ),
+                      ),
+                    ),
+                    accion ?? const SizedBox(width: Espacio.s),
+                  ],
+                ),
+              ),
+            ),
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.all(Espacio.l),
