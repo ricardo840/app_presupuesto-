@@ -98,6 +98,7 @@ abstract final class TextosPresupuesto {
   static const String cambiarFormaTitulo = '¿Cómo quieres cobrar?';
   static const String formaSinTotal = 'No se puede calcular';
   static const String pestanaPlano = 'Plano';
+  static const String pestanaArmado = 'Armado';
   static const String pestanaDesglose = 'Desglose';
   static const String pestanaMateriales = 'Materiales';
   static const String pestanaCortes = 'Cortes';
@@ -108,6 +109,12 @@ abstract final class TextosPresupuesto {
   static const String planoAbrir = 'Abrir el dibujo en pantalla completa';
   static String planoDescripcion(String ancho, String alto) =>
       'Dibujo del trabajo: $ancho por $alto';
+  static String planoArmadoDescripcion(String ancho, String alto) =>
+      'Plano de armado con las piezas marcadas: $ancho por $alto';
+  static const String corteRecto = 'recto';
+  static const String corteInglete = '45°';
+  static const String armadoTitulo = 'Piezas por marca';
+  static String armadoPiezas(int n) => '$n ${n == 1 ? 'pieza' : 'piezas'}';
   static const String volverMedidas = 'Volver a las medidas';
   static const String faltaParaTotal = 'Falta esto para calcular el total:';
 

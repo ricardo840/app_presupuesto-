@@ -49,6 +49,27 @@ class CotaDispuesta {
   final double giro;
 }
 
+/// La marca de una forma del plano de armado: un círculo con su letra.
+class MarcaDispuesta {
+  const MarcaDispuesta({
+    required this.forma,
+    required this.texto,
+    required this.centro,
+    required this.radio,
+    this.ancla,
+  });
+
+  /// La pieza representativa de la letra.
+  final FormaPlano forma;
+  final String texto;
+  final Offset centro;
+  final double radio;
+
+  /// Punto sobre la pieza donde termina la línea guía; `null` si la marca va
+  /// dentro de la pieza y no lleva guía.
+  final Offset? ancla;
+}
+
 /// El plano resuelto para un espacio.
 class Disposicion {
   const Disposicion({
@@ -57,6 +78,7 @@ class Disposicion {
     required this.disponible,
     required this.formas,
     required this.cotas,
+    this.marcas = const [],
   });
 
   /// Píxeles por mm, igual en X y en Y.
@@ -69,6 +91,9 @@ class Disposicion {
   final Rect disponible;
   final List<FormaDispuesta> formas;
   final List<CotaDispuesta> cotas;
+
+  /// Marcas del plano de armado, ya colocadas; vacía en el plano común.
+  final List<MarcaDispuesta> marcas;
 }
 
 /// Coloca el plano en [espacio]: reserva en cada lado el margen que piden sus
@@ -106,9 +131,21 @@ Disposicion disponerPlano(
     return n == null ? 0 : (n + 1) * paso + hueco + altoTexto;
   }
 
+  // Franja de arriba para las marcas del plano de armado.
+  final letras = {
+    for (final f in plano.formas)
+      if (f.marca != null) f.marca!,
+  };
+  var radioMarca = 0.0;
+  for (final l in letras) {
+    final t = medirTexto(l);
+    radioMarca = math.max(radioMarca, math.max(t.width, t.height) / 2 + 3);
+  }
+  final franja = letras.isEmpty ? 0.0 : 2 * radioMarca + separacion;
+
   final disponible = Rect.fromLTRB(
     margen(LadoCota.izquierda),
-    margen(LadoCota.arriba),
+    margen(LadoCota.arriba) + franja,
     espacio.width - margen(LadoCota.derecha),
     espacio.height - margen(LadoCota.abajo),
   );
@@ -222,14 +259,121 @@ Disposicion disponerPlano(
     );
   }
 
+  final formas = [
+    for (final f in plano.formas)
+      FormaDispuesta(f, [for (final p in f.puntos) px(p)]),
+  ];
   return Disposicion(
     escala: escala,
     cajaPx: cajaPx,
     disponible: disponible,
-    formas: [
-      for (final f in plano.formas)
-        FormaDispuesta(f, [for (final p in f.puntos) px(p)]),
-    ],
+    formas: formas,
     cotas: cotas,
+    marcas: _colocarMarcas(formas, limite, radioMarca, franja / 2, medirTexto),
   );
+}
+
+/// Coloca una marca por letra, al estilo de un plano de taller: afuera del
+/// dibujo, en la franja de arriba, con una línea guía vertical hasta un punto
+/// de una pieza de esa letra. Las anclas se eligen con al menos un círculo de
+/// separación en X, así que las guías son paralelas y no se cruzan. Una lámina
+/// donde cabe holgada lleva su marca dentro y sin guía.
+List<MarcaDispuesta> _colocarMarcas(
+  List<FormaDispuesta> formas,
+  Rect limite,
+  double radio,
+  double cy,
+  Size Function(String texto) medirTexto,
+) {
+  final letras = <String>[];
+  final porLetra = <String, List<FormaDispuesta>>{};
+  for (final f in formas) {
+    final m = f.forma.marca;
+    if (m == null) continue;
+    if (!porLetra.containsKey(m)) letras.add(m);
+    porLetra.putIfAbsent(m, () => []).add(f);
+  }
+
+  Rect caja(FormaDispuesta f) {
+    var r = Rect.fromPoints(f.puntos.first, f.puntos.first);
+    for (final p in f.puntos) {
+      r = r.expandToInclude(Rect.fromPoints(p, p));
+    }
+    return r;
+  }
+
+  final separacionMin = 2 * radio + 3;
+  final xs = <double>[];
+  bool libre(double x) =>
+      x >= limite.left + radio &&
+      x <= limite.right - radio &&
+      xs.every((u) => (u - x).abs() >= separacionMin);
+
+  const fracciones = [0.5, 0.25, 0.75, 0.1, 0.9];
+  final resultado = <MarcaDispuesta>[];
+  for (final letra in letras) {
+    final fs = porLetra[letra]!;
+
+    FormaDispuesta? dentro;
+    for (final f in fs) {
+      final b = caja(f);
+      if (f.forma.tipo == TipoForma.lamina &&
+          b.width >= 2 * radio + 8 &&
+          b.height >= 2 * radio + 8) {
+        dentro = f;
+        break;
+      }
+    }
+    if (dentro != null) {
+      resultado.add(
+        MarcaDispuesta(
+          forma: dentro.forma,
+          texto: letra,
+          centro: caja(dentro).center,
+          radio: radio,
+        ),
+      );
+      continue;
+    }
+
+    // Puntos sobre las piezas: arriba de una barra vertical, o a lo largo de
+    // una horizontal. El de la línea más corta (el más alto) va primero.
+    final candidatos = <(FormaDispuesta, Offset)>[];
+    for (final f in fs) {
+      final b = caja(f);
+      if (b.height > b.width) {
+        candidatos.add((
+          f,
+          Offset(b.center.dx, b.top + math.min(b.height / 2, 4)),
+        ));
+      } else {
+        for (final fr in fracciones) {
+          candidatos.add((f, Offset(b.left + b.width * fr, b.center.dy)));
+        }
+      }
+    }
+    final orden = List<int>.generate(candidatos.length, (i) => i)
+      ..sort((a, b) {
+        final c = candidatos[a].$2.dy.compareTo(candidatos[b].$2.dy);
+        return c != 0 ? c : a.compareTo(b);
+      });
+    final elegido = orden.firstWhere(
+      (i) => libre(candidatos[i].$2.dx),
+      orElse: () => orden.first,
+    );
+    final (f, ancla) = candidatos[elegido];
+    // Sin sitio libre, la guía se inclina y la marca queda dentro del espacio.
+    final x = ancla.dx.clamp(limite.left + radio, limite.right - radio);
+    xs.add(x);
+    resultado.add(
+      MarcaDispuesta(
+        forma: f.forma,
+        texto: letra,
+        centro: Offset(x, cy),
+        radio: radio,
+        ancla: ancla,
+      ),
+    );
+  }
+  return resultado;
 }

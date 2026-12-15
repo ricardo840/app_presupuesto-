@@ -4,6 +4,7 @@ library;
 
 import '../../datos/presupuestos.dart';
 import '../../motor/catalogo/catalogo.dart';
+import '../../motor/medicion/modelo.dart';
 import '../formato.dart';
 import 'textos_presupuesto.dart';
 import '../../visual/plano/plano.dart';
@@ -14,6 +15,8 @@ typedef PlanoDelTrabajo = ({Plano plano, String descripcion});
 /// El plano del trabajo, o `null` si no hay dibujo: faltan datos, hay
 /// errores, no se pudo medir o es trabajo libre (no tiene dibujo automático).
 ///
+/// Con [armado] da el plano de armado del taller: piezas marcadas y su lista.
+///
 /// El modelo sale del resultado que ya calculó el controlador; aquí no se
 /// vuelve a medir.
 PlanoDelTrabajo? planoDelTrabajo({
@@ -21,6 +24,7 @@ PlanoDelTrabajo? planoDelTrabajo({
   required bool hayErrores,
   required Catalogo? catalogo,
   required UnidadMedida unidad,
+  bool armado = false,
 }) {
   if (presupuesto == null || hayErrores || presupuesto.resultado.hayErrores) {
     return null;
@@ -33,13 +37,19 @@ PlanoDelTrabajo? planoDelTrabajo({
     OpcionesPlano(
       catalogo: cat,
       escribirMedida: (mm) => medida(mm, unidad: unidad),
+      armado: armado,
+      escribirCorte: (c) => switch (c) {
+        TipoCorte.recto => TextosPresupuesto.corteRecto,
+        TipoCorte.inglete => TextosPresupuesto.corteInglete,
+      },
     ),
   );
+  final ancho = medida(modelo.caja.ancho, unidad: unidad);
+  final alto = medida(modelo.caja.alto, unidad: unidad);
   return (
     plano: plano,
-    descripcion: TextosPresupuesto.planoDescripcion(
-      medida(modelo.caja.ancho, unidad: unidad),
-      medida(modelo.caja.alto, unidad: unidad),
-    ),
+    descripcion: armado
+        ? TextosPresupuesto.planoArmadoDescripcion(ancho, alto)
+        : TextosPresupuesto.planoDescripcion(ancho, alto),
   );
 }

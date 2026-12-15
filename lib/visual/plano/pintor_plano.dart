@@ -130,6 +130,31 @@ class PintorPlano extends CustomPainter {
       canvas.restore();
       tp.dispose();
     }
+
+    // Marcas de armado: guía y punto sobre la pieza, y el círculo con la letra.
+    final relleno = Paint()..color = estilo.fondo;
+    final borde = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..color = estilo.cota;
+    final guia = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = estilo.cota;
+    for (final m in d.marcas) {
+      final a = m.ancla;
+      if (a != null) {
+        canvas.drawLine(a, m.centro, guia);
+        canvas.drawCircle(a, 2.5, Paint()..color = estilo.cota);
+      }
+    }
+    for (final m in d.marcas) {
+      canvas.drawCircle(m.centro, m.radio, relleno);
+      canvas.drawCircle(m.centro, m.radio, borde);
+      final tp = _medidor(m.texto);
+      tp.paint(canvas, m.centro - Offset(tp.width / 2, tp.height / 2));
+      tp.dispose();
+    }
   }
 
   @override

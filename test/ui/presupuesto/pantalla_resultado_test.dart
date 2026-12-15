@@ -321,6 +321,49 @@ void main() {
     await _cerrar(t);
   });
 
+  testWidgets('Armado: existe en la reja, con la lista en pulgadas', (t) async {
+    final db = await baseConDorados();
+    await _abrir(
+      t,
+      db,
+      _datosDeDorado('reja_1200x1000'),
+      unidad: UnidadMedida.pulgadas,
+    );
+    expect(find.text('Armado'), findsOneWidget);
+    await _tocar(t, find.text('Armado'));
+    expect(find.byKey(const Key('plano_zoom')), findsOneWidget);
+    final despiece =
+        ((cargarDorado('reja_1200x1000')['esperado']! as Map)['despiece']!
+                as List)
+            .cast<Map<String, Object?>>();
+    final barrotes = despiece.firstWhere((x) => x['grupo'] == 'barrotes');
+    final largo = medida(
+      (barrotes['largo']! as num).toDouble(),
+      unidad: UnidadMedida.pulgadas,
+    );
+    expect(find.text('C · Barrote'), findsOneWidget);
+    expect(find.text('Cuadrado macizo 1/2"'), findsOneWidget);
+    expect(find.text('8 piezas · $largo · recto'), findsOneWidget);
+    expect(find.text('Ancla'), findsOneWidget);
+    expect(
+      find.text(
+        '4 piezas · ${medida(100, unidad: UnidadMedida.pulgadas)} · recto',
+      ),
+      findsOneWidget,
+    );
+    expect(t.takeException(), isNull);
+    await _cerrar(t);
+  });
+
+  testWidgets('Armado: no aparece en el trabajo libre', (t) async {
+    final db = await baseConDorados();
+    await _abrir(t, db, _datosDeDorado('libre_barandal_7500'));
+    expect(find.text('Desglose'), findsWidgets);
+    expect(find.text('Armado'), findsNothing);
+    expect(find.text('Plano'), findsNothing);
+    await _cerrar(t);
+  });
+
   testWidgets('Cortes usa la unidad de medida de Ajustes', (t) async {
     final db = await baseConDorados();
     await _abrir(
@@ -412,7 +455,7 @@ void main() {
     for (final brillo in [Brightness.light, Brightness.dark]) {
       for (final escala in [1.3, 2.0]) {
         testWidgets(
-          'las tres pestañas en 360x640, letra al ${(escala * 100).round()} %, '
+          'las pestañas en 360x640, letra al ${(escala * 100).round()} %, '
           '${brillo.name}: sin desbordes y con las guías',
           (t) async {
             final semantica = t.ensureSemantics();
@@ -441,6 +484,11 @@ void main() {
             await _tocar(t, find.text('Mano de obra'));
             await revisar('origen');
             await _tocar(t, find.text('Cerrar'));
+            await _tocar(t, find.text('Armado'));
+            await revisar('armado');
+            await _irA(t, abajo: true);
+            await revisar('armado, abajo');
+            await _irA(t, abajo: false);
             await _tocar(t, find.text('Materiales'));
             await revisar('materiales');
             await _irA(t, abajo: true);
@@ -479,6 +527,8 @@ void main() {
       await _tocar(t, find.text('Mano de obra'));
       revisar('origen');
       await _tocar(t, find.text('Cerrar'));
+      await _tocar(t, find.text('Armado'));
+      revisar('armado');
       await _tocar(t, find.text('Materiales'));
       revisar('materiales');
       await _tocar(t, find.text('Cortes'));

@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import '../../motor/catalogo/catalogo.dart';
 import '../../motor/catalogo/derivados.dart';
 import '../../motor/medicion/modelo.dart';
+import 'armado.dart';
 
 /// Punto del plano, en mm. X crece a la derecha y Y hacia arriba, igual que el
 /// modelo; el pintor voltea Y al dibujar.
@@ -38,6 +39,7 @@ class FormaPlano {
     required this.capa,
     required this.z,
     required this.puntos,
+    this.marca,
   });
 
   final String id;
@@ -48,6 +50,19 @@ class FormaPlano {
   final int capa;
   final double z;
   final List<Punto2> puntos;
+
+  /// Letra del plano de armado (`A`, `B`…); `null` fuera de ese plano.
+  final String? marca;
+
+  FormaPlano _conMarca(String? m) => FormaPlano(
+    id: id,
+    grupo: grupo,
+    tipo: tipo,
+    capa: capa,
+    z: z,
+    puntos: puntos,
+    marca: m,
+  );
 }
 
 /// Lado del dibujo donde va una cota.
@@ -83,16 +98,29 @@ class CotaPlano {
 
 /// Plano listo para pintar.
 class Plano {
-  const Plano({required this.caja, required this.formas, required this.cotas});
+  const Plano({
+    required this.caja,
+    required this.formas,
+    required this.cotas,
+    this.marcas = const [],
+  });
 
   /// Contiene todas las formas y los puntos que miden las cotas, sin margen:
   /// el espacio para las cotas lo reserva `disponerPlano`.
   final Caja2 caja;
   final List<FormaPlano> formas;
   final List<CotaPlano> cotas;
+
+  /// Lista de armado: vacía fuera del plano de armado.
+  final List<MarcaArmado> marcas;
 }
 
 String _metros(double mm) => '${(mm / 1000).toStringAsFixed(2)} m';
+
+String _corteEscrito(TipoCorte c) => switch (c) {
+  TipoCorte.recto => 'recto',
+  TipoCorte.inglete => '45°',
+};
 
 /// Opciones del plano.
 class OpcionesPlano {
@@ -100,6 +128,8 @@ class OpcionesPlano {
     required this.catalogo,
     this.escribirMedida = _metros,
     this.modoCliente = false,
+    this.armado = false,
+    this.escribirCorte = _corteEscrito,
   });
 
   /// De aquí sale la cara de cada perfil.
@@ -110,14 +140,37 @@ class OpcionesPlano {
 
   /// Sin cotas secundarias.
   final bool modoCliente;
+
+  /// Plano de armado para el taller: marcas en las formas, la lista de
+  /// marcas y sin la cota del hueco entre barrotes.
+  final bool armado;
+
+  /// Cómo se escribe un corte en la lista de armado.
+  final String Function(TipoCorte corte) escribirCorte;
 }
 
 const double _eps = 1e-6;
 
 /// Arma el plano de frente del [modelo].
 Plano construirPlano(ModeloPiezas modelo, OpcionesPlano opciones) {
-  final formas = _formas(modelo, opciones.catalogo);
+  var formas = _formas(modelo, opciones.catalogo);
   var cotas = _cotas(modelo, formas, opciones.escribirMedida);
+  var marcas = const <MarcaArmado>[];
+  if (opciones.armado) {
+    final a = armarMarcas(
+      modelo,
+      catalogo: opciones.catalogo,
+      dibujados: {for (final f in formas) f.id},
+      escribirMedida: opciones.escribirMedida,
+      escribirCorte: opciones.escribirCorte,
+    );
+    marcas = a.lista;
+    formas = [for (final f in formas) f._conMarca(a.marcaDeId[f.id])];
+    cotas = [
+      for (final c in cotas)
+        if (c.tipo != TipoCota.huecoBarrotes) c,
+    ];
+  }
   if (opciones.modoCliente) {
     cotas = [
       for (final c in cotas)
@@ -139,6 +192,7 @@ Plano construirPlano(ModeloPiezas modelo, OpcionesPlano opciones) {
     caja: (x: minX, y: minY, ancho: maxX - minX, alto: maxY - minY),
     formas: formas,
     cotas: cotas,
+    marcas: marcas,
   );
 }
 

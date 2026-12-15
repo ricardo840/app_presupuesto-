@@ -102,7 +102,11 @@ void main() {
 
   testWidgets('plano de la reja y del portón dorados', (tester) async {
     final catalogo = Catalogo.fromJson(cargarEntrada('catalogo'));
-    for (final nombre in ['reja_1200x1000', 'porton_3000x2200']) {
+    for (final (nombre, armado) in [
+      ('reja_1200x1000', false),
+      ('porton_3000x2200', false),
+      ('porton_3000x2200', true),
+    ]) {
       final modelo = ModeloPiezas.fromJson(
         (cargarDorado(nombre)['esperado']! as Map<String, Object?>)['modelo']!
             as Map<String, Object?>,
@@ -112,6 +116,7 @@ void main() {
         OpcionesPlano(
           catalogo: catalogo,
           escribirMedida: (mm) => medida(mm, unidad: UnidadMedida.pulgadas),
+          armado: armado,
         ),
       );
       final clave = GlobalKey();
@@ -149,7 +154,7 @@ void main() {
             clave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final imagen = await borde.toImage(pixelRatio: 2);
         final bytes = await imagen.toByteData(format: ui.ImageByteFormat.png);
-        File('$_destino/plano_$nombre.png')
+        File('$_destino/plano_${armado ? 'armado_' : ''}$nombre.png')
           ..createSync(recursive: true)
           ..writeAsBytesSync(bytes!.buffer.asUint8List());
       });
@@ -232,7 +237,7 @@ void main() {
       );
       await asentar(tester);
       await _foto(tester, 'resultado_$tema');
-      for (final pestana in ['Plano', 'Materiales', 'Cortes']) {
+      for (final pestana in ['Plano', 'Armado', 'Materiales', 'Cortes']) {
         await tocar(tester, find.text(pestana));
         await asentar(tester);
         await _foto(tester, 'resultado_${pestana.toLowerCase()}_$tema');
