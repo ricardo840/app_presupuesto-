@@ -467,3 +467,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1661 pruebas en verde y oráculo `ok`. Las cuatro esquinas caen en sus puntos (1e-6), un rectángulo igual da la identidad, y tres puntos en línea, puntos repetidos o un cuadrilátero cruzado o cóncavo dan `puntos_invalidos`.
 - Decisiones: tres puntos cuentan como en línea si el seno del ángulo entre sus lados es menor que 0.001, una medida que no depende del tamaño de la foto. El cuadrilátero debe ser convexo (agregado a `docs/VISUAL.md` §4). La prueba de que cada código de error tiene su mensaje ahora recorre también `lib/visual`.
 - Sigue: F5-T1.
+
+## 2026-12-15 · F5-T1 · Plano 2D
+
+- Hecho: `lib/visual/plano/`: `construirPlano` dibuja de frente cada pieza del modelo (barras con su cara, láminas) en el orden de §1, con las cotas de §2 (ancho y alto totales, cada hoja, el hueco entre barrotes, el zoclo y la holgura del portón). `disponerPlano` acomoda las cotas en niveles medidos en px para que ningún texto se encime, y `PintorPlano` solo pinta eso, con la letra de la app y un fondo detrás de cada texto. Las medidas van en la unidad que le pasa la interfaz. Lo programó el implementador; lo leyó el revisor y el director revisó el dibujo en imagen.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1692 pruebas en verde y oráculo `ok`. Reja dorada: 13 formas y cotas `1.20 m` y `1.00 m`; portón dorado: 30 barras, 2 láminas y la cota del zoclo. Con un medidor de texto falso, en 393×420 y 900×700, ningún texto se cruza con otro ni con otra línea.
+- Decisiones: en la primera foto las cotas se encimaban porque la separación iba en mm del modelo y la letra en px; ahora cada cota dice su lado y su nivel, y la distancia la decide `disponerPlano` (`docs/VISUAL.md` §2). La holgura al piso se acota solo en el portón, cuyo modelo pone el piso en y = 0; agregarla al modelo cambiaría los dorados. Los barrotes se reconocen por su grupo.
+- Sigue: F5-T2.

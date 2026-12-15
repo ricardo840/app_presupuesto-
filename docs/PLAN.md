@@ -203,7 +203,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
 
 `docs/VISUAL.md` §1, §2, §4 y §5. Al cerrar, el presupuesto se puede enseñar y enviar.
 
-- [ ] **F5-T1 · Plano 2D** · I +R
+- [x] **F5-T1 · Plano 2D** · I +R
   `construirPlano`, cotas y `PintorPlano`.
   *Hecho cuando:* pasan las pruebas de §2 para la reja y el portón dorados.
 
