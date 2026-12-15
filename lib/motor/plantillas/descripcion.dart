@@ -9,14 +9,18 @@ import '../numeros.dart';
 /// Frase del trabajo con medidas y materiales.
 ///
 /// [parametros] son los normalizados de la validación (mm). [datosTrabajo]
-/// solo se consulta por `con_instalacion`.
+/// solo se consulta por `con_instalacion`. [escribirMedidas] da el ancho y el
+/// alto (en mm) en la unidad de quien lo muestra; sin él, `A × B m`. La
+/// conversión la da el borde: el motor no sabe de pulgadas en pantalla.
 String describirTrabajo(
   ModeloPiezas modelo,
   Map<String, Object?> parametros,
   Catalogo catalogo, {
   Map<String, Object?> datosTrabajo = const {},
+  String Function(double anchoMm, double altoMm)? escribirMedidas,
 }) {
   final medidas =
+      escribirMedidas?.call(modelo.caja.ancho, modelo.caja.alto) ??
       '${_metros(modelo.caja.ancho)} × ${_metros(modelo.caja.alto)} m';
   String mat(String param) => _material(catalogo, parametros[param]! as String);
 

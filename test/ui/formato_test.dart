@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linforge/ui/formato.dart';
 
+/// Espacio que no se parte, como lo escribe `medida` en pulgadas.
+const _n = '\u00A0';
+
 void main() {
   group('dinero', () {
     test('agrupa miles y siempre lleva dos decimales', () {
@@ -148,11 +151,11 @@ void main() {
     const pulg = UnidadMedida.pulgadas;
 
     test('se ven al dieciseisavo, como en la cinta', () {
-      expect(medida(1206.5, unidad: pulg), '47 1/2"');
+      expect(medida(1206.5, unidad: pulg), '47${_n}1/2"');
       expect(medida(19.05, unidad: pulg), '3/4"');
       expect(medida(1219.2, unidad: pulg), '48"');
-      expect(medida(2100, unidad: pulg), '82 11/16"');
-      expect(medida(1150, unidad: pulg), '45 1/4"');
+      expect(medida(2100, unidad: pulg), '82${_n}11/16"');
+      expect(medida(1150, unidad: pulg), '45${_n}1/4"');
       expect(medida(0, unidad: pulg), '0"');
       expect(medida(-12.7, unidad: pulg), '-1/2"');
       expect(medida(double.nan, unidad: pulg), '—');
@@ -166,6 +169,7 @@ void main() {
         '47.5',
         '47,5',
         ' 47 1/2" ',
+        '47${_n}1/2"',
         '47 1/2 pulg',
         '47  1/2',
       ]) {
@@ -192,6 +196,14 @@ void main() {
         final mm = leerMedida(escrito, pulg, alMilimetro: true)!;
         expect(textoMedida(mm, pulg), escrito, reason: escrito);
       }
+    });
+
+    test('ancho por alto lleva la unidad una vez', () {
+      expect(
+        anchoPorAlto(1200, 1000, unidad: pulg),
+        '47${_n}1/4 × 39${_n}3/8"',
+      );
+      expect(anchoPorAlto(1200, 1000), '1.20 × 1.00 m');
     });
 
     test('el ajuste ausente o raro es pulgadas', () {

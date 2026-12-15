@@ -311,7 +311,7 @@ void main() {
       await _abrir(tester, 'Medidas y cálculo');
       expect(
         find.text(
-          'Ejemplo: una puerta de 2.10 m de alto se escribe 82 11/16".',
+          'Ejemplo: una puerta de 2.10 m de alto se escribe 82\u00A011/16".',
         ),
         findsOneWidget,
       );

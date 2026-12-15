@@ -31,6 +31,9 @@ extension SufijoUnidad on UnidadMedida {
 
 const String _sinDato = '—';
 
+/// Espacio que no deja partir el renglón.
+const String _sinCorte = '\u00A0';
+
 String _miles(String digitos) {
   final b = StringBuffer();
   for (var i = 0; i < digitos.length; i++) {
@@ -152,7 +155,10 @@ String textoMedida(double mm, UnidadMedida unidad) {
 /// `47 1/4"`, `1.20 m`, `120 cm` o `1200 mm`.
 String medida(double mm, {UnidadMedida unidad = UnidadMedida.metros}) {
   if (!mm.isFinite) return _sinDato;
-  if (unidad == UnidadMedida.pulgadas) return '${textoMedida(mm, unidad)}"';
+  if (unidad == UnidadMedida.pulgadas) {
+    // Espacio que no se parte: `3 15/16"` no queda en dos renglones.
+    return '${textoMedida(mm, unidad).replaceAll(' ', _sinCorte)}"';
+  }
   return '${textoMedida(mm, unidad)} ${unidad.sufijo}';
 }
 
@@ -175,13 +181,29 @@ double? _desplazar(String t, int lugares) {
   return (v == null || !v.isFinite) ? null : v;
 }
 
+/// Ancho por alto con la unidad una vez, al final: `47 1/4 × 39 3/8"` o
+/// `1.20 × 1.00 m`. Para leerse, no para escribirse en un campo.
+String anchoPorAlto(
+  double anchoMm,
+  double altoMm, {
+  UnidadMedida unidad = UnidadMedida.metros,
+}) {
+  final ancho = textoMedida(anchoMm, unidad).replaceAll(' ', _sinCorte);
+  return '$ancho × ${medida(altoMm, unidad: unidad)}';
+}
+
 final RegExp _finPulgadas = RegExp(r'\s*("|pulgadas|pulgada|pulg|in)$');
 final RegExp _cero = RegExp(r'^0*(\.0*)?$');
 
 /// Pulgadas como en la cinta: `47 1/2`, `47-1/2`, `3/4`, `47.5`, `47,5`, con
 /// `"` o `pulg` al final si se quiere.
 double? _leerPulgadas(String texto) {
-  var t = texto.trim().toLowerCase().replaceFirst(_finPulgadas, '').trim();
+  var t = texto
+      .replaceAll(_sinCorte, ' ')
+      .trim()
+      .toLowerCase()
+      .replaceFirst(_finPulgadas, '')
+      .trim();
   if (RegExp(r'^\d*,\d+$').hasMatch(t)) t = t.replaceFirst(',', '.');
   if (t.startsWith('.')) t = '0$t';
   if (t.isEmpty) return null;

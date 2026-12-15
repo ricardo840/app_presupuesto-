@@ -89,6 +89,19 @@ void main() {
         '8 barrotes de cuadrado macizo 1/2".',
       );
     });
+    test('las medidas van en la unidad de quien la muestra', () {
+      expect(
+        describirTrabajo(
+          reja(),
+          claves,
+          catalogo,
+          escribirMedidas: (a, b) => '${a / 25.4} × ${b / 25.4} pulg',
+        ),
+        startsWith(
+          'Reja de ventana de ${1200 / 25.4} × ${1000 / 25.4} pulg: marco',
+        ),
+      );
+    });
     test('plurales y singular', () {
       final t = describirTrabajo(reja(t: 2, a: 1), claves, catalogo);
       expect(t, contains('2 travesaños de solera'));

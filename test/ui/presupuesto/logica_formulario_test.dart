@@ -68,7 +68,7 @@ void main() {
       // máximo baja a 236 3/16 (236 1/4 ya se pasa).
       expect(
         mensajeDeCampo(p, _ancho, UnidadMedida.pulgadas),
-        'Debe medir entre 7 7/8" y 236 3/16"',
+        'Debe medir entre 7\u00A07/8" y 236\u00A03/16"',
       );
       for (final t in ['7 7/8', '236 3/16']) {
         final mm = leerMedida(t, UnidadMedida.pulgadas, alMilimetro: true)!;

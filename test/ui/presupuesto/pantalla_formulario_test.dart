@@ -111,14 +111,20 @@ void main() {
     await montarApp(t, base: db);
     await abrirNuevo(t, 'Reja de ventana');
     await _escribir(t, 'Ancho', '4');
-    expect(find.text('Debe medir entre 7 7/8" y 236 3/16"'), findsWidgets);
+    expect(
+      find.text('Debe medir entre 7\u00A07/8" y 236\u00A03/16"'),
+      findsWidgets,
+    );
     expect(find.text('Revisa las medidas · 1'), findsOneWidget);
     expect(find.text(totalRejaDorada), findsNothing);
     // En pulgadas la separación también va en pulgadas.
     await _escribir(t, 'Ancho', '47 1/4');
     await _tocar(t, find.text('Separación máxima'));
     await _escribir(t, 'Separación máxima', '1/2');
-    expect(find.text('Debe medir entre 1 3/16" y 11 3/4"'), findsWidgets);
+    expect(
+      find.text('Debe medir entre 1\u00A03/16" y 11\u00A03/4"'),
+      findsWidgets,
+    );
     await _pasarTiempo(t);
   });
 

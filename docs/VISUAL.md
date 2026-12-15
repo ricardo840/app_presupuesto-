@@ -141,10 +141,11 @@ La descripción la arma una función pura por plantilla (`describirTrabajo`), qu
 
 ```dart
 String describirTrabajo(ModeloPiezas modelo, Map<String, Object?> parametros, Catalogo catalogo,
-    {Map<String, Object?> datosTrabajo = const {}});
+    {Map<String, Object?> datosTrabajo = const {},
+    String Function(double anchoMm, double altoMm)? escribirMedidas});
 ```
 
-- Medidas: `A × B m` con el ancho y el alto de `caja` en metros, siempre con dos decimales (`3.00 × 2.20 m`).
+- Medidas: `A × B m` con el ancho y el alto de `caja` en metros, siempre con dos decimales (`3.00 × 2.20 m`). Quien la muestra puede pasar `escribirMedidas` para escribirlas en la unidad elegida en Ajustes (`118 1/8 × 86 5/8"`); la conversión la hace el borde, no el motor (D-039).
 - Material: el `nombre` del catálogo sin un paréntesis final (`Lamina lisa cal. 18 (4' x 10')` → `lamina lisa cal. 18`) y con la primera letra en minúscula, salvo que la primera palabra sea una sigla en mayúsculas (`PTR`).
 - Listas: elementos separados por coma y el último con "y"; si algún elemento ya contiene " y ", el último se une con ", y". Singular con 1 (`1 travesaño`, `1 ancla`); un elemento con cantidad 0 no se menciona.
 - `reja_ventana`: `Reja de ventana de A × B m: marco de M, N barrotes de B, T travesaños de S y K anclas.`
