@@ -19,6 +19,57 @@ String _textoDelCampo(WidgetTester tester) => tester
     .text;
 
 void main() {
+  group('CampoEntero', () {
+    Future<List<int>> montar(WidgetTester t, {int? valor = 4}) async {
+      final cambios = <int>[];
+      await montarComponente(
+        t,
+        CampoEntero(
+          etiqueta: 'Uniones',
+          valor: valor,
+          inicial: 0,
+          minimo: 0,
+          maximo: 500,
+          alCambiar: cambios.add,
+        ),
+      );
+      return cambios;
+    }
+
+    testWidgets('los botones suben y bajan de uno en uno', (t) async {
+      final cambios = await montar(t);
+      await t.tap(find.bySemanticsLabel('Agregar uno: Uniones'));
+      await t.tap(find.bySemanticsLabel('Quitar uno: Uniones'));
+      expect(cambios, [5, 3]);
+    });
+
+    testWidgets('tocar el número deja escribirlo', (t) async {
+      final cambios = await montar(t);
+      await t.tap(find.text('4'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(CupertinoTextField), '92');
+      await t.pump();
+      await t.tap(find.text(Textos.listo));
+      await t.pumpAndSettle();
+      expect(cambios, [92]);
+    });
+
+    testWidgets('fuera del rango no se acepta y lo dice', (t) async {
+      final cambios = await montar(t);
+      await t.tap(find.text('4'));
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(CupertinoTextField), '900');
+      await t.pump();
+      expect(find.text(Textos.enteroEntre(0, 500)), findsOneWidget);
+      await t.tap(find.text(Textos.listo));
+      await t.pumpAndSettle();
+      expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+      await t.tap(find.text(Textos.cancelar));
+      await t.pumpAndSettle();
+      expect(cambios, isEmpty);
+    });
+  });
+
   group('CampoMedida', () {
     testWidgets('muestra la unidad, la ayuda y el valor inicial', (t) async {
       await montarComponente(

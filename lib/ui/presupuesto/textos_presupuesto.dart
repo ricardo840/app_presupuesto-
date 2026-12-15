@@ -30,16 +30,12 @@ abstract final class TextosPresupuesto {
   static const String materialNoEstaAviso =
       'Ese material ya no está en tu catálogo. Elige otro.';
   static const String materialCargando = 'Cargando…';
-  static const String sinValor = '—';
   static const String trabajoPerdido =
       'Este trabajo ya no existe, así que no se pudo guardar.';
   static const String guardarComoNuevo = 'Guardar como nuevo';
   static const String cerrar = 'Cerrar';
 
   static String sin(String etiqueta) => 'Sin ${_minuscula(etiqueta)}';
-
-  static String disminuir(String etiqueta) => 'Quitar uno: $etiqueta';
-  static String aumentar(String etiqueta) => 'Agregar uno: $etiqueta';
 
   // Pie
   static const String total = 'Total';

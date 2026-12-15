@@ -35,6 +35,20 @@ abstract final class Textos {
   static const String cargando = 'Cargando…';
   static const String ejemplo = 'EJEMPLO';
   static const String sinDato = 'Sin dato';
+  static const String listo = 'Listo';
+
+  // Campo de números enteros
+  static const String sinValor = '—';
+  static String disminuir(String etiqueta) => 'Quitar uno: $etiqueta';
+  static String aumentar(String etiqueta) => 'Agregar uno: $etiqueta';
+  static String escribirValor(String etiqueta) =>
+      '$etiqueta: toca para escribirlo';
+  static String enteroEntre(int? min, int? max) => switch ((min, max)) {
+    (final int a, final int b) => 'Escribe un número entero de $a a $b.',
+    (final int a, null) => 'Escribe un número entero de $a o más.',
+    (null, final int b) => 'Escribe un número entero hasta $b.',
+    _ => 'Escribe un número entero.',
+  };
 
   // Arranque y errores generales
   static const String arranqueFallo = 'No se pudo abrir la app';

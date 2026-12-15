@@ -312,6 +312,183 @@ class CampoMedida extends StatelessWidget {
   );
 }
 
+/// Número entero con botones − y + y el valor en medio, dentro del rango.
+/// Tocar el número abre un teclado para escribirlo: 92 uniones no se
+/// capturan a toques.
+class CampoEntero extends StatelessWidget {
+  const CampoEntero({
+    super.key,
+    required this.etiqueta,
+    required this.valor,
+    required this.inicial,
+    required this.alCambiar,
+    this.minimo,
+    this.maximo,
+    this.ayuda,
+    this.error,
+  });
+
+  final String etiqueta;
+
+  /// `null` si el campo no tiene valor: se ve «—».
+  final int? valor;
+
+  /// De dónde parten los botones cuando no hay valor.
+  final int inicial;
+  final int? minimo;
+  final int? maximo;
+  final ValueChanged<int> alCambiar;
+  final String? ayuda;
+  final String? error;
+
+  Future<void> _escribir(BuildContext context) async {
+    final v = await showCupertinoDialog<int>(
+      context: context,
+      builder: (_) => _DialogoEntero(
+        etiqueta: etiqueta,
+        inicial: valor ?? inicial,
+        minimo: minimo,
+        maximo: maximo,
+      ),
+    );
+    if (v != null) alCambiar(v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    final base = valor ?? inicial;
+    final puedeBajar = minimo == null || base > minimo!;
+    final puedeSubir = maximo == null || base < maximo!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(etiqueta, style: Estilo.negrita(context)),
+        const SizedBox(height: Espacio.xs),
+        Row(
+          children: [
+            BotonIcono(
+              icono: CupertinoIcons.minus_circle,
+              etiqueta: Textos.disminuir(etiqueta),
+              alTocar: puedeBajar ? () => alCambiar(base - 1) : null,
+            ),
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: '$etiqueta: ${valor ?? Textos.sinValor}',
+                hint: Textos.escribirValor(etiqueta),
+                excludeSemantics: true,
+                child: CupertinoButton(
+                  minimumSize: const Size(Espacio.toque, Espacio.toque),
+                  padding: EdgeInsets.zero,
+                  onPressed: () => _escribir(context),
+                  child: Text(
+                    valor == null ? Textos.sinValor : '$valor',
+                    textAlign: TextAlign.center,
+                    style: Estilo.titulo(context),
+                  ),
+                ),
+              ),
+            ),
+            BotonIcono(
+              icono: CupertinoIcons.plus_circle,
+              etiqueta: Textos.aumentar(etiqueta),
+              alTocar: puedeSubir ? () => alCambiar(base + 1) : null,
+            ),
+          ],
+        ),
+        if (error != null)
+          Text(error!, style: Estilo.chica(context, color: p.error))
+        else if (ayuda != null)
+          Text(ayuda!, style: Estilo.chica(context)),
+      ],
+    );
+  }
+}
+
+class _DialogoEntero extends StatefulWidget {
+  const _DialogoEntero({
+    required this.etiqueta,
+    required this.inicial,
+    this.minimo,
+    this.maximo,
+  });
+
+  final String etiqueta;
+  final int inicial;
+  final int? minimo;
+  final int? maximo;
+
+  @override
+  State<_DialogoEntero> createState() => _DialogoEnteroState();
+}
+
+class _DialogoEnteroState extends State<_DialogoEntero> {
+  late final TextEditingController _c =
+      TextEditingController(text: '${widget.inicial}')
+        ..selection = TextSelection(
+          baseOffset: 0,
+          extentOffset: '${widget.inicial}'.length,
+        );
+
+  int? get _valor {
+    final v = int.tryParse(_c.text.trim());
+    if (v == null) return null;
+    if (widget.minimo != null && v < widget.minimo!) return null;
+    if (widget.maximo != null && v > widget.maximo!) return null;
+    return v;
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Paleta.de(context);
+    final v = _valor;
+    return CupertinoAlertDialog(
+      title: Text(widget.etiqueta),
+      content: Column(
+        children: [
+          const SizedBox(height: Espacio.s),
+          CupertinoTextField(
+            controller: _c,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            textAlign: TextAlign.center,
+            style: Estilo.titulo(context),
+            onChanged: (_) => setState(() {}),
+            onSubmitted: (_) {
+              if (v != null) Navigator.of(context).pop(v);
+            },
+          ),
+          if (v == null) ...[
+            const SizedBox(height: Espacio.xs),
+            Text(
+              Textos.enteroEntre(widget.minimo, widget.maximo),
+              style: Estilo.chica(context, color: p.error),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        CupertinoDialogAction(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text(Textos.cancelar),
+        ),
+        CupertinoDialogAction(
+          isDefaultAction: true,
+          onPressed: v == null ? null : () => Navigator.of(context).pop(v),
+          child: const Text(Textos.listo),
+        ),
+      ],
+    );
+  }
+}
+
 /// Sí o no. Toda la fila se toca.
 class CampoInterruptor extends StatelessWidget {
   const CampoInterruptor({
