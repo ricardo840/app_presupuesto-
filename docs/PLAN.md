@@ -191,7 +191,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Guardar con cliente, las vistas Pendientes, Opciones y Anteriores, cambios de estado, duplicar y usar como base.
   *Hecho cuando:* un trabajo recorre todos los estados desde la interfaz; al enviarlo queda congelado aunque cambie un precio.
 
-- [ ] **F4-T10 · Negocio, condiciones y preferencias** · M
+- [x] **F4-T10 · Negocio, condiciones y preferencias** · M
   Datos del negocio, condiciones por defecto, unidades y tema.
   *Hecho cuando:* se guardan y se leen tras reabrir.
 

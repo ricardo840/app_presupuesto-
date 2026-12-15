@@ -358,3 +358,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Hecho: `lib/ui/cobro/`: tarifas con su valor como lo diría el herrero (`$150.00 por hora`, `5 %`), edición, alta y baja; datos del trabajo con sus tres tipos, opciones, valor inicial, orden con botones Subir y Bajar, y vista previa. Lo que usa una forma de cobrar avisa con su nombre antes de borrarse. Lo programó el implementador.
 - Verificación: 59 pruebas de la sección en verde; nombres repetidos o reservados se rechazan contra tarifas, datos y conceptos; editar una tarifa de ejemplo le quita EJEMPLO.
 - Sigue: F4-T4.
+
+## 2026-12-14 · F4-T10 · Negocio, condiciones y preferencias
+
+- Hecho: en Ajustes, "Mi taller" (nombre, responsable, teléfono, correo, dirección), "Condiciones" (anticipo, vigencia, entrega, garantía, notas) y "Medidas y cálculo" (unidad de las medidas grandes, pérdida por corte, holgura de lámina, densidad y tabla de calibres, con sus valores normales). `lib/datos/modelos/negocio.dart` lo leerá el PDF. Lo programó el implementador.
+- Verificación: formato sin cambios; `flutter analyze` limpio; todo se guarda y se lee tras reabrir; las pruebas de las secciones terminadas, las comunes y las de `test/app` en verde.
+- Verificado en dispositivo: la versión de F4-T1 se instaló en el teléfono de Lino (23090RA98G, Android 13), abrió en 2.9 s y creó la base con los 59 materiales, 19 tarifas, 3 datos y 4 formas de cobrar de ejemplo.
+- Sigue: terminar F4-T4.

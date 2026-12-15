@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-14
-**Última tarea terminada:** F4-T3 · Tarifas y datos del trabajo
+**Última tarea terminada:** F4-T10 · Negocio, condiciones y preferencias
 **Tarea siguiente:** F4-T4 · Formulario generado y cálculo en vivo
 
 ## Avance
 
-**Fases completas: 4 de 13 · Tareas hechas: 31 de 82**
+**Fases completas: 4 de 13 · Tareas hechas: 32 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -16,7 +16,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
-| 4 | Pantallas: ya se puede cotizar con la app | 3 de 11 | **En curso** |
+| 4 | Pantallas: ya se puede cotizar con la app | 4 de 11 | **En curso** |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
@@ -68,7 +68,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-14, con F4-T3: formato y análisis sin avisos, 1219 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-14, con F4-T10: formato y análisis sin avisos, 1219 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
