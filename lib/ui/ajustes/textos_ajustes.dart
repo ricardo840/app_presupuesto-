@@ -105,6 +105,4 @@ abstract final class TextosAjustes {
       'las mismas medidas.';
 
   // Guardado
-  static const String guardado = 'Guardado';
-  static const String noSeGuardo = 'No se pudo guardar. ';
 }

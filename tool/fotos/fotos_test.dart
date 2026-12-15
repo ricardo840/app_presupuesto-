@@ -18,6 +18,10 @@ import 'package:linforge/app/app.dart';
 
 import 'package:linforge/ui/navegacion/andamio_pestanas.dart';
 
+import 'package:linforge/datos/estados.dart';
+import 'package:linforge/ui/proyectos/rutas_proyectos.dart';
+
+import '../../test/ui/proyectos/ayudas_proyectos.dart';
 import '../../test/ui/soporte_ui.dart';
 
 const Size _telefono = Size(393, 852);
@@ -110,6 +114,43 @@ void main() {
         await _foto(tester, '${ruta.substring(1).replaceAll('/', '_')}_$tema');
         router.pop();
         await tester.pump(const Duration(milliseconds: 600));
+      }
+    });
+
+    testWidgets('proyectos con trabajos en $tema', (tester) async {
+      final ids = <int>[];
+      await abrirProyectos(
+        tester,
+        tamano: _telefono,
+        brillo: brillo,
+        preparar: (b) async {
+          final c = await b.clientes.crear(nombre: 'Señora Pérez');
+          ids.add(
+            (await b.trabajo(
+              'Reja de la cocina',
+              opciones: ['Con travesaño', 'Sin travesaño'],
+              clienteId: c.id,
+            )).id,
+          );
+          ids.add(
+            (await b.trabajo(
+              'Portón de la cochera',
+              estado: EstadoTrabajo.enviado,
+              clienteId: c.id,
+              ancho: 1500,
+            )).id,
+          );
+          await b.trabajo('Reja del baño', estado: EstadoTrabajo.terminado);
+        },
+      );
+      await _foto(tester, 'proyectos_con_datos_$tema');
+      final router = GoRouter.of(tester.element(find.byType(AndamioPestanas)));
+      for (final (i, id) in ids.indexed) {
+        unawaited(router.push<void>(RutasProyectos.detalle(id)));
+        await asentar(tester);
+        await _foto(tester, 'proyecto_${i + 1}_$tema');
+        router.pop();
+        await asentar(tester);
       }
     });
   }

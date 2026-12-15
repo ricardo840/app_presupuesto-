@@ -28,7 +28,7 @@ void main() {
 
     await tocarPestana(tester, 'Proyectos');
     expect(_titulo('Proyectos'), findsOneWidget);
-    expect(find.text('Aún no tienes trabajos'), findsOneWidget);
+    expect(find.text('No tienes trabajos pendientes'), findsOneWidget);
 
     await tocarPestana(tester, 'Catálogo');
     expect(_titulo('Catálogo'), findsOneWidget);

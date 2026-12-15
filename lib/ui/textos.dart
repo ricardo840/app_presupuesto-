@@ -78,6 +78,8 @@ abstract final class Textos {
   // Campos
   static const String medidaInvalida =
       'No entiendo esa medida. Escribe un número, por ejemplo 1.20.';
+  static const String guardado = 'Guardado';
+  static const String noSeGuardo = 'No se pudo guardar. ';
   static const String pulgadasInvalidas =
       'No entiendo esa medida. Escribe pulgadas, por ejemplo 47 1/2, 47-1/2 '
       'o 47.5.';
