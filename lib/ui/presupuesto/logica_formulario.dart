@@ -32,6 +32,33 @@ Map<String, Object?> valoresPorDefecto(List<ParametroDef> esquema) => {
           : d.defecto,
 };
 
+/// Un elemento recién agregado a una lista: los defectos de sus campos y,
+/// en un entero sin defecto, su mínimo; lo demás queda sin valor.
+Map<String, Object?> elementoNuevo(ParametroDef lista) => {
+  for (final c in lista.campos)
+    c.clave: c.defecto != null
+        ? (c.tipo == TipoParametro.longitud
+              ? (c.defecto! as num).toDouble()
+              : c.defecto)
+        : (c.tipo == TipoParametro.entero ? c.min?.toInt() : null),
+};
+
+/// El elemento ya lleva algo capturado además de lo que traía al nacer.
+bool elementoConDatos(ParametroDef lista, Map<String, Object?> elemento) {
+  final base = elementoNuevo(lista);
+  return lista.campos.any((c) {
+    final v = elemento[c.clave];
+    return v != null && v != base[c.clave];
+  });
+}
+
+/// Los elementos de una lista como mapas; lo que no sea un mapa se ignora.
+List<Map<String, Object?>> elementosDe(Object? valor) => [
+  if (valor is List)
+    for (final e in valor)
+      if (e is Map) e.cast<String, Object?>(),
+];
+
 /// Lo que viene de la base (JSON) llevado a los tipos del formulario.
 Object? normalizarValor(ParametroDef d, Object? v) {
   if (v == null) return null;
@@ -232,6 +259,19 @@ ErroresFormulario resumirErrores({
     }
     final clave = claveDeProblema(p);
     final d = clave == null ? null : porClave[clave];
+    // Un problema de un elemento (`piezas[2].largo`) va junto a su campo.
+    final m = RegExp(r'^(\w+)\[\d+\]\.(\w+)$').firstMatch(p.parametro ?? '');
+    final campo = m == null || d == null
+        ? null
+        : d.campos.where((c) => c.clave == m.group(2)).firstOrNull;
+    if (campo != null) {
+      if (p.codigo != 'parametro_faltante') soloFaltan = false;
+      porCampo.putIfAbsent(
+        p.parametro!,
+        () => mensajeDeCampo(p, campo, _u(campo, unidadPreferida)),
+      );
+      continue;
+    }
     if (d == null) {
       final m = p.codigo == 'receta_desconocida'
           ? TextosPresupuesto.revisaFormaDeCobrar

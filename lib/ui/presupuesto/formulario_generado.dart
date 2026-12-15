@@ -13,6 +13,7 @@ import '../../motor/plantillas/plantilla.dart';
 import '../componentes/componentes.dart';
 import '../estilo.dart';
 import '../formato.dart';
+import 'campo_lista.dart';
 import 'logica_formulario.dart';
 import 'textos_presupuesto.dart';
 
@@ -133,22 +134,54 @@ class _FormularioGeneradoState extends State<FormularioGenerado> {
 
   Widget _campo(ParametroDef d) {
     final error = widget.errores[d.clave];
-    final ayuda = d.ayuda.isEmpty ? null : d.ayuda;
-    final valor = widget.valores[d.clave];
     final Widget campo;
+    if (d.tipo == TipoParametro.lista) {
+      campo = CampoLista(
+        definicion: d,
+        elementos: elementosDe(widget.valores[d.clave]),
+        errores: widget.errores,
+        alCambiar: (lista) => widget.alCambiar(d.clave, lista),
+        construirCampo: (c, valor, error, alCambiar) =>
+            construirCampo(c, valor, error, alCambiar, anidado: true),
+      );
+    } else {
+      campo = construirCampo(
+        d,
+        widget.valores[d.clave],
+        error,
+        (v) => widget.alCambiar(d.clave, v),
+      );
+    }
+    return KeyedSubtree(
+      key: widget.llaves.putIfAbsent(d.clave, GlobalKey.new),
+      child: campo,
+    );
+  }
+
+  /// El campo de un parámetro según su tipo. Con [anidado] es un campo de
+  /// un elemento de lista: un texto vacío se entrega vacío (y no `null`) para
+  /// que no se cuele el defecto sin que se vea en pantalla.
+  Widget construirCampo(
+    ParametroDef d,
+    Object? valor,
+    String? error,
+    ValueChanged<Object?> alCambiar, {
+    bool anidado = false,
+  }) {
+    final ayuda = d.ayuda.isEmpty ? null : d.ayuda;
     switch (d.tipo) {
       case TipoParametro.longitud:
-        campo = CampoMedida(
+        return CampoMedida(
           etiqueta: d.etiqueta,
           mm: valor is num ? valor.toDouble() : null,
           unidad: unidadDe(d, widget.unidad),
           ayuda: ayuda,
           error: error,
-          alCambiar: (v) => widget.alCambiar(d.clave, v),
+          alCambiar: alCambiar,
         );
       case TipoParametro.entero:
         final v = valor is num ? valor.toInt() : null;
-        campo = CampoEntero(
+        return CampoEntero(
           etiqueta: d.etiqueta,
           valor: v,
           inicial: (d.defecto as num?)?.toInt() ?? d.min?.toInt() ?? 0,
@@ -156,10 +189,10 @@ class _FormularioGeneradoState extends State<FormularioGenerado> {
           maximo: d.max?.toInt(),
           ayuda: ayuda,
           error: error,
-          alCambiar: (n) => widget.alCambiar(d.clave, n),
+          alCambiar: alCambiar,
         );
       case TipoParametro.opcion:
-        campo = CampoOpciones<String>(
+        return CampoOpciones<String>(
           etiqueta: d.etiqueta,
           valor: valor is String ? valor : null,
           opciones: [
@@ -168,41 +201,37 @@ class _FormularioGeneradoState extends State<FormularioGenerado> {
           ],
           ayuda: ayuda,
           error: error,
-          alCambiar: (o) => widget.alCambiar(d.clave, o),
+          alCambiar: alCambiar,
         );
       case TipoParametro.booleano:
-        campo = CampoInterruptor(
+        return CampoInterruptor(
           etiqueta: d.etiqueta,
           valor: valor == true,
           ayuda: ayuda,
-          alCambiar: (b) => widget.alCambiar(d.clave, b),
+          alCambiar: alCambiar,
         );
       case TipoParametro.texto:
-        campo = CampoTexto(
+        return CampoTexto(
           etiqueta: d.etiqueta,
           valor: valor is String ? valor : '',
           ayuda: ayuda,
           error: error,
-          alCambiar: (t) => widget.alCambiar(d.clave, t.isEmpty ? null : t),
+          alCambiar: (t) => alCambiar(anidado || t.isNotEmpty ? t : null),
         );
       case TipoParametro.articulo:
-        campo = CampoMaterial(
+        return CampoMaterial(
           definicion: d,
           clave: valor is String ? valor : null,
           materiales: widget.materiales,
           cargados: widget.materialesCargados,
           catalogo: widget.catalogo,
           error: error,
-          alCambiar: (c) => widget.alCambiar(d.clave, c),
+          alCambiar: alCambiar,
         );
       case TipoParametro.lista:
-        // TODO(F4-T6): captura de piezas, paneles y herrajes del trabajo libre.
-        campo = _CampoListaPendiente(etiqueta: d.etiqueta, error: error);
+        // Una lista dentro de otra lista no existe en ninguna plantilla.
+        return const SizedBox.shrink();
     }
-    return KeyedSubtree(
-      key: widget.llaves.putIfAbsent(d.clave, GlobalKey.new),
-      child: campo,
-    );
   }
 }
 
@@ -276,27 +305,6 @@ class CampoEntero extends StatelessWidget {
       ],
     );
   }
-}
-
-class _CampoListaPendiente extends StatelessWidget {
-  const _CampoListaPendiente({required this.etiqueta, this.error});
-
-  final String etiqueta;
-  final String? error;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(etiqueta, style: Estilo.negrita(context)),
-      Text(TextosPresupuesto.listaPendiente, style: Estilo.chica(context)),
-      if (error != null)
-        Text(
-          error!,
-          style: Estilo.chica(context, color: Paleta.de(context).error),
-        ),
-    ],
-  );
 }
 
 String _unidadCompra(UnidadCompra u) => switch (u) {

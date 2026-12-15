@@ -238,7 +238,9 @@ class _PantallaFormularioState extends ConsumerState<PantallaFormulario> {
     if (errores.generales.isNotEmpty) destino = _llaveGenerales;
     if (destino == null) {
       for (final d in esquema) {
-        if (errores.porCampo.containsKey(d.clave)) {
+        if (errores.porCampo.keys.any(
+          (k) => k == d.clave || k.startsWith('${d.clave}['),
+        )) {
           destino = _llaves[d.clave];
           break;
         }

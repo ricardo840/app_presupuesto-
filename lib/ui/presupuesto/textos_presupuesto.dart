@@ -18,8 +18,6 @@ abstract final class TextosPresupuesto {
   static const String campoTitulo = 'Título del trabajo';
   static const String ayudaTitulo =
       'Se llena solo con el tipo y las medidas; puedes escribir el tuyo.';
-  static const String listaPendiente =
-      'Esta parte se captura en la pantalla de trabajo libre. Muy pronto.';
   static const String sinElegir = 'Sin elegir';
   static const String buscarMaterial = 'Buscar material';
   static const String sinResultados = 'No hay materiales con ese nombre.';
@@ -139,6 +137,28 @@ abstract final class TextosPresupuesto {
       ? 'Hay 1 empalme: una pieza es más larga que el tramo y se une.'
       : 'Hay $n empalmes: algunas piezas son más largas que el tramo y se unen.';
 
+  // Trabajo libre
+  static String elementoLista(String clave, String etiqueta, int n) =>
+      '${_singular[clave] ?? etiqueta} $n';
+  static String agregarElemento(String clave, String etiqueta) =>
+      'Agregar ${_minuscula(_singular[clave] ?? etiqueta)}';
+  static String quitarElemento(String nombre) => 'Quitar ${_minuscula(nombre)}';
+  static String duplicarElemento(String nombre) =>
+      'Duplicar ${_minuscula(nombre)}';
+  static const String listaVacia = 'Todavía no hay nada aquí.';
+  static const String quitarTitulo = '¿Quitar este renglón?';
+  static String quitarMensaje(String nombre) =>
+      'Se borra lo que capturaste en «$nombre». No se puede deshacer.';
+  static const String quitar = 'Quitar';
+  static const Map<String, String> _singular = {
+    'piezas': 'Pieza',
+    'paneles': 'Panel',
+    'herrajes': 'Herraje',
+  };
+
+  static String _minuscula(String t) =>
+      t.isEmpty ? t : t[0].toLowerCase() + t.substring(1);
+
   // Ajustes del presupuesto
   static const String ajustar = 'Ajustar';
   static const String tituloAjustar = 'Ajustar este presupuesto';
@@ -174,7 +194,4 @@ abstract final class TextosPresupuesto {
   static const String ajTotal = 'Total';
   static const String ajSinTotal = 'Sin total por ahora';
   static const String ajSinTarifas = 'No hay tarifas para cambiar.';
-
-  static String _minuscula(String t) =>
-      t.isEmpty ? t : t[0].toLowerCase() + t.substring(1);
 }

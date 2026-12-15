@@ -236,22 +236,21 @@ void main() {
     },
   );
 
-  testWidgets(
-    'la elección del tipo: Trabajo libre dice «Muy pronto» y no abre',
-    (t) async {
-      final db = await baseConDorados();
-      await montarApp(t, base: db);
-      await _tocar(t, find.text('Nuevo presupuesto'));
-      await esperarHasta(t, find.text('Trabajo libre'));
-      expect(find.text('Reja de ventana'), findsOneWidget);
-      expect(find.text('Portón abatible'), findsOneWidget);
-      expect(find.text('Muy pronto'), findsOneWidget);
-      await t.tap(find.text('Trabajo libre'));
-      await _pasarTiempo(t);
-      expect(find.text('Medidas y materiales'), findsNothing);
-      expect(find.text('Trabajo libre'), findsOneWidget);
-    },
-  );
+  testWidgets('la elección del tipo: Trabajo libre abre su formulario', (
+    t,
+  ) async {
+    final db = await baseConDorados();
+    await montarApp(t, base: db);
+    await _tocar(t, find.text('Nuevo presupuesto'));
+    await esperarHasta(t, find.text('Trabajo libre'));
+    expect(find.text('Reja de ventana'), findsOneWidget);
+    expect(find.text('Portón abatible'), findsOneWidget);
+    expect(find.text('Muy pronto'), findsNothing);
+    await _tocar(t, find.text('Trabajo libre'));
+    await esperarHasta(t, find.text('Medidas y materiales'));
+    expect(find.text('Agregar pieza'), findsOneWidget);
+    await _pasarTiempo(t);
+  });
 
   testWidgets(
     'el portón dorado y su cambio de relleno muestran u ocultan campos',

@@ -29,11 +29,6 @@ class PantallaElegirTipo extends ConsumerWidget {
   }
 }
 
-/// El trabajo libre se captura en otra pantalla que aún no existe.
-// TODO(F4-T6): abrir el formulario del trabajo libre.
-bool _estaDisponible(Plantilla p) =>
-    p.esquema.every((d) => d.tipo != TipoParametro.lista);
-
 class _TarjetaTipo extends StatelessWidget {
   const _TarjetaTipo({required this.plantilla});
 
@@ -42,7 +37,6 @@ class _TarjetaTipo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Paleta.de(context);
-    final disponible = _estaDisponible(plantilla);
     final contenido = DecoratedBox(
       decoration: BoxDecoration(
         color: p.superficie,
@@ -68,40 +62,29 @@ class _TarjetaTipo extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(plantilla.nombre, style: Estilo.negrita(context)),
-                    if (!disponible)
-                      Text(
-                        TextosPresupuesto.muyPronto,
-                        style: Estilo.suave(context),
-                      ),
                   ],
                 ),
               ),
-              if (disponible)
-                Icon(
-                  CupertinoIcons.chevron_forward,
-                  size: 20,
-                  color: p.textoSuave,
-                ),
+              Icon(
+                CupertinoIcons.chevron_forward,
+                size: 20,
+                color: p.textoSuave,
+              ),
             ],
           ),
         ),
       ),
     );
     return Semantics(
-      button: disponible,
-      enabled: disponible,
-      label: disponible
-          ? plantilla.nombre
-          : '${plantilla.nombre}, ${TextosPresupuesto.muyPronto}',
+      button: true,
+      label: plantilla.nombre,
       excludeSemantics: true,
-      child: disponible
-          ? GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () =>
-                  context.push(RutasPresupuesto.formularioNuevo(plantilla.id)),
-              child: contenido,
-            )
-          : contenido,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () =>
+            context.push(RutasPresupuesto.formularioNuevo(plantilla.id)),
+        child: contenido,
+      ),
     );
   }
 }
