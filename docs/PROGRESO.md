@@ -388,3 +388,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: en una copia limpia del commit, formato sin cambios, `flutter analyze` limpio, `flutter test` 1532 pruebas en verde y oráculo `ok`. Un trabajo recorre todos los estados desde la interfaz; al enviarlo queda congelado aunque suba un precio del catálogo, y la copia en borrador sí cambia.
 - Decisiones: solo se ofrecen los botones que sí se pueden usar (una opción enviada solo se duplica; un trabajo cerrado no se edita). Aprobar con varias opciones pregunta cuál; si falla, la elegida queda como estaba. "Terminado" pide confirmación. El detalle empieza por el estado y las opciones. El guardado sin botón pasó a `lib/ui/componentes/guardado.dart` para que lo usen todas las secciones.
 - Sigue: F4-T5.
+
+## 2026-12-15 · F4-T5 · Resultado
+
+- Hecho: la pantalla del resultado: total grande, la frase del trabajo en la unidad elegida, la forma de cobrar con "Cambiar" (muestra el total con cada forma antes de elegir) y tres pestañas. **Desglose**: cada renglón con su origen; al tocarlo se ve la fórmula en palabras y con los valores de este trabajo ("3.294 × $150.00 × 1 = $494.10"). **Materiales**: lista de compra con lo que se compra, lo que se usa, kilos y costo. **Cortes**: cada tramo con sus piezas y lo que sobra, en pulgadas. Abajo, "Guardar cotización" (guarda y lleva al trabajo en Proyectos) y "Agregar otra opción". El formulario avisa "Borrador guardado". Lo programó el implementador; el director corrigió dos detalles al revisar las fotos.
+- Verificación: en una copia limpia del commit, formato sin cambios, `flutter analyze` limpio, `flutter test` 1565 pruebas en verde y oráculo `ok`. Materiales y Cortes del portón coinciden con el dorado ($24,400.00); la mano de obra de la reja muestra su cuenta completa.
+- Decisiones: los valores de una fórmula se muestran con tres decimales para que la cuenta se pueda comprobar. La unidad de una línea de apoyo (horas, min, kg) se deduce de su nombre por palabras completas, porque la receta no la trae. Los kilos que se compran por kilo se calculan en la lógica del resultado a partir de los tramos u hojas del motor.
+- Sin verificar en dispositivo: las hojas de cambiar forma y de origen, y el paso a Proyectos al guardar.
+- Sigue: F4-T6.

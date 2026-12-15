@@ -171,7 +171,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §4.1. Controlador del presupuesto en edición, formulario desde el esquema, errores junto al campo, total en vivo y guardado automático.
   *Hecho cuando:* con la reja dorada y la receta `despiece` el total en pantalla es $2,800.00; cambiar una medida recalcula; un valor fuera de rango muestra su mensaje; el borrador sobrevive a reabrir.
 
-- [ ] **F4-T5 · Resultado** · I
+- [x] **F4-T5 · Resultado** · I
   Total, forma de cobrar, desglose con rastro, advertencias, y las pestañas Materiales y Cortes (R-16).
   *Hecho cuando:* al tocar una línea se ve su fórmula con valores; Materiales y Cortes coinciden con el dorado del portón.
 

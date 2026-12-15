@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-15
-**Última tarea terminada:** F4-T9 · Proyectos
-**Tarea siguiente:** F4-T5 · Resultado
+**Última tarea terminada:** F4-T5 · Resultado
+**Tarea siguiente:** F4-T6 · Trabajo libre
 
 ## Avance
 
-**Fases completas: 4 de 13 · Tareas hechas: 34 de 82**
+**Fases completas: 4 de 13 · Tareas hechas: 35 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -16,7 +16,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
-| 4 | Pantallas: ya se puede cotizar con la app | 6 de 11 | **En curso** |
+| 4 | Pantallas: ya se puede cotizar con la app | 7 de 11 | **En curso** |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
@@ -33,13 +33,14 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 - **También por dentro:** ya calcula el precio completo con cuatro formas de cobrar de ejemplo, dice de dónde sale cada número, arma lo que ve el cliente sin mostrar la utilidad, y encuentra una tarifa a partir de trabajos ya cobrados.
 - **Y también por dentro:** guarda materiales, tarifas, clientes y trabajos; congela el precio al enviar; respalda todo en un archivo y lo recupera. Ya trae 59 materiales de ejemplo.
 - **También en el teléfono:** la lista de trabajos con su estado; a cada uno se le pone cliente, se marca como enviado, aprobado o terminado, y se le agregan opciones.
-- **Todavía no:** el desglose completo del precio, el botón de guardar en el resultado, ajustar un presupuesto ni editar formas de cobrar (resto de la fase 4). Los dibujos de las piezas llegan en la fase 5.
+- **Y el resultado:** el precio desglosado (al tocar un renglón dice de dónde sale), la lista de compra, la lista de cortes por tramo en pulgadas y el botón "Guardar cotización".
+- **Todavía no:** el trabajo libre, ajustar un presupuesto (descuento, IVA, cambios a mano), editar formas de cobrar y el respaldo desde Ajustes (resto de la fase 4). Los dibujos de las piezas llegan en la fase 5.
 
 ## Qué sigue
 
-1. **F4-T5** · El precio desglosado, la lista de compra y la de cortes.
-2. **F4-T6** · Cotizar lo que no cabe en una plantilla.
-3. **F4-T7** · Que Hugo arme su manera de cobrar.
+1. **F4-T6** · Cotizar lo que no cabe en una plantilla.
+2. **F4-T7** · Que Hugo arme su manera de cobrar.
+3. **F4-T8** · Descuento, IVA y cambios solo para un trabajo.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -69,7 +70,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-15, con F4-T9: formato y análisis sin avisos, 1532 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-15, con F4-T5: formato y análisis sin avisos, 1565 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
