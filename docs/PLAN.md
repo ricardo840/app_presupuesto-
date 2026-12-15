@@ -164,7 +164,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §4.9: lista con búsqueda sin acentos, filtro por tipo, alta y edición con campos según la familia, actualización rápida de precio, antigüedad del precio y marca EJEMPLO.
   *Hecho cuando:* pruebas de buscar, crear un PTR desde pulgadas y calibre, y cambiar un precio.
 
-- [ ] **F4-T3 · Tarifas y datos del trabajo** · I
+- [x] **F4-T3 · Tarifas y datos del trabajo** · I
   *Hecho cuando:* se editan, agregan y quitan tarifas y campos con validación de nombres; lo usado por una receta avisa antes de borrarse.
 
 - [ ] **F4-T4 · Formulario generado y cálculo en vivo** · D→I +R

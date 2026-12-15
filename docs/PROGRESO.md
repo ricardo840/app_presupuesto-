@@ -352,3 +352,9 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: `flutter analyze` limpio; 75 pruebas de la sección en verde, más las comunes; crear un PTR desde "2 x 2 cal. 14" guarda 50.8 × 50.8 × 1.905 mm y el precio en centavos; cambiar un precio agrega historial y quita EJEMPLO; las pantallas caben con la letra al 200 %. La corrida completa va con el cierre de F4-T10.
 - Decisiones: los componentes comunes ganaron lo que tres secciones resolvieron por separado: el buscador con botón de borrar de 48 px, el encabezado interno con "Atrás" de 48 px y título de dos renglones (D-038), y los campos de varios renglones. Las medidas de un trabajo se capturan al milímetro; las de un material se leen exactas.
 - Sigue: F4-T3.
+
+## 2026-12-14 · F4-T3 · Tarifas y datos del trabajo
+
+- Hecho: `lib/ui/cobro/`: tarifas con su valor como lo diría el herrero (`$150.00 por hora`, `5 %`), edición, alta y baja; datos del trabajo con sus tres tipos, opciones, valor inicial, orden con botones Subir y Bajar, y vista previa. Lo que usa una forma de cobrar avisa con su nombre antes de borrarse. Lo programó el implementador.
+- Verificación: 59 pruebas de la sección en verde; nombres repetidos o reservados se rechazan contra tarifas, datos y conceptos; editar una tarifa de ejemplo le quita EJEMPLO.
+- Sigue: F4-T4.

@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-14
-**Última tarea terminada:** F4-T2 · Catálogo
-**Tarea siguiente:** F4-T3 · Tarifas y datos del trabajo
+**Última tarea terminada:** F4-T3 · Tarifas y datos del trabajo
+**Tarea siguiente:** F4-T4 · Formulario generado y cálculo en vivo
 
 ## Avance
 
-**Fases completas: 4 de 13 · Tareas hechas: 30 de 82**
+**Fases completas: 4 de 13 · Tareas hechas: 31 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -16,7 +16,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
-| 4 | Pantallas: ya se puede cotizar con la app | 2 de 11 | **En curso** |
+| 4 | Pantallas: ya se puede cotizar con la app | 3 de 11 | **En curso** |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
@@ -36,9 +36,9 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué sigue
 
-1. **F4-T3** · La pantalla para cambiar tarifas.
-2. **F4-T4** · La pantalla para cotizar: medidas, materiales y el total al momento.
-3. **F4-T5** · El precio desglosado, la lista de compra y la de cortes.
+1. **F4-T4** · La pantalla para cotizar: medidas, materiales y el total al momento.
+2. **F4-T5** · El precio desglosado, la lista de compra y la de cortes.
+3. **F4-T6** · Cotizar lo que no cabe en una plantilla.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -68,7 +68,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-14, con F4-T2: formato y análisis sin avisos, 1219 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-14, con F4-T3: formato y análisis sin avisos, 1219 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
