@@ -19,6 +19,7 @@ import 'package:linforge/app/app.dart';
 import 'package:linforge/ui/navegacion/andamio_pestanas.dart';
 
 import 'package:linforge/datos/estados.dart';
+import 'package:linforge/ui/presupuesto/rutas_presupuesto.dart';
 import 'package:linforge/ui/proyectos/rutas_proyectos.dart';
 
 import '../../test/ui/proyectos/ayudas_proyectos.dart';
@@ -36,6 +37,10 @@ const List<String> _internas = [
   '/cobro/tarifas/nueva',
   '/cobro/datos',
   '/cobro/datos/nuevo',
+  '/cobro/formas/despiece',
+  '/cobro/formas/despiece/renglon/4',
+  '/cobro/formas/nueva',
+  '/cobro/comparar',
   '/presupuesto/nuevo',
   '/presupuesto/nuevo/reja_ventana',
   '/presupuesto/nuevo/porton_abatible',
@@ -109,8 +114,7 @@ void main() {
       final router = GoRouter.of(tester.element(find.byType(AndamioPestanas)));
       for (final ruta in _internas) {
         unawaited(router.push<void>(ruta));
-        await tester.pump(const Duration(milliseconds: 600));
-        await tester.pump(const Duration(milliseconds: 600));
+        await asentar(tester);
         await _foto(tester, '${ruta.substring(1).replaceAll('/', '_')}_$tema');
         router.pop();
         await tester.pump(const Duration(milliseconds: 600));
@@ -119,7 +123,7 @@ void main() {
 
     testWidgets('proyectos con trabajos en $tema', (tester) async {
       final ids = <int>[];
-      await abrirProyectos(
+      final (_, banco) = await abrirProyectos(
         tester,
         tamano: _telefono,
         brillo: brillo,
@@ -152,6 +156,20 @@ void main() {
         router.pop();
         await asentar(tester);
       }
+      // El resultado de la primera opción, con sus pestañas.
+      final opcion = (await banco.repo.opciones(ids.first)).first.id;
+      unawaited(
+        router.push<void>(RutasPresupuesto.resultado(ids.first, opcion)),
+      );
+      await asentar(tester);
+      await _foto(tester, 'resultado_$tema');
+      for (final pestana in ['Materiales', 'Cortes']) {
+        await tocar(tester, find.text(pestana));
+        await asentar(tester);
+        await _foto(tester, 'resultado_${pestana.toLowerCase()}_$tema');
+      }
+      router.pop();
+      await asentar(tester);
     });
   }
 }
