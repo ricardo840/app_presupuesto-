@@ -9,13 +9,6 @@ import '../../datos/repositorios/ajustes.dart';
 import '../../motor/catalogo/catalogo.dart';
 import '../formato.dart';
 
-/// Lo guardado en el ajuste `unidades`; lo ausente o raro cuenta como metros.
-UnidadMedida unidadMedidaDe(Object? valor) => switch (valor) {
-  'centimetros' => UnidadMedida.centimetros,
-  'milimetros' => UnidadMedida.milimetros,
-  _ => UnidadMedida.metros,
-};
-
 /// Unidad en que se ven y escriben las medidas grandes.
 final unidadMedidaProvider = StreamProvider<UnidadMedida>(
   (ref) => ref

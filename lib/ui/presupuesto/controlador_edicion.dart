@@ -20,6 +20,7 @@ import '../../datos/repositorios/proyectos.dart';
 import '../../motor/plantillas/plantilla.dart';
 import '../../motor/recetas/presentacion.dart';
 import '../../motor/recetas/receta.dart';
+import '../formato.dart';
 import 'estado_edicion.dart';
 import 'logica_formulario.dart';
 import 'proveedores_presupuesto.dart';
@@ -38,6 +39,9 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
   late List<Duration> _esperas;
   late Plantilla _plantilla;
   bool _plantillaLista = false;
+
+  /// La de Ajustes al abrir: en ella se escribe el título automático.
+  UnidadMedida _unidad = unidadPorDefecto;
 
   EstadoEdicion _s = EstadoEdicion();
   ContextoCalculo? _contexto;
@@ -136,6 +140,7 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
 
   Future<void> _iniciar() async {
     try {
+      _unidad = unidadMedidaDe(await _ajustes.leer(ClaveAjuste.unidades));
       if (args.opcion != null) {
         await _cargarExistente();
       } else {
@@ -183,7 +188,7 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
         parametros: valores,
         datosTrabajo: {..._contexto!.iniciales},
         recetaClave: recetaClave,
-        titulo: tituloAutomatico(_plantilla.nombre, valores),
+        titulo: tituloAutomatico(_plantilla.nombre, valores, unidad: _unidad),
       ),
     );
     _recalcular();
@@ -236,7 +241,7 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
       datosTrabajo: datos,
       recetaClave: o.datos.recetaClave,
       titulo: p.titulo,
-      tituloManual: p.titulo != tituloAutomatico(_plantilla.nombre, valores),
+      tituloManual: !esTituloAutomatico(p.titulo, _plantilla.nombre, valores),
     );
     if (congelada) {
       final pr = await _servicio.deOpcion(o);
@@ -297,7 +302,7 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
     };
     final titulo = _s.tituloManual
         ? _s.titulo
-        : tituloAutomatico(_plantilla.nombre, _s.parametros);
+        : tituloAutomatico(_plantilla.nombre, _s.parametros, unidad: _unidad);
     if (vacios.isNotEmpty || datosVacios.isNotEmpty) {
       _poner(
         _s.copyWith(
@@ -349,7 +354,11 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
       if (texto.trim().isEmpty) {
         return s.copyWith(
           tituloManual: false,
-          titulo: tituloAutomatico(s.nombrePlantilla, s.parametros),
+          titulo: tituloAutomatico(
+            s.nombrePlantilla,
+            s.parametros,
+            unidad: _unidad,
+          ),
         );
       }
       return s.copyWith(tituloManual: true, titulo: texto);

@@ -140,7 +140,8 @@ void main() {
     await esperarHasta(t, find.text('Reja del taller'));
     await _tocar(t, find.text('Reja del taller'));
     await esperarHasta(t, find.text('Medidas y materiales'));
-    expect(find.widgetWithText(CupertinoTextField, '1.80'), findsOneWidget);
+    // 1800 mm en pulgadas, la unidad por defecto.
+    expect(find.widgetWithText(CupertinoTextField, '70 7/8'), findsOneWidget);
     await t.pump(const Duration(milliseconds: 600));
   });
 

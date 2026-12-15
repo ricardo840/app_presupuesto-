@@ -298,8 +298,14 @@ class CampoMedida extends StatelessWidget {
     alCambiar: alCambiar,
     leer: (t) => leerMedida(t, unidad, alMilimetro: alMilimetro),
     escribir: (v) => textoMedida(v, unidad),
-    mensajeInvalido: Textos.medidaInvalida,
-    teclado: const TextInputType.numberWithOptions(decimal: true),
+    mensajeInvalido: unidad == UnidadMedida.pulgadas
+        ? Textos.pulgadasInvalidas
+        : Textos.medidaInvalida,
+    // En pulgadas hacen falta la diagonal y el guion (`47-1/2`): el teclado
+    // de fechas los trae junto a los números.
+    teclado: unidad == UnidadMedida.pulgadas
+        ? TextInputType.datetime
+        : const TextInputType.numberWithOptions(decimal: true),
     unidad: unidad.sufijo,
     ayuda: ayuda,
     error: error,

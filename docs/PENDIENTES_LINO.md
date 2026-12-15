@@ -81,7 +81,7 @@ Supuestos del oficio que el agente tomó al especificar plantillas. Cada uno con
 
 Escribe aquí lo que veas mal al probar. El agente lo atiende antes que cualquier otra tarea y lo marca como atendido.
 
-- (vacío)
+- [x] 2026-12-15 · "Te faltan pulgadas, es lo principal." Atendida: las medidas del trabajo se escriben y se ven en pulgadas, que ahora es la unidad por defecto (D-039).
 
 ## Bloqueos
 

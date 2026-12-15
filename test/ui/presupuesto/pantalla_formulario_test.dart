@@ -95,10 +95,11 @@ void main() {
     final db = await baseConDorados();
     await montarApp(t, base: db);
     await abrirNuevo(t, 'Reja de ventana');
-    await _escribir(t, 'Ancho', '1.50');
+    // Sin unidad elegida se escribe en pulgadas; 47 1/4" quedan en 1200 mm.
+    await _escribir(t, 'Ancho', '59');
     expect(find.text(totalRejaDorada), findsNothing);
     expect(find.textContaining(r'$'), findsWidgets);
-    await _escribir(t, 'Ancho', '1.20');
+    await _escribir(t, 'Ancho', '47 1/4');
     expect(find.text(totalRejaDorada), findsOneWidget);
     await _pasarTiempo(t);
   });
@@ -109,15 +110,15 @@ void main() {
     final db = await baseConDorados();
     await montarApp(t, base: db);
     await abrirNuevo(t, 'Reja de ventana');
-    await _escribir(t, 'Ancho', '0.1');
-    expect(find.text('Debe medir entre 0.20 y 6.00 m'), findsWidgets);
+    await _escribir(t, 'Ancho', '4');
+    expect(find.text('Debe medir entre 7 7/8" y 236 3/16"'), findsWidgets);
     expect(find.text('Revisa las medidas · 1'), findsOneWidget);
     expect(find.text(totalRejaDorada), findsNothing);
-    // La separación se captura en centímetros.
-    await _escribir(t, 'Ancho', '1.20');
+    // En pulgadas la separación también va en pulgadas.
+    await _escribir(t, 'Ancho', '47 1/4');
     await _tocar(t, find.text('Separación máxima'));
-    await _escribir(t, 'Separación máxima', '1');
-    expect(find.text('Debe medir entre 3 y 30 cm'), findsWidgets);
+    await _escribir(t, 'Separación máxima', '1/2');
+    expect(find.text('Debe medir entre 1 3/16" y 11 3/4"'), findsWidgets);
     await _pasarTiempo(t);
   });
 
@@ -131,7 +132,7 @@ void main() {
     expect(find.text(totalRejaDorada), findsNothing);
     expect(find.text('Faltan datos · 1'), findsOneWidget);
     expect(
-      find.text('Escribe una medida válida, por ejemplo 1.20.'),
+      find.text('Escribe una medida válida, por ejemplo 47 1/2.'),
       findsWidgets,
     );
     await _pasarTiempo(t);
@@ -143,16 +144,17 @@ void main() {
     final db = await baseConDorados();
     await montarApp(t, base: db);
     await abrirNuevo(t, 'Reja de ventana');
-    await _escribir(t, 'Ancho', '1.50');
+    await _escribir(t, 'Ancho', '59 1/2');
     await _pasarTiempo(t);
     await t.pumpWidget(const SizedBox.shrink());
     await _pasarTiempo(t, 300);
 
     await montarApp(t, base: db);
-    await esperarHasta(t, find.text('Reja de ventana 1.50 × 1.00 m'));
-    await _tocar(t, find.text('Reja de ventana 1.50 × 1.00 m'));
+    const titulo = 'Reja de ventana 59 1/2 × 39 3/8"';
+    await esperarHasta(t, find.text(titulo));
+    await _tocar(t, find.text(titulo));
     await esperarHasta(t, find.text('Medidas y materiales'));
-    expect(find.widgetWithText(CupertinoTextField, '1.50'), findsOneWidget);
+    expect(find.widgetWithText(CupertinoTextField, '59 1/2'), findsOneWidget);
     final filas = await db.select(db.proyectos).get();
     expect(filas, hasLength(1));
   });
@@ -192,7 +194,7 @@ void main() {
     expect(find.text(totalRejaDorada), findsWidgets);
     final filas = await db.select(db.proyectos).get();
     expect(filas, hasLength(1));
-    expect(filas.single.titulo, 'Reja de ventana 1.20 × 1.00 m');
+    expect(filas.single.titulo, 'Reja de ventana 47 1/4 × 39 3/8"');
   });
 
   testWidgets(
@@ -219,10 +221,11 @@ void main() {
       await _pasarTiempo(t);
       expect(find.text('Duplicar para modificar'), findsNothing);
       expect(await repo.opciones(p.id), hasLength(2));
-      await _escribir(t, 'Ancho', '1.30');
+      await _escribir(t, 'Ancho', '51');
       await _pasarTiempo(t);
       final o = await repo.opciones(p.id);
-      expect(o.last.datos.parametros['ancho'], 1300);
+      // 51" son 1295.4 mm: se guarda al milímetro.
+      expect(o.last.datos.parametros['ancho'], 1295);
       expect(o.first.datos.parametros['ancho'], 1200);
     },
   );

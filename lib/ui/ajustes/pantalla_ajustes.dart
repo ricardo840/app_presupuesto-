@@ -14,6 +14,7 @@ import 'rutas_ajustes.dart';
 import 'textos_ajustes.dart';
 
 String _nombreUnidad(UnidadMedida u) => switch (u) {
+  UnidadMedida.pulgadas => TextosAjustes.pulgadas,
   UnidadMedida.metros => TextosAjustes.metros,
   UnidadMedida.centimetros => TextosAjustes.centimetros,
   UnidadMedida.milimetros => TextosAjustes.milimetros,

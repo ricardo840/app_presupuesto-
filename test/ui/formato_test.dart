@@ -132,13 +132,72 @@ void main() {
       }
     });
 
-    test('ida y vuelta en cada unidad', () {
-      for (final u in UnidadMedida.values) {
+    test('ida y vuelta en cada unidad métrica', () {
+      for (final u in UnidadMedida.values.where(
+        (u) => u != UnidadMedida.pulgadas,
+      )) {
         for (final mm in [0.0, 1.0, 120.0, 1200.0, 1234.0, 2500.0, 987654.0]) {
           final texto = textoMedida(mm, u);
           expect(leerMedida(texto, u), mm, reason: '$mm $u -> $texto');
         }
       }
+    });
+  });
+
+  group('pulgadas', () {
+    const pulg = UnidadMedida.pulgadas;
+
+    test('se ven al dieciseisavo, como en la cinta', () {
+      expect(medida(1206.5, unidad: pulg), '47 1/2"');
+      expect(medida(19.05, unidad: pulg), '3/4"');
+      expect(medida(1219.2, unidad: pulg), '48"');
+      expect(medida(2100, unidad: pulg), '82 11/16"');
+      expect(medida(1150, unidad: pulg), '45 1/4"');
+      expect(medida(0, unidad: pulg), '0"');
+      expect(medida(-12.7, unidad: pulg), '-1/2"');
+      expect(medida(double.nan, unidad: pulg), '—');
+      expect(textoMedida(1e300, pulg), isNotEmpty);
+    });
+
+    test('se leen enteras, con fracción, con guion o con decimales', () {
+      for (final t in [
+        '47 1/2',
+        '47-1/2',
+        '47.5',
+        '47,5',
+        ' 47 1/2" ',
+        '47 1/2 pulg',
+        '47  1/2',
+      ]) {
+        expect(leerMedida(t, pulg), 1206.5, reason: "'$t'");
+      }
+      expect(leerMedida('3/4', pulg), 19.05);
+      expect(leerMedida('48', pulg), 1219.2);
+      expect(leerMedida('.5', pulg), 12.7);
+      expect(leerMedida('0', pulg), 0);
+    });
+
+    test('rechaza lo que no es medida', () {
+      for (final t in ['', ' ', 'abc', '1 3/2', '-5', '1/0', '1 - 1/2', '"']) {
+        expect(leerMedida(t, pulg), isNull, reason: "'$t'");
+      }
+    });
+
+    test('al milímetro, lo escrito se vuelve a ver igual', () {
+      expect(leerMedida('47 1/2', pulg, alMilimetro: true), 1207);
+      // Cada dieciseisavo hasta 200": se guarda al mm y se ve como se
+      // escribió.
+      for (var n = 1; n <= 3200; n++) {
+        final escrito = textoMedida(n * 25.4 / 16, pulg);
+        final mm = leerMedida(escrito, pulg, alMilimetro: true)!;
+        expect(textoMedida(mm, pulg), escrito, reason: escrito);
+      }
+    });
+
+    test('el ajuste ausente o raro es pulgadas', () {
+      expect(unidadPorDefecto, pulg);
+      expect(unidadMedidaDe(null), pulg);
+      expect(unidadMedidaDe('metros'), UnidadMedida.metros);
     });
   });
 

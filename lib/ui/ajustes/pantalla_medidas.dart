@@ -246,6 +246,10 @@ class _FormularioMedidasState extends ConsumerState<_FormularioMedidas>
                     ayuda: TextosAjustes.unidadAyuda,
                     valor: _unidad,
                     opciones: const [
+                      OpcionCampo(
+                        UnidadMedida.pulgadas,
+                        TextosAjustes.pulgadas,
+                      ),
                       OpcionCampo(UnidadMedida.metros, TextosAjustes.metros),
                       OpcionCampo(
                         UnidadMedida.centimetros,

@@ -4,6 +4,7 @@
 library;
 
 import '../../motor/catalogo/articulo.dart';
+import '../../motor/catalogo/pulgadas.dart';
 import '../../motor/plantillas/plantilla.dart';
 import '../../motor/problema.dart';
 import '../formato.dart';
@@ -45,19 +46,14 @@ Object? normalizarValor(ParametroDef d, Object? v) {
   };
 }
 
-/// Unidad en que se captura una longitud: hasta 1 m de máximo, centímetros;
-/// el resto, la unidad elegida en Ajustes.
+/// Unidad en que se captura una longitud: la elegida en Ajustes. Con medidas
+/// métricas, lo que llega a lo mucho a 1 m va en centímetros; en pulgadas
+/// todo va en pulgadas, como en la cinta.
 UnidadMedida unidadDe(ParametroDef d, UnidadMedida preferida) {
+  if (preferida == UnidadMedida.pulgadas) return preferida;
   final max = d.max;
   return (max != null && max <= 1000) ? UnidadMedida.centimetros : preferida;
 }
-
-/// Lo guardado en el ajuste `unidades`; lo ausente o raro cuenta como metros.
-UnidadMedida unidadDeAjuste(Object? valor) => switch (valor) {
-  'centimetros' => UnidadMedida.centimetros,
-  'milimetros' => UnidadMedida.milimetros,
-  _ => UnidadMedida.metros,
-};
 
 /// El artículo sirve para este parámetro (tipo y familia).
 bool cumpleFiltro(ParametroDef d, Articulo a) =>
@@ -65,16 +61,32 @@ bool cumpleFiltro(ParametroDef d, Articulo a) =>
     (d.familias.isEmpty ||
         (a.familia != null && d.familias.contains(a.familia)));
 
-/// "Reja de ventana 1.20 × 1.00 m"; sin medidas entendibles, solo el nombre.
-String tituloAutomatico(String nombre, Map<String, Object?> valores) {
+/// "Reja de ventana 47 1/4 × 39 3/8\"" o "Reja de ventana 1.20 × 1.00 m",
+/// en la unidad elegida; sin medidas entendibles, solo el nombre.
+String tituloAutomatico(
+  String nombre,
+  Map<String, Object?> valores, {
+  required UnidadMedida unidad,
+}) {
   final ancho = valores['ancho'];
   final alto = valores['alto'];
   if (ancho is num && alto is num) {
-    return '$nombre ${textoMedida(ancho.toDouble(), UnidadMedida.metros)} × '
-        '${textoMedida(alto.toDouble(), UnidadMedida.metros)} m';
+    final fin = unidad == UnidadMedida.pulgadas ? '"' : ' ${unidad.sufijo}';
+    return '$nombre ${textoMedida(ancho.toDouble(), unidad)} × '
+        '${textoMedida(alto.toDouble(), unidad)}$fin';
   }
   return nombre;
 }
+
+/// El título es el automático en alguna unidad: si se cambió la unidad en
+/// Ajustes, el de antes sigue sin contar como escrito a mano.
+bool esTituloAutomatico(
+  String titulo,
+  String nombre,
+  Map<String, Object?> valores,
+) => UnidadMedida.values.any(
+  (u) => titulo == tituloAutomatico(nombre, valores, unidad: u),
+);
 
 /// Clave del parámetro de primer nivel al que se refiere un problema
 /// (`piezas[2].largo` → `piezas`).
@@ -86,18 +98,39 @@ String? claveDeProblema(Problema p) {
 
 String _num(num v) => numero(v.toDouble());
 
+/// Límite de un rango en pulgadas, al dieciseisavo que queda dentro: el
+/// mínimo hacia arriba y el máximo hacia abajo, para que lo que dice el
+/// mensaje sí se pueda escribir.
+double _dentro(num mm, {required bool minimo}) {
+  final s = mm / mmPorPulgada * 16;
+  final n = minimo ? (s - 1e-9).ceil() : (s + 1e-9).floor();
+  return n * mmPorPulgada / 16;
+}
+
 /// Mensaje de un problema de un campo, en la unidad que se ve.
 String mensajeDeCampo(Problema p, ParametroDef d, UnidadMedida unidad) {
   switch (p.codigo) {
     case 'fuera_de_rango':
       if (d.tipo == TipoParametro.longitud) {
-        final u = unidad.sufijo;
-        String m(num v) => textoMedida(v.toDouble(), unidad);
+        final pulg = unidad == UnidadMedida.pulgadas;
+        // En métrico la unidad va una vez, al final: "entre 0.20 y 6.00 m".
+        String sin(num v, bool minimo) => pulg
+            ? medida(_dentro(v, minimo: minimo), unidad: unidad)
+            : textoMedida(v.toDouble(), unidad);
+        String con(num v, bool minimo) =>
+            pulg ? sin(v, minimo) : medida(v.toDouble(), unidad: unidad);
         if (d.min != null && d.max != null) {
-          return TextosPresupuesto.entreMedidas(m(d.min!), m(d.max!), u);
+          return TextosPresupuesto.entreMedidas(
+            sin(d.min!, true),
+            con(d.max!, false),
+          );
         }
-        if (d.min != null) return TextosPresupuesto.almenosMedida(m(d.min!), u);
-        if (d.max != null) return TextosPresupuesto.amasMedida(m(d.max!), u);
+        if (d.min != null) {
+          return TextosPresupuesto.almenosMedida(con(d.min!, true));
+        }
+        if (d.max != null) {
+          return TextosPresupuesto.amasMedida(con(d.max!, false));
+        }
       }
       if (d.tipo == TipoParametro.entero && d.min != null && d.max != null) {
         return TextosPresupuesto.entreNumeros(_num(d.min!), _num(d.max!));
@@ -106,7 +139,10 @@ String mensajeDeCampo(Problema p, ParametroDef d, UnidadMedida unidad) {
       return mensajeDeCodigo(p.codigo);
     case 'valor_invalido':
       return switch (d.tipo) {
-        TipoParametro.longitud => TextosPresupuesto.escribeMedida,
+        TipoParametro.longitud =>
+          unidad == UnidadMedida.pulgadas
+              ? TextosPresupuesto.escribePulgadas
+              : TextosPresupuesto.escribeMedida,
         TipoParametro.entero => TextosPresupuesto.escribeEntero,
         TipoParametro.texto => TextosPresupuesto.escribeTexto,
         TipoParametro.opcion => TextosPresupuesto.eligeOpcion,
@@ -127,8 +163,11 @@ String mensajeDeCampo(Problema p, ParametroDef d, UnidadMedida unidad) {
 }
 
 /// Mensaje de un campo que se quedó sin valor entendible.
-String mensajeDeVacio(ParametroDef d) => switch (d.tipo) {
-  TipoParametro.longitud => TextosPresupuesto.escribeMedida,
+String mensajeDeVacio(ParametroDef d, UnidadMedida unidad) => switch (d.tipo) {
+  TipoParametro.longitud =>
+    unidad == UnidadMedida.pulgadas
+        ? TextosPresupuesto.escribePulgadas
+        : TextosPresupuesto.escribeMedida,
   TipoParametro.entero => TextosPresupuesto.escribeEntero,
   TipoParametro.texto => TextosPresupuesto.escribeTexto,
   TipoParametro.articulo => TextosPresupuesto.elige(d.etiqueta),
@@ -178,7 +217,7 @@ ErroresFormulario resumirErrores({
 
   for (final d in esquema) {
     if (vacios.contains(d.clave)) {
-      porCampo[d.clave] = mensajeDeVacio(d);
+      porCampo[d.clave] = mensajeDeVacio(d, _u(d, unidadPreferida));
     }
   }
   for (final c in datosVacios) {

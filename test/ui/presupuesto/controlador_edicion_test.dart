@@ -214,7 +214,7 @@ void main() {
   testWidgets('con la reja dorada el total es el del dorado', (t) async {
     final b = await _montar(t);
     expect(b.estado().totalCentavos, 280000);
-    expect(b.estado().titulo, 'Reja de ventana 1.20 × 1.00 m');
+    expect(b.estado().titulo, 'Reja de ventana 47 1/4 × 39 3/8"');
     expect(b.estado().guardado, EstadoGuardado.sinCambios);
   });
 
@@ -231,7 +231,7 @@ void main() {
     final antes = b.estado().totalCentavos!;
     b.c().cambiarParametro('ancho', 1500.0);
     expect(b.estado().totalCentavos, isNot(antes));
-    expect(b.estado().titulo, 'Reja de ventana 1.50 × 1.00 m');
+    expect(b.estado().titulo, 'Reja de ventana 59 1/16 × 39 3/8"');
     await _vaciar(t, b);
   });
 
@@ -376,7 +376,7 @@ void main() {
   ) async {
     final b = await _montar(t);
     b.c().cambiarParametro('ancho', 1500.0);
-    expect(b.estado().titulo, 'Reja de ventana 1.50 × 1.00 m');
+    expect(b.estado().titulo, 'Reja de ventana 59 1/16 × 39 3/8"');
     b.c().cambiarTitulo('Reja de la señora Pérez');
     b.c().cambiarParametro('ancho', 1600.0);
     expect(b.estado().titulo, 'Reja de la señora Pérez');
@@ -386,7 +386,20 @@ void main() {
     expect(p.titulo, 'Reja de la señora Pérez');
     // Vaciarlo devuelve el automático.
     b.c().cambiarTitulo('');
-    expect(b.estado().titulo, 'Reja de ventana 1.60 × 1.00 m');
+    expect(b.estado().titulo, 'Reja de ventana 63 × 39 3/8"');
+    expect(b.estado().tituloManual, isFalse);
+    await _vaciar(t, b);
+  });
+
+  testWidgets('con metros elegidos en Ajustes el título va en metros', (
+    t,
+  ) async {
+    final db = await baseConDorados();
+    await RepositorioAjustes(db).guardar(ClaveAjuste.unidades, 'metros');
+    final b = await _montar(t, base: db);
+    expect(b.estado().titulo, 'Reja de ventana 1.20 × 1.00 m');
+    b.c().cambiarParametro('ancho', 1500.0);
+    expect(b.estado().titulo, 'Reja de ventana 1.50 × 1.00 m');
     expect(b.estado().tituloManual, isFalse);
     await _vaciar(t, b);
   });

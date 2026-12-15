@@ -44,10 +44,11 @@ abstract final class TextosAjustes {
 
   // Medidas y cálculo
   static const String medidas = 'Medidas';
-  static const String unidadMedidas = 'Unidad para las medidas grandes';
+  static const String unidadMedidas = 'Unidad para las medidas';
   static const String unidadAyuda =
-      'Las medidas chicas, como la separación entre barrotes, siempre van en '
-      'centímetros.';
+      'En pulgadas se escribe como en la cinta: 47 1/2. En metros, las '
+      'medidas chicas, como la separación entre barrotes, van en centímetros.';
+  static const String pulgadas = 'Pulgadas';
   static const String metros = 'Metros';
   static const String centimetros = 'Centímetros';
   static const String milimetros = 'Milímetros';

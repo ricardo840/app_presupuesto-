@@ -2,8 +2,8 @@
 
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
-**Actualizado:** 2026-12-14
-**Última tarea terminada:** F4-T4 · Formulario generado y cálculo en vivo
+**Actualizado:** 2026-12-15
+**Última tarea terminada:** corrección de Lino: medidas en pulgadas (antes, F4-T4)
 **Tarea siguiente:** F4-T5 · Resultado
 
 ## Avance
@@ -28,7 +28,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué se puede hacer hoy
 
-- **En el teléfono:** ya se cotizan rejas y portones: se eligen medidas y materiales y el total aparece al momento. También se ven y cambian materiales, precios, tarifas y los datos del taller.
+- **En el teléfono:** ya se cotizan rejas y portones: se eligen medidas y materiales y el total aparece al momento. Las medidas van en pulgadas, como en la cinta (`47 1/2`); en Ajustes se puede cambiar a metros. También se ven y cambian materiales, precios, tarifas y los datos del taller.
 - **Por dentro:** ya mide rejas de ventana, portones abatibles y trabajos libres. De las medidas saca la lista de piezas, cuántos tramos comprar, cómo cortarlos, el peso y una frase que describe el trabajo.
 - **También por dentro:** ya calcula el precio completo con cuatro formas de cobrar de ejemplo, dice de dónde sale cada número, arma lo que ve el cliente sin mostrar la utilidad, y encuentra una tarifa a partir de trabajos ya cobrados.
 - **Y también por dentro:** guarda materiales, tarifas, clientes y trabajos; congela el precio al enviar; respalda todo en un archivo y lo recupera. Ya trae 59 materiales de ejemplo.
@@ -61,8 +61,8 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 ## Avisos
 
 - **Bloqueos:** ninguno.
-- **Correcciones de Lino por atender:** ninguna.
-- **Falta probar en el teléfono:** cotizar una reja y un portón, cerrar la app a medias y volver a abrirla, y abrirla en modo avión.
+- **Correcciones de Lino por atender:** ninguna. La de las pulgadas quedó atendida.
+- **Falta probar en el teléfono:** cotizar una reja y un portón escribiendo las medidas en pulgadas (que el teclado traiga `/` y `-`), cerrar la app a medias y volver a abrirla, y abrirla en modo avión.
 - **Falta revisar sin teléfono:** que las frases de los 5 trabajos de ejemplo suenen como las diría Hugo (están en la entrada de F1-T10 de `docs/PROGRESO.md`), y que alguna de las cuatro formas de cobrar se parezca a la suya (tabla del cierre de la fase 2). También la lista de materiales de ejemplo (cierre de la fase 3).
 - **Casos de referencia cambiados que esperen revisión:** ninguno.
 

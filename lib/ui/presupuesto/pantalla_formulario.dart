@@ -63,7 +63,7 @@ class _PantallaFormularioState extends ConsumerState<PantallaFormulario> {
     }
     final ctrl = ref.read(_proveedor.notifier);
     final plantilla = ref.watch(registroPlantillasProvider).porId(e.plantilla);
-    final unidad = ref.watch(unidadMedidaProvider).value ?? UnidadMedida.metros;
+    final unidad = ref.watch(unidadMedidaProvider).value ?? unidadPorDefecto;
     final activos = ref.watch(materialesActivosProvider);
     final materiales = activos.value ?? const <ArticuloGuardado>[];
     // El marco de la pantalla común oculta el teclado a sus hijos: se mide

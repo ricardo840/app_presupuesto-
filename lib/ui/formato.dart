@@ -3,12 +3,26 @@
 /// convierte para mostrar y para leer lo que escribe el usuario.
 library;
 
+import '../motor/catalogo/pulgadas.dart';
+import '../motor/error_motor.dart';
+
 /// Unidad en la que el usuario ve y escribe las medidas.
-enum UnidadMedida { metros, centimetros, milimetros }
+enum UnidadMedida { pulgadas, metros, centimetros, milimetros }
+
+/// La que se usa si en Ajustes no se eligió otra: Hugo mide en pulgadas.
+const UnidadMedida unidadPorDefecto = UnidadMedida.pulgadas;
+
+/// Lo guardado en el ajuste `unidades` (el nombre de la unidad); lo ausente o
+/// raro cuenta como [unidadPorDefecto].
+UnidadMedida unidadMedidaDe(Object? valor) => UnidadMedida.values.firstWhere(
+  (u) => u.name == valor,
+  orElse: () => unidadPorDefecto,
+);
 
 extension SufijoUnidad on UnidadMedida {
-  /// `m`, `cm` o `mm`.
+  /// `"`, `m`, `cm` o `mm`.
   String get sufijo => switch (this) {
+    UnidadMedida.pulgadas => '"',
     UnidadMedida.metros => 'm',
     UnidadMedida.centimetros => 'cm',
     UnidadMedida.milimetros => 'mm',
@@ -86,10 +100,36 @@ String numero(double valor, {int decimales = 2}) {
   return (t == '-0') ? '0' : t;
 }
 
-/// Lo que se escribe en un campo de medida, sin la unidad: `1.20`, `120`.
+/// En pulgadas al dieciseisavo más cercano, como se lee en la cinta:
+/// `47 1/2`, `3/4`, `48`.
+String _textoPulgadas(double mm) {
+  final dieciseisavos = mm / mmPorPulgada * 16;
+  // Fuera de lo que cabe en un entero, con decimales y sin fracción.
+  if (dieciseisavos.abs() >= 9e15) return numero(mm / mmPorPulgada);
+  final n = dieciseisavos.round();
+  final negativo = n < 0;
+  final a = negativo ? -n : n;
+  final enteras = a ~/ 16;
+  var numerador = a % 16;
+  var den = 16;
+  while (numerador > 0 && numerador.isEven) {
+    numerador ~/= 2;
+    den ~/= 2;
+  }
+  final signo = negativo ? '-' : '';
+  if (numerador == 0) return '$signo$enteras';
+  return enteras == 0
+      ? '$signo$numerador/$den'
+      : '$signo$enteras $numerador/$den';
+}
+
+/// Lo que se escribe en un campo de medida, sin la unidad: `1.20`, `120`,
+/// `47 1/2`.
 String textoMedida(double mm, UnidadMedida unidad) {
   if (!mm.isFinite) return '';
   switch (unidad) {
+    case UnidadMedida.pulgadas:
+      return _textoPulgadas(mm);
     case UnidadMedida.metros:
       if (mm.abs() >= 9e15) return (mm / 1000).toStringAsFixed(2);
       final r = mm.round();
@@ -109,9 +149,10 @@ String textoMedida(double mm, UnidadMedida unidad) {
   }
 }
 
-/// `1.20 m`, `120 cm` o `1200 mm`.
+/// `47 1/4"`, `1.20 m`, `120 cm` o `1200 mm`.
 String medida(double mm, {UnidadMedida unidad = UnidadMedida.metros}) {
   if (!mm.isFinite) return _sinDato;
+  if (unidad == UnidadMedida.pulgadas) return '${textoMedida(mm, unidad)}"';
   return '${textoMedida(mm, unidad)} ${unidad.sufijo}';
 }
 
@@ -134,14 +175,37 @@ double? _desplazar(String t, int lugares) {
   return (v == null || !v.isFinite) ? null : v;
 }
 
+final RegExp _finPulgadas = RegExp(r'\s*("|pulgadas|pulgada|pulg|in)$');
+final RegExp _cero = RegExp(r'^0*(\.0*)?$');
+
+/// Pulgadas como en la cinta: `47 1/2`, `47-1/2`, `3/4`, `47.5`, `47,5`, con
+/// `"` o `pulg` al final si se quiere.
+double? _leerPulgadas(String texto) {
+  var t = texto.trim().toLowerCase().replaceFirst(_finPulgadas, '').trim();
+  if (RegExp(r'^\d*,\d+$').hasMatch(t)) t = t.replaceFirst(',', '.');
+  if (t.startsWith('.')) t = '0$t';
+  if (t.isEmpty) return null;
+  if (_cero.hasMatch(t)) return 0;
+  try {
+    // A la millonésima, para que 1 1/2" sea 38.1 y no 38.0999…
+    return (pulgadasAMm(t) * 1e6).round() / 1e6;
+  } on ErrorMotor {
+    return null;
+  }
+}
+
 /// Lee una medida escrita en [unidad] y la da en mm. Acepta punto decimal y
 /// coma decimal (`1,20`); `1,200` es ambiguo: en metros y centímetros da
-/// `null`, en milímetros es 1200.
+/// `null`, en milímetros es 1200. En pulgadas acepta fracciones (`47 1/2`).
 double? leerMedida(
   String texto,
   UnidadMedida unidad, {
   bool alMilimetro = false,
 }) {
+  if (unidad == UnidadMedida.pulgadas) {
+    final mm = _leerPulgadas(texto);
+    return alMilimetro ? mm?.roundToDouble() : mm;
+  }
   var t = texto.replaceAll(RegExp(r'\s'), '').toLowerCase();
   if (t.endsWith(unidad.sufijo)) {
     t = t.substring(0, t.length - unidad.sufijo.length);
@@ -160,6 +224,7 @@ double? leerMedida(
     }
   }
   final mm = switch (unidad) {
+    UnidadMedida.pulgadas => null,
     UnidadMedida.metros => _desplazar(t, 3),
     UnidadMedida.centimetros => _desplazar(t, 1),
     UnidadMedida.milimetros => _desplazar(t, 0),

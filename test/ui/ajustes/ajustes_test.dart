@@ -7,7 +7,6 @@ import 'package:linforge/datos/modelos/negocio.dart';
 import 'package:linforge/datos/repositorios/ajustes.dart';
 import 'package:linforge/motor/catalogo/catalogo.dart';
 import 'package:linforge/motor/catalogo/calibres.dart';
-import 'package:linforge/ui/ajustes/proveedores_ajustes.dart';
 import 'package:linforge/ui/formato.dart';
 
 import '../soporte_ui.dart';
@@ -307,12 +306,22 @@ void main() {
       final e = await montarApp(tester);
       final repo = RepositorioAjustes(e.base);
       await tocarPestana(tester, 'Ajustes');
-      expect(find.text('Metros'), findsOneWidget);
+      // Sin ajuste guardado, pulgadas: así mide Hugo.
+      expect(find.text('Pulgadas'), findsOneWidget);
       await _abrir(tester, 'Medidas y cálculo');
+      expect(
+        find.text(
+          'Ejemplo: una puerta de 2.10 m de alto se escribe 82 11/16".',
+        ),
+        findsOneWidget,
+      );
+
+      await _tocar(tester, 'Metros');
       expect(
         find.text('Ejemplo: una puerta de 2.10 m de alto se escribe 2.10 m.'),
         findsOneWidget,
       );
+      expect(await repo.leer(ClaveAjuste.unidades), 'metros');
 
       await _tocar(tester, 'Centímetros');
       expect(
@@ -330,10 +339,12 @@ void main() {
       expect(find.text('Milímetros'), findsOneWidget);
     });
 
-    test('unidadMedidaDe: lo ausente o raro es metros', () {
-      expect(unidadMedidaDe(null), UnidadMedida.metros);
-      expect(unidadMedidaDe('x'), UnidadMedida.metros);
-      expect(unidadMedidaDe(4), UnidadMedida.metros);
+    test('unidadMedidaDe: lo ausente o raro es pulgadas', () {
+      expect(unidadMedidaDe(null), UnidadMedida.pulgadas);
+      expect(unidadMedidaDe('x'), UnidadMedida.pulgadas);
+      expect(unidadMedidaDe(4), UnidadMedida.pulgadas);
+      expect(unidadMedidaDe('metros'), UnidadMedida.metros);
+      expect(unidadMedidaDe('pulgadas'), UnidadMedida.pulgadas);
       expect(unidadMedidaDe('centimetros'), UnidadMedida.centimetros);
       expect(unidadMedidaDe('milimetros'), UnidadMedida.milimetros);
     });
@@ -454,6 +465,7 @@ void main() {
       await RepositorioAjustes(e.base).quitar(ClaveAjuste.constantes);
       await _tocar(tester, 'Reintentar');
       expect(find.text('Reintentar'), findsNothing);
+      await _ver(tester, find.text('Avanzado'));
       expect(find.text('Avanzado'), findsOneWidget);
     });
 

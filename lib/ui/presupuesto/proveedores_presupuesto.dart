@@ -5,13 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/proveedores.dart';
 import '../../datos/modelos/configuracion.dart';
-import '../../datos/repositorios/ajustes.dart';
 import '../../motor/plantillas/registro.dart';
 import '../../motor/plantillas/registro_estandar.dart';
-import '../formato.dart';
 import 'controlador_edicion.dart';
 import 'estado_edicion.dart';
-import 'logica_formulario.dart';
+
+// Uno solo para toda la app; aquí se reexporta para las pantallas del
+// presupuesto.
+export '../ajustes/proveedores_ajustes.dart' show unidadMedidaProvider;
 
 /// Las plantillas que ofrece la app; las pruebas pueden cambiarlas.
 final registroPlantillasProvider = Provider<RegistroPlantillas>(
@@ -31,14 +32,6 @@ final esperasReintentoProvider = Provider<List<Duration>>(
     Duration(seconds: 15),
     Duration(seconds: 30),
   ],
-);
-
-/// Unidad en que se capturan las medidas grandes (ajuste `unidades`).
-final unidadMedidaProvider = StreamProvider<UnidadMedida>(
-  (ref) => ref
-      .watch(ajustesProvider)
-      .observar(ClaveAjuste.unidades)
-      .map(unidadDeAjuste),
 );
 
 /// Materiales activos, para elegir.

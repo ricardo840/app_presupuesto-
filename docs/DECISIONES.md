@@ -119,3 +119,6 @@ Revisados en pub.dev: `flutter_riverpod` 3.5.0 (2026-11-06, MIT, dash-overflow.n
 
 **D-038 · 2026-12-14 · Lo común sale de lo que cada sección resolvió mejor.**
 Cuatro agentes armaron pantallas a la vez y tres resolvieron por su cuenta el mismo hueco de los componentes comunes (el botón "Atrás" sin nombre para el lector de pantalla y de 44 px, el botón de borrar la búsqueda de 30 px). El director adoptó la mejor versión de cada uno como componente común y quitó las copias. En adelante, lo que falte en `lib/ui/componentes/` se pide en el reporte y lo agrega el director, para no tener varias versiones.
+
+**D-039 · 2026-12-15 · Las medidas del trabajo van en pulgadas por defecto.**
+Lino lo pidió al probar la app: "te faltan pulgadas, es lo principal". La unidad `pulgadas` se agregó a las de Ajustes y es la que se usa cuando no se ha elegido otra. Se escribe como en la cinta (`47 1/2`, `47-1/2`, `47.5`) con un teclado que trae la diagonal y el guion, se guarda al milímetro y se ve al dieciseisavo más cercano. Un dieciseisavo guardado al mm vuelve a verse igual, y los rangos del mensaje se redondean hacia adentro para que lo que dice se pueda escribir. El motor sigue en mm. Las longitudes de compra (tramos de 6 m), los m² y la frase que describe el trabajo siguen en métrico.

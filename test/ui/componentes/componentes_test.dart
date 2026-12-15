@@ -86,6 +86,34 @@ void main() {
       expect(ultimo, 1200);
     });
 
+    testWidgets('en pulgadas: fracciones, al mm y teclado con diagonal', (
+      t,
+    ) async {
+      double? ultimo;
+      await montarComponente(
+        t,
+        CampoMedida(
+          etiqueta: 'Ancho',
+          mm: 1219.2,
+          unidad: UnidadMedida.pulgadas,
+          alCambiar: (v) => ultimo = v,
+        ),
+      );
+      expect(find.text('"'), findsOneWidget);
+      expect(_textoDelCampo(t), '48');
+      final campo = t.widget<CupertinoTextField>(
+        find.byType(CupertinoTextField),
+      );
+      expect(campo.keyboardType, TextInputType.datetime);
+      await _escribir(t, '47 1/2');
+      expect(ultimo, 1207);
+      await _escribir(t, '47-1/2');
+      expect(ultimo, 1207);
+      await _escribir(t, '47 1/');
+      expect(ultimo, isNull);
+      expect(find.text(Textos.pulgadasInvalidas), findsOneWidget);
+    });
+
     testWidgets('un error de afuera se muestra debajo', (t) async {
       await montarComponente(
         t,

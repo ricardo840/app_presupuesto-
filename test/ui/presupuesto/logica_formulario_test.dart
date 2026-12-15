@@ -39,10 +39,9 @@ void main() {
       );
     });
 
-    test('el ajuste raro o ausente cuenta como metros', () {
-      expect(unidadDeAjuste(null), UnidadMedida.metros);
-      expect(unidadDeAjuste('xx'), UnidadMedida.metros);
-      expect(unidadDeAjuste('centimetros'), UnidadMedida.centimetros);
+    test('en pulgadas todo va en pulgadas, también lo chico', () {
+      expect(unidadDe(_sep, UnidadMedida.pulgadas), UnidadMedida.pulgadas);
+      expect(unidadDe(_ancho, UnidadMedida.pulgadas), UnidadMedida.pulgadas);
     });
   });
 
@@ -60,6 +59,28 @@ void main() {
           UnidadMedida.centimetros,
         ),
         'Debe medir entre 3 y 30 cm',
+      );
+    });
+
+    test('en pulgadas el rango queda dentro de lo permitido', () {
+      const p = Problema('fuera_de_rango', parametro: 'ancho');
+      // 200 mm son 7.87": el mínimo sube a 7 7/8; 6000 mm son 236.22": el
+      // máximo baja a 236 3/16 (236 1/4 ya se pasa).
+      expect(
+        mensajeDeCampo(p, _ancho, UnidadMedida.pulgadas),
+        'Debe medir entre 7 7/8" y 236 3/16"',
+      );
+      for (final t in ['7 7/8', '236 3/16']) {
+        final mm = leerMedida(t, UnidadMedida.pulgadas, alMilimetro: true)!;
+        expect(mm, inInclusiveRange(_ancho.min!, _ancho.max!), reason: t);
+      }
+      expect(
+        mensajeDeCampo(
+          const Problema('valor_invalido', parametro: 'ancho'),
+          _ancho,
+          UnidadMedida.pulgadas,
+        ),
+        'Escribe una medida válida, por ejemplo 47 1/2.',
       );
     });
 
@@ -193,14 +214,45 @@ void main() {
   });
 
   group('título automático', () {
-    test('lleva el nombre y las medidas en metros', () {
+    const medidas = {'ancho': 1200.0, 'alto': 1000.0};
+
+    test('lleva el nombre y las medidas en la unidad elegida', () {
       expect(
-        tituloAutomatico('Reja de ventana', {'ancho': 1200.0, 'alto': 1000.0}),
+        tituloAutomatico(
+          'Reja de ventana',
+          medidas,
+          unidad: UnidadMedida.metros,
+        ),
         'Reja de ventana 1.20 × 1.00 m',
       );
       expect(
-        tituloAutomatico('Reja de ventana', {'ancho': null}),
+        tituloAutomatico(
+          'Reja de ventana',
+          medidas,
+          unidad: UnidadMedida.pulgadas,
+        ),
+        'Reja de ventana 47 1/4 × 39 3/8"',
+      );
+      expect(
+        tituloAutomatico('Reja de ventana', {
+          'ancho': null,
+        }, unidad: UnidadMedida.pulgadas),
         'Reja de ventana',
+      );
+    });
+
+    test('el automático de otra unidad no cuenta como escrito a mano', () {
+      expect(
+        esTituloAutomatico(
+          'Reja de ventana 1.20 × 1.00 m',
+          'Reja de ventana',
+          medidas,
+        ),
+        isTrue,
+      );
+      expect(
+        esTituloAutomatico('Reja de la cocina', 'Reja de ventana', medidas),
+        isFalse,
       );
     });
   });

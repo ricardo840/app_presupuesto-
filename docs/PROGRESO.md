@@ -373,3 +373,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: un campo vacío o mal escrito deja el presupuesto sin total; nunca se calcula con un valor que no está en pantalla. En una foto de la pantalla el director vio que, mientras cargaba la lista, los materiales aparecían como "desactivados": corregido.
 - Sin verificar en dispositivo: el teclado real, el paso al fondo y el gesto de volver.
 - Sigue: F4-T5.
+
+## 2026-12-15 · Corrección de Lino · Medidas en pulgadas
+
+- Hecho: Lino probó la app en su teléfono y pidió pulgadas. Ahora las medidas del trabajo se escriben y se ven en pulgadas por defecto (`47 1/2"`): en el formulario, en los mensajes de rango y en el título automático del presupuesto. En Ajustes → Medidas se puede volver a metros, centímetros o milímetros. Lo hizo el director.
+- Verificación: pruebas nuevas de lectura y escritura en pulgadas (cada dieciseisavo hasta 200" se guarda al mm y se vuelve a ver igual), del campo, del rango redondeado hacia adentro y del título en cada unidad. Las pruebas del formulario se pasaron a pulgadas: con 47 1/4" la reja dorada da $2,800.00.
+- Decisiones: D-039. Un título que quedó en metros no cuenta como escrito a mano si después se cambia la unidad.
+- Sin verificar en dispositivo: que el teclado del teléfono traiga la diagonal y el guion (se pidió el teclado de fechas).
+- Sigue: F4-T9.

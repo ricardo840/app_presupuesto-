@@ -69,6 +69,8 @@ abstract final class TextosPresupuesto {
   // Mensajes por campo
   static const String escribeMedida =
       'Escribe una medida válida, por ejemplo 1.20.';
+  static const String escribePulgadas =
+      'Escribe una medida válida, por ejemplo 47 1/2.';
   static const String escribeEntero = 'Escribe un número entero.';
   static const String escribeNumero = 'Escribe un número, por ejemplo 2.5.';
   static const String escribeTexto = 'Escribe un texto.';
@@ -79,12 +81,12 @@ abstract final class TextosPresupuesto {
       'Ese material no sirve para esta parte. Elige otro.';
   static String elige(String etiqueta) => 'Elige ${_minuscula(etiqueta)}';
   static String falta(String etiqueta) => 'Falta ${_minuscula(etiqueta)}';
-  static String entreMedidas(String min, String max, String unidad) =>
-      'Debe medir entre $min y $max $unidad';
-  static String almenosMedida(String min, String unidad) =>
-      'Debe medir al menos $min $unidad';
-  static String amasMedida(String max, String unidad) =>
-      'Debe medir máximo $max $unidad';
+
+  /// [max], [min] y el máximo de [entreMedidas] llevan ya su unidad.
+  static String entreMedidas(String min, String max) =>
+      'Debe medir entre $min y $max';
+  static String almenosMedida(String min) => 'Debe medir al menos $min';
+  static String amasMedida(String max) => 'Debe medir máximo $max';
   static String entreNumeros(String min, String max) =>
       'Debe ser un número entre $min y $max';
   static const String revisaFormaDeCobrar =
