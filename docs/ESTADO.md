@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-15
-**Última tarea terminada:** F4-T6 · Trabajo libre
+**Última tarea terminada:** cierre de la fase 4
 **Tarea siguiente:** F5-T1 · Plano 2D
 
 ## Avance
 
-**Fases completas: 4 de 13 · Tareas hechas: 39 de 82**
+**Fases completas: 5 de 13 · Tareas hechas: 39 de 83**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -16,8 +16,8 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
-| 4 | Pantallas: ya se puede cotizar con la app | 11 de 11 | **En curso** |
-| 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
+| 4 | Pantallas: ya se puede cotizar con la app | 11 de 11 | Terminada |
+| 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 8 | **En curso** |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
 | 8 | Comparar opciones y aprender cómo cobra Hugo | 0 de 6 | Pendiente |
@@ -28,20 +28,21 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué se puede hacer hoy
 
-- **En el teléfono:** ya se cotizan rejas y portones: se eligen medidas y materiales y el total aparece al momento. Las medidas van en pulgadas, como en la cinta (`47 1/2`); en Ajustes se puede cambiar a metros. También se ven y cambian materiales, precios, tarifas y los datos del taller.
+- **En el teléfono:** ya se cotizan rejas, portones y trabajos libres: se eligen medidas y materiales y el total aparece al momento. Las medidas van en pulgadas, como en la cinta (`47 1/2`); en Ajustes se puede cambiar a metros. También se ven y cambian materiales, precios, tarifas y los datos del taller.
 - **Por dentro:** ya mide rejas de ventana, portones abatibles y trabajos libres. De las medidas saca la lista de piezas, cuántos tramos comprar, cómo cortarlos, el peso y una frase que describe el trabajo.
 - **También por dentro:** ya calcula el precio completo con cuatro formas de cobrar de ejemplo, dice de dónde sale cada número, arma lo que ve el cliente sin mostrar la utilidad, y encuentra una tarifa a partir de trabajos ya cobrados.
 - **Y también por dentro:** guarda materiales, tarifas, clientes y trabajos; congela el precio al enviar; respalda todo en un archivo y lo recupera. Ya trae 59 materiales de ejemplo.
 - **También en el teléfono:** la lista de trabajos con su estado; a cada uno se le pone cliente, se marca como enviado, aprobado o terminado, y se le agregan opciones.
 - **Y el resultado:** el precio desglosado (al tocar un renglón dice de dónde sale), la lista de compra, la lista de cortes por tramo en pulgadas y el botón "Guardar cotización".
 - **Ajustar y respaldar:** a un presupuesto se le da descuento, IVA, otra tarifa solo para él o renglones a mano; y desde Ajustes se guarda un respaldo de todo para mandarlo a Drive o WhatsApp, y se recupera.
-- **Todavía no:** el trabajo libre y editar formas de cobrar (resto de la fase 4). Los dibujos de las piezas llegan en la fase 5.
+- **Y las formas de cobrar:** Hugo arma la suya en palabras ("5 % sobre el material comprado") o con fórmula, la prueba con trabajos de muestra, la compara con otra y la asigna a cada tipo de trabajo.
+- **Todavía no:** el dibujo del trabajo y de las piezas para armar, el PDF, mandarlo por WhatsApp y el modo cliente (fase 5).
 
 ## Qué sigue
 
 1. **F5-T1** · El dibujo del trabajo con sus medidas.
 2. **F5-T2** · Ver el dibujo mientras se cotiza.
-3. **F5-T3** · El presupuesto en PDF.
+3. **F5-T8** · El dibujo con cada pieza marcada y cuánto mide, para armar.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -65,13 +66,13 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 - **Bloqueos:** ninguno.
 - **Correcciones de Lino por atender:** ninguna. La de las pulgadas quedó atendida.
-- **Falta probar en el teléfono:** cotizar una reja y un portón escribiendo las medidas en pulgadas (que el teclado traiga `/` y `-`), cerrar la app a medias y volver a abrirla, y abrirla en modo avión.
+- **Falta probar en el teléfono:** la lista de 11 pasos "Para probar en el teléfono — fase 4" al final de `docs/PROGRESO.md` (pulgadas con el teclado real, resultado, ajustar, guardar y enviar, congelado, modo avión, trabajo libre, respaldo y formas de cobrar).
 - **Falta revisar sin teléfono:** que las frases de los 5 trabajos de ejemplo suenen como las diría Hugo (están en la entrada de F1-T10 de `docs/PROGRESO.md`), y que alguna de las cuatro formas de cobrar se parezca a la suya (tabla del cierre de la fase 2). También la lista de materiales de ejemplo (cierre de la fase 3).
 - **Casos de referencia cambiados que esperen revisión:** ninguno.
 
 ## Última verificación
 
-2026-12-15, con F4-T6: formato y análisis sin avisos, 1647 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-15, cierre de la fase 4: formato y análisis sin avisos, 1650 pruebas en verde, los 9 casos de referencia coinciden y la app compila.
 
 ---
 

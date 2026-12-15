@@ -42,6 +42,14 @@ Cotas, fuera del dibujo, con líneas de referencia y flechas o marcas:
 
 Pruebas: para la reja dorada, 13 formas (17 piezas menos 4 anclas sin posición), la caja contiene todas las formas, y existen las cotas `1.20 m` y `1.00 m`. Para el portón dorado, 30 barras, 2 láminas y la cota del zoclo.
 
+### 2.1 Plano de armado
+
+Para el taller, no para el cliente: el mismo plano con cada pieza marcada para saber qué cortar y dónde va (D-041).
+
+- `OpcionesPlano.armado`: cada forma lleva una marca (`A`, `B`, `C`…) dentro o junto a la pieza. Piezas iguales (mismo material, largo y corte) comparten marca; las marcas siguen el orden del despiece.
+- Junto al dibujo, la lista de marcas: marca, nombre de la pieza (`Barrote`, `Marco horizontal`), material, cantidad, largo en la unidad elegida en Ajustes (`37 3/8"`) y corte (`recto`, `45°`). Las piezas sin posición (anclas, herrajes) van en la lista sin marca en el dibujo.
+- Sale en la pestaña "Armado" del resultado y en la página interna del PDF, junto a la lista de cortes. Nunca en modo cliente.
+
 ## 3. Escena 3D
 
 Un JSON que entienden por igual el visor del teléfono y el servidor de render.

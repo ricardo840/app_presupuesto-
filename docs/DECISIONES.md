@@ -125,3 +125,6 @@ Lino lo pidió al probar la app: "te faltan pulgadas, es lo principal". La unida
 
 **D-040 · 2026-12-15 · Compartir y elegir archivos con `share_plus` y `file_picker`.**
 Para el respaldo desde Ajustes (F4-T11): `share_plus` 13.3.1 (BSD-3) manda el .zip a Drive, WhatsApp o correo con la hoja del sistema; `file_picker` 13.6.3 (MIT) abre el selector del sistema para elegir el respaldo, sin pedir permisos. Las dos tienen mantenimiento activo, piden Android 5 (minSdk 21) y no requieren cambios en `android/`. Cada una vive detrás de su interfaz (`Compartidor`, `SelectorDeArchivos`, en `lib/app/capacidades/`) con un doble para pruebas; fuera de Android e iOS el botón se desactiva con aviso.
+
+**D-041 · 2026-12-15 · Plano de armado con cada pieza marcada.**
+Lino preguntó por "los dibujos de las piezas para armar el proyecto". El plano de §2 solo acota lo general (ancho, alto, hojas, zoclo), así que se agregó F5-T8: el mismo plano con una marca por pieza y la lista de marcas con cantidad, largo y corte, para el taller. Va después de F5-T2 porque usa el mismo plano.

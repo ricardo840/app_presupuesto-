@@ -210,6 +210,10 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
 - [ ] **F5-T2 · Plano en el formulario y en el resultado** · I
   *Hecho cuando:* el plano se redibuja al cambiar una medida; admite zoom y desplazamiento.
 
+- [ ] **F5-T8 · Plano de armado** · I
+  Lo pidió Lino: el dibujo de las piezas para armar el trabajo. `docs/VISUAL.md` §2.1. Pestaña "Armado" en el resultado y página interna del PDF.
+  *Hecho cuando:* en la reja y el portón dorados cada pieza con posición lleva su marca, piezas iguales comparten marca, y la lista de marcas coincide con el despiece (cantidad, largo en la unidad elegida y corte).
+
 - [ ] **F5-T3 · PDF** · I +R
   `construirPdf` con fuente incluida, tres presentaciones y página interna.
   *Hecho cuando:* pasan las pruebas de §5.

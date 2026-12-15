@@ -425,3 +425,38 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1647 pruebas en verde y oráculo `ok`. Capturando desde la interfaz el barandal dorado el total es $9,750.00, igual que el dorado; guardar 798.4 mm como 798 no lo cambia.
 - Decisiones: un renglón a medias se marca junto a su campo y deja el presupuesto sin total; un texto vacío se manda vacío para que el motor lo marque y no use el valor por defecto sin que se vea.
 - Sigue: cierre de la fase 4.
+
+## 2026-12-15 · Cierre de fase 4
+
+- Hecho: la app base completa. Desde el teléfono se cotiza una reja, un portón o un trabajo libre con el total en vivo, las medidas en pulgadas y el borrador guardado solo; el resultado muestra el precio desglosado (cada renglón dice de dónde sale), la lista de compra y la de cortes, y se puede ajustar (descuento, IVA, tarifa solo para ese trabajo, renglones a mano). Los trabajos se guardan con cliente y se llevan por sus estados, con opciones. En Catálogo se cambian materiales y precios; en Cobro, tarifas, datos del trabajo y formas de cobrar (modo simple y avanzado, vista previa, comparar); en Ajustes, el taller, las condiciones, las medidas y el respaldo a un archivo.
+- Verificación: `verify` completo en una copia limpia de `fase-4`: formato sin cambios, `flutter analyze` limpio, 1650 pruebas en verde y oráculo `ok` en los 9 dorados. `flutter build apk --debug` compila.
+- Requisitos de `docs/ESPECIFICACION.md` §5 que toca la fase 4:
+  - R-01 (plantilla, formulario generado, cálculo en vivo): `lib/ui/presupuesto/formulario_generado.dart` y `controlador_edicion.dart`; `test/ui/presupuesto/pantalla_formulario_test.dart` y `controlador_edicion_test.dart`.
+  - R-02 (trabajo libre): `lib/ui/presupuesto/campo_lista.dart`; `test/ui/presupuesto/trabajo_libre_test.dart` (barandal dorado, $9,750.00).
+  - R-03 (catálogo con fecha e historial): `lib/ui/catalogo/`; `test/ui/catalogo/detalle_catalogo_test.dart` y `pantalla_catalogo_test.dart`.
+  - R-04 (tarifas y campos propios): `lib/ui/cobro/pantalla_tarifa.dart` y `pantalla_dato.dart`; `test/ui/cobro/pantallas_cobro_test.dart`.
+  - R-05 (formas de cobrar con editor simple y avanzado, validación y vista previa): `lib/ui/cobro/pantalla_forma.dart`, `pantalla_renglon.dart` y `vista_previa_cobro.dart`; `test/ui/cobro/formas_cobro_test.dart`.
+  - R-06 (origen de cada número): `lib/ui/presupuesto/vistas_resultado.dart` y `formula_legible.dart`; `test/ui/presupuesto/pantalla_resultado_test.dart` y `formula_legible_test.dart`.
+  - R-07 (ajustes por presupuesto): `lib/ui/presupuesto/pantalla_ajustar.dart`; `test/ui/presupuesto/pantalla_ajustar_test.dart` (dos casos del portón dorado).
+  - R-08 (proyectos, estados y vistas): `lib/ui/proyectos/`; `test/ui/proyectos/detalle_proyecto_test.dart` y `pantalla_proyectos_test.dart`.
+  - R-16 (lista de compra y de cortes): pestañas Materiales y Cortes de `vistas_resultado.dart`; `pantalla_resultado_test.dart` (portón dorado).
+  - R-24 (respaldo, la parte de pantallas): `lib/ui/ajustes/pantalla_respaldo.dart`; `test/ui/ajustes/respaldo_test.dart`.
+  - R-27 (datos del negocio y condiciones): se capturan y guardan (`lib/ui/ajustes/pantalla_taller.dart` y `pantalla_condiciones.dart`; `test/ui/ajustes/ajustes_test.dart`); salen en el PDF en la fase 5.
+  - R-25 (sin conexión): nada de la fase usa la red.
+  - Faltaba algo que Lino pidió: el dibujo de las piezas para armar. Quedó como F5-T8 (D-041).
+- Decisiones: D-039 (pulgadas por defecto, corrección de Lino), D-040 (`share_plus` y `file_picker`) y D-041 (plano de armado). Las reglas de cada pantalla que no estaban escritas quedaron en las entradas de cada tarea.
+- Pendiente: nada de la fase 4. La fase 5 sigue sin esperar la revisión, como pidió Lino (D-035).
+
+### Para probar en el teléfono — fase 4
+
+1. Toca "Nuevo presupuesto" → "Reja de ventana" y escribe el ancho `47 1/2` y el alto `39 3/8`. → El teclado trae la diagonal `/` (si no, prueba `47-1/2` o `47.5`); el total aparece y cambia al momento; abajo dice "Borrador guardado".
+2. Cambia una medida a algo imposible, como `2`. → Debajo del campo dice entre qué medidas debe estar, en pulgadas, y el total desaparece hasta corregirla.
+3. Toca "Ver resultado", luego un renglón como "Mano de obra". → Se ve de dónde sale ("3.294 × $150.00 × 1 = $494.10"). En "Cortes", cada tramo dice qué piezas cortar en pulgadas y cuánto sobra.
+4. Toca "Ajustar", pon 5 % de descuento y activa el IVA. → El total cambia al momento; al volver, el desglose lo muestra.
+5. Toca "Guardar cotización". → Te lleva al trabajo en Proyectos. Ahí ponle un cliente nuevo y toca "Marcar como enviado". → Pide confirmar y queda "Enviado".
+6. En Catálogo sube el precio del ángulo que usaste y vuelve al trabajo enviado. → Su total no cambia: quedó congelado al enviarlo.
+7. Cierra la app a la mitad de un presupuesto (quítala de las recientes) y vuelve a abrirla. → El borrador sigue en Inicio con lo que escribiste.
+8. Pon el teléfono en modo avión y cotiza un portón. → Todo funciona igual.
+9. "Nuevo presupuesto" → "Trabajo libre": agrega dos piezas con su material, largo y cantidad (toca el número para escribirlo). → Sale el total y la lista de cortes.
+10. Ajustes → Respaldo → "Guardar un respaldo". → Se abre la hoja para mandarlo a Drive o WhatsApp. Guárdalo, y después prueba "Recuperar un respaldo" con ese archivo. → Pide confirmar y todo queda igual.
+11. En Cobro abre "Despiece detallado" y cambia la tarifa de la mano de obra en un renglón. → La vista previa muestra el total nuevo antes de guardar.
