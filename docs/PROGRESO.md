@@ -381,3 +381,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-039. Un título que quedó en metros no cuenta como escrito a mano si después se cambia la unidad.
 - Sin verificar en dispositivo: que el teclado del teléfono traiga la diagonal y el guion (se pidió el teclado de fechas).
 - Sigue: F4-T9.
+
+## 2026-12-15 · F4-T9 · Proyectos
+
+- Hecho: `lib/ui/proyectos/`: lista con las vistas Pendientes, Opciones y Anteriores, búsqueda sin acentos y el estado de cada trabajo; detalle con el estado y sus pasos (enviar, aprobó el cliente, rechazado, empezar, terminado, volver a enviar), las opciones con su total, el cliente (elegir, crear o quitar) y los datos del trabajo, que se guardan solos como en Ajustes. Duplicar, agregar, borrar y elegir opción; usar como base y guardar como modelo. Lo programó el implementador; lo leyó el revisor y el director revisó las pantallas en imagen.
+- Verificación: en una copia limpia del commit, formato sin cambios, `flutter analyze` limpio, `flutter test` 1532 pruebas en verde y oráculo `ok`. Un trabajo recorre todos los estados desde la interfaz; al enviarlo queda congelado aunque suba un precio del catálogo, y la copia en borrador sí cambia.
+- Decisiones: solo se ofrecen los botones que sí se pueden usar (una opción enviada solo se duplica; un trabajo cerrado no se edita). Aprobar con varias opciones pregunta cuál; si falla, la elegida queda como estaba. "Terminado" pide confirmación. El detalle empieza por el estado y las opciones. El guardado sin botón pasó a `lib/ui/componentes/guardado.dart` para que lo usen todas las secciones.
+- Sigue: F4-T5.

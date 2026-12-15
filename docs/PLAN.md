@@ -187,7 +187,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   §4.7.
   *Hecho cuando:* se reproduce `despiece_ajustes_manuales` y `despiece_iva_descuento` del portón dorado desde la interfaz.
 
-- [ ] **F4-T9 · Proyectos** · I +R
+- [x] **F4-T9 · Proyectos** · I +R
   Guardar con cliente, las vistas Pendientes, Opciones y Anteriores, cambios de estado, duplicar y usar como base.
   *Hecho cuando:* un trabajo recorre todos los estados desde la interfaz; al enviarlo queda congelado aunque cambie un precio.
 
