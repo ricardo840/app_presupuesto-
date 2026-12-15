@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-15
-**Última tarea terminada:** F4-T11 · Respaldo desde Ajustes
-**Tarea siguiente:** F4-T6 · Trabajo libre
+**Última tarea terminada:** F4-T6 · Trabajo libre
+**Tarea siguiente:** F5-T1 · Plano 2D
 
 ## Avance
 
-**Fases completas: 4 de 13 · Tareas hechas: 37 de 82**
+**Fases completas: 4 de 13 · Tareas hechas: 39 de 82**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -16,7 +16,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 1 | El cerebro que mide: piezas, cortes y kilos | 10 de 10 | Terminada |
 | 2 | El cerebro que cobra: formas de cobrar y precio | 8 de 8 | Terminada |
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
-| 4 | Pantallas: ya se puede cotizar con la app | 9 de 11 | **En curso** |
+| 4 | Pantallas: ya se puede cotizar con la app | 11 de 11 | **En curso** |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 0 de 7 | Pendiente |
 | 6 | Ver el trabajo en 3D | 0 de 4 | Pendiente |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
@@ -39,9 +39,9 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué sigue
 
-1. **F4-T6** · Cotizar lo que no cabe en una plantilla.
-2. **F4-T7** · Que Hugo arme su manera de cobrar.
-3. **F5-T1** · El dibujo del trabajo con sus medidas.
+1. **F5-T1** · El dibujo del trabajo con sus medidas.
+2. **F5-T2** · Ver el dibujo mientras se cotiza.
+3. **F5-T3** · El presupuesto en PDF.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -71,7 +71,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-15, con F4-T11: formato y análisis sin avisos, 1591 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-15, con F4-T6: formato y análisis sin avisos, 1647 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 

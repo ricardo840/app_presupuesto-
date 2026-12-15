@@ -175,11 +175,11 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Total, forma de cobrar, desglose con rastro, advertencias, y las pestañas Materiales y Cortes (R-16).
   *Hecho cuando:* al tocar una línea se ve su fórmula con valores; Materiales y Cortes coinciden con el dorado del portón.
 
-- [ ] **F4-T6 · Trabajo libre** · I
+- [x] **F4-T6 · Trabajo libre** · I
   §4.4.
   *Hecho cuando:* capturando el barandal dorado se obtiene su total.
 
-- [ ] **F4-T7 · Formas de cobrar** · D→I +R
+- [x] **F4-T7 · Formas de cobrar** · D→I +R
   Lista, asignación por tipo de trabajo, editor simple y avanzado con validación en vivo, vista previa y comparación.
   *Hecho cuando:* el editor simple produce fórmulas válidas para cada base; el avanzado muestra en español cada error de `docs/MOTOR_RECETAS.md` §2.5; guardar crea una versión; la vista previa coincide con el motor.
 

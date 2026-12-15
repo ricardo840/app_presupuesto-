@@ -411,3 +411,17 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-040 (`share_plus` y `file_picker`, detrás de `Compartidor` y `SelectorDeArchivos`). Al recuperar, las pantallas se refrescan solas porque la base avisa de cada tabla.
 - Sin verificar en dispositivo: la hoja de compartir y el selector de archivos reales.
 - Sigue: F4-T6.
+
+## 2026-12-15 · F4-T7 · Formas de cobrar
+
+- Hecho: en Cobro, las formas de cobrar se ven, se editan y se crean (en blanco o copiando otra). Cada renglón se arma en modo simple, con palabras ("5 % sobre el material comprado"), o en modo avanzado con su fórmula y la lista de nombres que se pueden usar; un error dice en qué punto está. Vista previa con trabajos de muestra (los tipos de trabajo y los últimos guardados), comparación de dos formas por grupo, asignación de una forma a cada tipo de trabajo, archivar y desarchivar. Guardar crea una versión nueva. Lo programó el implementador; lo leyó el revisor y se corrigió lo que encontró.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1647 pruebas en verde (junto con F4-T6) y oráculo `ok`. Las 15 bases del modo simple se capturan desde la interfaz y evalúan sin errores; la vista previa da el mismo total que `calcularPresupuesto`; guardar una forma no cambia el total congelado de un presupuesto ya enviado.
+- Decisiones: la comparación toma los totales por grupo del motor y solo resta dos enteros. Las muestras usan los valores por defecto del formulario, los materiales que siguen activos y los ajustes de cada trabajo. Quitar un renglón no pide confirmación: es borrador y se descarta saliendo sin guardar.
+- Sigue: F4-T6.
+
+## 2026-12-15 · F4-T6 · Trabajo libre
+
+- Hecho: la tarjeta "Trabajo libre" ya abre. Su formulario se genera del esquema, como los demás, y ahora sabe capturar listas: piezas (grupo, material, largo, cantidad, corte), láminas y herrajes, cada una con agregar, duplicar y quitar (con confirmación si ya tiene datos). Las cantidades se cambian con − y + o tocando el número para escribirlo. Lo programó el implementador; el director agregó lo de escribir las cantidades.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1647 pruebas en verde y oráculo `ok`. Capturando desde la interfaz el barandal dorado el total es $9,750.00, igual que el dorado; guardar 798.4 mm como 798 no lo cambia.
+- Decisiones: un renglón a medias se marca junto a su campo y deja el presupuesto sin total; un texto vacío se manda vacío para que el motor lo marque y no use el valor por defecto sin que se vea.
+- Sigue: cierre de la fase 4.
