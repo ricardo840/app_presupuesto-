@@ -482,3 +482,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: el modelo sale del resultado que ya calcula el controlador, sin volver a medir. Las cotas van a 15 px y no crecen con la letra del sistema, para que el dibujo siga cabiendo. El resultado abre en Desglose; la pestaña Plano está a un toque.
 - Sin verificar en dispositivo: el pellizco real y el desplazamiento de la lista mientras se toca el dibujo.
 - Sigue: F5-T8.
+
+## 2026-12-15 · F5-T8 · Plano de armado
+
+- Hecho: lo pidió Lino ("los dibujos de las piezas para armar el proyecto"). En el resultado, la pestaña **Armado**: el mismo dibujo con una letra por tipo de pieza (A, B, C…), puesta una sola vez arriba del dibujo con una línea guía hasta su pieza; las láminas llevan su letra dentro. Debajo, "Piezas por marca": qué es (marco, barrote, travesaño, bastidor, zoclo), material, cuántas piezas, largo en la unidad elegida y corte (recto o 45°); anclas y herrajes van en la lista sin letra en el dibujo. Lo programó el implementador; el director revisó el dibujo en imagen dos veces.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1741 pruebas en verde y oráculo `ok`. En la reja y el portón dorados la lista coincide con el despiece (cantidad, largo y corte) y la suma da las piezas del modelo; cada letra sale una vez; ninguna marca se cruza con otra ni con una cota, y las guías no se cruzan.
+- Decisiones: en la primera foto había un círculo en cada barrote y letras lejos de su pieza; se cambió al estilo de un plano de taller (una marca por letra, afuera, con guía). Piezas iguales son las del mismo material, largo y corte. El PDF podrá usar las mismas marcas.
+- Sigue: F5-T3.
