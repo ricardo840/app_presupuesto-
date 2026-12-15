@@ -396,3 +396,18 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: los valores de una fórmula se muestran con tres decimales para que la cuenta se pueda comprobar. La unidad de una línea de apoyo (horas, min, kg) se deduce de su nombre por palabras completas, porque la receta no la trae. Los kilos que se compran por kilo se calculan en la lógica del resultado a partir de los tramos u hojas del motor.
 - Sin verificar en dispositivo: las hojas de cambiar forma y de origen, y el paso a Proyectos al guardar.
 - Sigue: F4-T6.
+
+## 2026-12-15 · F4-T8 · Ajustes del presupuesto
+
+- Hecho: botón "Ajustar" en el resultado, que abre "Ajustar este presupuesto": descuento e IVA arriba; cambiar una tarifa solo para este trabajo (con su valor normal y "Volver al valor normal"); fijar un renglón a mano; agregar un renglón extra. El total cambia en vivo y los ajustes se guardan solos. La forma de cobrar no se toca. Lo programó el implementador, en paralelo con F4-T6, F4-T7 y F4-T11.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1591 pruebas en verde (junto con F4-T11) y oráculo `ok`. Desde la interfaz se reproducen `despiece_iva_descuento` y `despiece_ajustes_manuales` del portón dorado: total y renglones iguales al dorado.
+- Decisiones: el descuento se escribe en % y viaja como fracción; fuera de 0 a 100 no se aplica. Quitar un ajuste no pide confirmación: deshacerlo es volver a escribir el valor. En un presupuesto enviado o un trabajo cerrado no aparece "Ajustar".
+- Sigue: F4-T11.
+
+## 2026-12-15 · F4-T11 · Respaldo desde Ajustes
+
+- Hecho: Ajustes → Respaldo. "Guardar un respaldo" crea el archivo con todo (trabajos, materiales, tarifas, formas de cobrar y fotos) y abre la hoja del teléfono para mandarlo a Drive, WhatsApp o correo; dice cuándo fue el último. "Recuperar un respaldo" elige el archivo, revisa que sea un respaldo, dice qué trae y pide confirmar que reemplaza todo; antes guarda solo un respaldo de lo que había. Lo programó el implementador en una copia aparte, porque agrega dependencias.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1591 pruebas en verde y oráculo `ok`. Prueba del flujo con dobles: guardar entrega el archivo al compartidor; cancelar no toca nada; confirmar cambia los datos; un archivo que no es respaldo se avisa y no toca nada; sin la capacidad, el botón se desactiva con aviso.
+- Decisiones: D-040 (`share_plus` y `file_picker`, detrás de `Compartidor` y `SelectorDeArchivos`). Al recuperar, las pantallas se refrescan solas porque la base avisa de cada tabla.
+- Sin verificar en dispositivo: la hoja de compartir y el selector de archivos reales.
+- Sigue: F4-T6.

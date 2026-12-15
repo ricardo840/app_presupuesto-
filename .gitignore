@@ -61,3 +61,7 @@ fotos_clientes/
 # Claude Code: ajustes y notas personales
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Copias de trabajo de los agentes y opciones locales de DevTools
+.claude/worktrees/
+devtools_options.yaml

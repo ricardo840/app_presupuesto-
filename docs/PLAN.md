@@ -183,7 +183,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Lista, asignación por tipo de trabajo, editor simple y avanzado con validación en vivo, vista previa y comparación.
   *Hecho cuando:* el editor simple produce fórmulas válidas para cada base; el avanzado muestra en español cada error de `docs/MOTOR_RECETAS.md` §2.5; guardar crea una versión; la vista previa coincide con el motor.
 
-- [ ] **F4-T8 · Ajustes del presupuesto** · I
+- [x] **F4-T8 · Ajustes del presupuesto** · I
   §4.7.
   *Hecho cuando:* se reproduce `despiece_ajustes_manuales` y `despiece_iva_descuento` del portón dorado desde la interfaz.
 
@@ -195,7 +195,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Datos del negocio, condiciones por defecto, unidades y tema.
   *Hecho cuando:* se guardan y se leen tras reabrir.
 
-- [ ] **F4-T11 · Respaldo desde Ajustes** · I
+- [x] **F4-T11 · Respaldo desde Ajustes** · I
   Exportar e importar con confirmación.
   *Hecho cuando:* prueba de widget del flujo con dobles de archivos.
 
