@@ -1,24 +1,46 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../app/proveedores.dart';
+import '../../datos/modelos/configuracion.dart';
+import '../../motor/error_motor.dart';
+import '../../motor/plantillas/descripcion.dart';
+import '../../motor/recetas/receta.dart';
 import '../componentes/componentes.dart';
 import '../estilo.dart';
+import '../proyectos/logica_proyectos.dart';
+import '../proyectos/rutas_proyectos.dart';
 import '../formato.dart';
 import '../textos.dart';
 import 'estado_edicion.dart';
+import 'logica_formulario.dart';
+import 'logica_resultado.dart';
 import 'proveedores_presupuesto.dart';
+import 'proveedores_resultado.dart';
+import 'rutas_presupuesto.dart';
 import 'textos_presupuesto.dart';
+import 'vistas_resultado.dart';
 
-/// Resultado mínimo: el total y los renglones que ve el cliente.
-// TODO(F4-T5): pantalla de resultado completa (desglose, plano, cortes).
-class PantallaResultado extends ConsumerWidget {
+/// Resultado del presupuesto: total, forma de cobrar y, en pestañas, el
+/// desglose con su origen, la lista de compra y los cortes. Usa el mismo
+/// controlador que el formulario, así que ambos muestran lo mismo.
+class PantallaResultado extends ConsumerStatefulWidget {
   const PantallaResultado({super.key, required this.args});
 
   final ArgsEdicion args;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final e = ref.watch(controladorEdicionProvider(args));
+  ConsumerState<PantallaResultado> createState() => _EstadoResultado();
+}
+
+class _EstadoResultado extends ConsumerState<PantallaResultado> {
+  int _pestana = 0;
+  bool _ocupado = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = ref.watch(controladorEdicionProvider(widget.args));
     if (e.errorCarga != null) {
       return PantallaInterna(
         titulo: TextosPresupuesto.tituloResultado,
@@ -31,44 +53,295 @@ class PantallaResultado extends ConsumerWidget {
         hijos: [VistaCargando()],
       );
     }
+    final titulo = e.titulo.trim().isEmpty
+        ? e.nombrePlantilla
+        : e.titulo.trim();
     final total = e.totalCentavos;
-    final items = e.presupuesto?.presentacion?.items ?? const [];
     return PantallaInterna(
-      titulo: e.titulo.trim().isEmpty ? e.nombrePlantilla : e.titulo.trim(),
-      hijos: [
-        if (total == null)
+      titulo: titulo,
+      hijos: [total == null ? _sinTotal(e) : _conTotal(e, total)],
+    );
+  }
+
+  // ------------------------------------------------------------ sin total
+
+  Widget _sinTotal(EstadoEdicion e) {
+    final registro = ref.watch(registroPlantillasProvider);
+    final unidad = ref.watch(unidadMedidaProvider).value ?? unidadPorDefecto;
+    final errores = resumirErrores(
+      esquema: registro.porId(e.plantilla).esquema,
+      problemas: e.problemas,
+      vacios: e.vacios,
+      datosVacios: e.datosVacios,
+      unidadPreferida: unidad,
+    );
+    final mensajes = [...errores.porCampo.values, ...errores.generales];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(TextosPresupuesto.faltaParaTotal, style: Estilo.negrita(context)),
+        const SizedBox(height: Espacio.m),
+        if (mensajes.isEmpty)
           const AvisoLinea(
             texto: TextosPresupuesto.resultadoSinTotal,
             esError: true,
-          )
-        else
-          Tarjeta(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  TextosPresupuesto.resultadoTotal,
-                  style: Estilo.chica(context),
-                ),
-                FittedBox(
+          ),
+        for (final m in mensajes) ...[
+          AvisoLinea(texto: m, esError: true),
+          const SizedBox(height: Espacio.s),
+        ],
+        const SizedBox(height: Espacio.l),
+        BotonPrincipal(
+          texto: TextosPresupuesto.volverMedidas,
+          alTocar: () => Navigator.of(context).maybePop(),
+        ),
+      ],
+    );
+  }
+
+  // ------------------------------------------------------------ con total
+
+  Widget _conTotal(EstadoEdicion e, int total) {
+    final presupuesto = e.presupuesto!;
+    final entrada = presupuesto.entrada!;
+    final resultado = presupuesto.resultado;
+    final ev = resultado.evaluacion!;
+    final registro = ref.watch(registroPlantillasProvider);
+    final unidad = ref.watch(unidadMedidaProvider).value ?? unidadPorDefecto;
+    final tarifas = ref.watch(tarifasDelResultadoProvider).value ?? const [];
+    final campos =
+        ref.watch(camposDelTrabajoProvider).value ?? const <CampoTrabajo>[];
+    final formas =
+        ref.watch(formasDeCobrarDisponiblesProvider).value ??
+        const <RecetaGuardada>[];
+    final plantilla = registro.porId(e.plantilla);
+    final nombres = NombresDeCalculo(
+      tarifas: tarifas,
+      campos: campos,
+      receta: entrada.receta,
+      catalogo: entrada.catalogo,
+      plantillas: {for (final p in registro.todas) p.id: p.nombre},
+    );
+    final errores = resumirErrores(
+      esquema: plantilla.esquema,
+      problemas: e.problemas,
+      vacios: e.vacios,
+      datosVacios: e.datosVacios,
+      unidadPreferida: unidad,
+    );
+
+    String? descripcion;
+    final modelo = resultado.modelo;
+    if (modelo != null) {
+      try {
+        descripcion = describirTrabajo(
+          modelo,
+          completar(plantilla.esquema, entrada.parametros),
+          entrada.catalogo,
+          datosTrabajo: entrada.datosTrabajo,
+          escribirMedidas: (a, b) => anchoPorAlto(a, b, unidad: unidad),
+        );
+      } on ErrorMotor {
+        descripcion = null;
+      }
+    }
+
+    final medicion = resultado.medicion;
+    final Widget cuerpo = switch (_pestana) {
+      1 =>
+        medicion == null
+            ? const SizedBox.shrink()
+            : VistaMateriales(
+                lista: armarListaDeCompra(medicion, entrada.catalogo),
+              ),
+      2 =>
+        medicion == null
+            ? const SizedBox.shrink()
+            : VistaCortes(
+                perfiles: armarCortes(medicion, entrada.catalogo, unidad),
+              ),
+      _ => VistaDesglose(
+        desglose: armarDesglose(ev),
+        alTocarLinea: (l) => mostrarOrigen(context, origenDeLinea(l, nombres)),
+        alTocarSubtotal: (f) =>
+            mostrarOrigen(context, origenDeSubtotal(f, nombres)),
+      ),
+    };
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Tarjeta(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                TextosPresupuesto.resultadoTotal,
+                style: Estilo.chica(context),
+              ),
+              Semantics(
+                label: '${TextosPresupuesto.resultadoTotal}: ${dinero(total)}',
+                excludeSemantics: true,
+                child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(dinero(total), style: Estilo.numero(context)),
                 ),
+              ),
+              if (descripcion != null) ...[
+                const SizedBox(height: Espacio.s),
+                Text(descripcion, style: Estilo.suave(context)),
               ],
-            ),
+            ],
           ),
-        if (total != null)
-          items.isEmpty
-              ? Text(
-                  TextosPresupuesto.resultadoSinLineas,
-                  style: Estilo.suave(context),
-                )
-              : Seccion(
-                  filas: [
-                    for (final i in items)
-                      FilaLista(titulo: i.nombre, valor: dinero(i.centavos)),
-                  ],
+        ),
+        const SizedBox(height: Espacio.m),
+        _FormaDeCobrar(
+          nombre: entrada.receta.nombre,
+          alCambiar: e.soloLectura || formas.length < 2
+              ? null
+              : () => _cambiarForma(
+                  e.recetaClave,
+                  [for (final f in formas) f.receta],
+                  totalesPorForma(entrada, [for (final f in formas) f.receta]),
                 ),
+        ),
+        for (final a in errores.avisos) ...[
+          const SizedBox(height: Espacio.m),
+          AvisoLinea(texto: a),
+        ],
+        const SizedBox(height: Espacio.l),
+        SelectorPestanas(
+          etiquetas: const [
+            TextosPresupuesto.pestanaDesglose,
+            TextosPresupuesto.pestanaMateriales,
+            TextosPresupuesto.pestanaCortes,
+          ],
+          elegida: _pestana,
+          alElegir: (i) => setState(() => _pestana = i),
+        ),
+        const SizedBox(height: Espacio.l),
+        cuerpo,
+        const SizedBox(height: Espacio.xl),
+        BotonPrincipal(
+          texto: e.soloLectura
+              ? TextosPresupuesto.verElTrabajo
+              : TextosPresupuesto.guardarCotizacion,
+          ocupado: _ocupado,
+          alTocar: () => _guardar(e),
+        ),
+        if (_sePuedeAgregar(e)) ...[
+          const SizedBox(height: Espacio.s),
+          BotonSecundario(
+            texto: TextosPresupuesto.agregarOtraOpcion,
+            alTocar: _ocupado ? null : () => _agregarOpcion(e),
+          ),
+        ],
+      ],
+    );
+  }
+
+  bool _sePuedeAgregar(EstadoEdicion e) {
+    final id = e.proyectoId;
+    if (id == null) return false;
+    final proyecto = ref.watch(proyectoDelResultadoProvider(id)).value;
+    return proyecto != null && puedeAgregarOpcion(proyecto.estado);
+  }
+
+  /// Escribe lo pendiente y lleva al trabajo; si no se pudo guardar, avisa y
+  /// se queda aquí.
+  Future<void> _guardar(EstadoEdicion e) async {
+    if (_ocupado) return;
+    final ctrl = ref.read(controladorEdicionProvider(widget.args).notifier);
+    if (e.soloLectura && e.proyectoId != null) {
+      context.go(RutasProyectos.detalle(e.proyectoId!));
+      return;
+    }
+    setState(() => _ocupado = true);
+    final r = await ctrl.asegurarGuardado();
+    if (!mounted) return;
+    final fallo =
+        r == null ||
+        ref.read(controladorEdicionProvider(widget.args)).guardado ==
+            EstadoGuardado.error;
+    setState(() => _ocupado = false);
+    if (fallo) {
+      await avisar(context, TextosPresupuesto.noSeGuardo);
+      return;
+    }
+    context.go(RutasProyectos.detalle(r.proyecto));
+  }
+
+  Future<void> _agregarOpcion(EstadoEdicion e) async {
+    final proyecto = e.proyectoId;
+    final opcion = e.opcionId;
+    if (proyecto == null || opcion == null) return;
+    setState(() => _ocupado = true);
+    try {
+      final ctrl = ref.read(controladorEdicionProvider(widget.args).notifier);
+      await ctrl.forzarGuardado();
+      final nueva = await ref.read(presupuestosProvider).duplicarOpcion(opcion);
+      if (!mounted) return;
+      setState(() => _ocupado = false);
+      context.pushReplacement(RutasPresupuesto.opcion(proyecto, nueva));
+    } on Object {
+      if (!mounted) return;
+      setState(() => _ocupado = false);
+      await avisar(context, TextosPresupuesto.duplicarFallo);
+    }
+  }
+
+  Future<void> _cambiarForma(
+    String actual,
+    List<Receta> formas,
+    Map<String, int?> totales,
+  ) async {
+    final ctrl = ref.read(controladorEdicionProvider(widget.args).notifier);
+    final elegida = await showCupertinoModalPopup<String>(
+      context: context,
+      builder: (c) => CupertinoActionSheet(
+        title: const Text(TextosPresupuesto.cambiarFormaTitulo),
+        actions: [
+          for (final f in formas)
+            CupertinoActionSheetAction(
+              isDefaultAction: f.clave == actual,
+              onPressed: () => Navigator.of(c).pop(f.clave),
+              child: Text(
+                '${f.nombre} · ${totales[f.clave] == null ? TextosPresupuesto.formaSinTotal : dinero(totales[f.clave]!)}',
+              ),
+            ),
+        ],
+        cancelButton: CupertinoActionSheetAction(
+          onPressed: () => Navigator.of(c).pop(),
+          child: const Text(Textos.cancelar),
+        ),
+      ),
+    );
+    if (elegida != null && elegida != actual) ctrl.cambiarReceta(elegida);
+  }
+}
+
+class _FormaDeCobrar extends StatelessWidget {
+  const _FormaDeCobrar({required this.nombre, required this.alCambiar});
+
+  final String nombre;
+  final VoidCallback? alCambiar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: Espacio.m,
+      children: [
+        Text(
+          '${TextosPresupuesto.formaDeCobrar}: $nombre',
+          style: Estilo.base(context),
+        ),
+        if (alCambiar != null)
+          BotonSecundario(
+            texto: TextosPresupuesto.cambiar,
+            alTocar: alCambiar,
+            anchoCompleto: false,
+          ),
       ],
     );
   }

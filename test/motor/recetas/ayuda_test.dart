@@ -147,6 +147,26 @@ void main() {
       expect(usado, contains('lleva el trabajo'));
     });
 
+    test(
+      'cada nombre trae una etiqueta corta, en minúsculas y sin repetir',
+      () {
+        final vistas = <String>{};
+        for (final a in ayudaNombres) {
+          final e = a.etiqueta;
+          expect(e, isNotEmpty, reason: a.nombre);
+          expect(e, e.toLowerCase(), reason: '${a.nombre}: minúsculas');
+          expect(e.contains('_'), isFalse, reason: '${a.nombre}: sin claves');
+          expect(e.length, lessThanOrEqualTo(40), reason: a.nombre);
+          expect(vistas.add(e), isTrue, reason: 'repetida: $e');
+        }
+        expect(ayudaDe('kg_acero')!.etiqueta, 'kilos de acero');
+        expect(ayudaDe('costo_material_compra')!.etiqueta, 'material comprado');
+        expect(ayudaDe('costo_directo')!.etiqueta, 'costo directo');
+        expect(ayudaDe('suma')!.etiqueta, 'suma');
+        expect(ayudaDe('si')!.toJson()['etiqueta'], 'si');
+      },
+    );
+
     test('toJson deja uso solo en funciones', () {
       expect(ayudaDe('si')!.toJson()['uso'], 'si(condición, a, b)');
       expect(ayudaDe('kg_acero')!.toJson().containsKey('uso'), isFalse);

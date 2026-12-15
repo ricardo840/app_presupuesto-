@@ -7,6 +7,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import '../componentes/componentes.dart';
 import '../estilo.dart';
 import '../formato.dart';
+import 'estado_edicion.dart';
 import 'logica_formulario.dart';
 import 'textos_presupuesto.dart';
 
@@ -20,6 +21,7 @@ class PieTotal extends StatelessWidget {
     this.aviso,
     this.ocupado = false,
     this.teclado = false,
+    this.guardado = EstadoGuardado.sinCambios,
   });
 
   /// `null` si hay errores o falta algún dato.
@@ -34,6 +36,16 @@ class PieTotal extends StatelessWidget {
 
   /// El teclado ocupa media pantalla: el pie se encoge.
   final bool teclado;
+
+  /// Cómo va el guardado automático; se dice discretamente sobre el total.
+  final EstadoGuardado guardado;
+
+  String? get _textoGuardado => switch (guardado) {
+    EstadoGuardado.pendiente ||
+    EstadoGuardado.guardando => TextosPresupuesto.guardando,
+    EstadoGuardado.guardado => TextosPresupuesto.guardado,
+    _ => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +116,11 @@ class PieTotal extends StatelessWidget {
           const SizedBox(height: Espacio.s),
         ],
         contenido,
+        if (!teclado && _textoGuardado != null)
+          Padding(
+            padding: const EdgeInsets.only(top: Espacio.xs),
+            child: Text(_textoGuardado!, style: Estilo.chica(context)),
+          ),
         if (total == null && errores.hayErrores)
           Padding(
             padding: const EdgeInsets.only(top: Espacio.xs),

@@ -193,6 +193,7 @@ class _PantallaFormularioState extends ConsumerState<PantallaFormulario> {
       hijos: [cuerpo],
       pie: PieTotal(
         teclado: teclado,
+        guardado: e.guardado,
         totalCentavos: e.totalCentavos,
         errores: errores,
         aviso: aviso,

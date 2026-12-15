@@ -99,6 +99,46 @@ abstract final class TextosPresupuesto {
   static const String resultadoSinTotal =
       'Este presupuesto aún no tiene total. Regresa y revisa los datos.';
 
+  // Resultado: forma de cobrar y pestañas
+  static const String cambiar = 'Cambiar';
+  static const String cambiarFormaTitulo = '¿Cómo quieres cobrar?';
+  static const String formaSinTotal = 'No se puede calcular';
+  static const String pestanaDesglose = 'Desglose';
+  static const String pestanaMateriales = 'Materiales';
+  static const String pestanaCortes = 'Cortes';
+  static const String pestanas = 'Ver';
+  static const String volverMedidas = 'Volver a las medidas';
+  static const String faltaParaTotal = 'Falta esto para calcular el total:';
+
+  static const String guardarCotizacion = 'Guardar cotización';
+  static const String verElTrabajo = 'Ver el trabajo';
+  static const String agregarOtraOpcion = 'Agregar otra opción';
+
+  // Desglose
+  static const String soloTuLoVes = 'Solo tú lo ves';
+  static const String noAplica = 'No aplica';
+  static const String noAplicanTitulo = 'Lo que no aplica';
+  static const String costoDirecto = 'Costo directo';
+  static const String origenComoSeCalculo = 'Cómo se calculó';
+  static const String origenConValores = 'Con los valores de este trabajo';
+  static const String origenValores = 'Valores usados';
+  static const String origenSeCobraSi = 'Se cobra solo si';
+  static const String origenNoAplica = 'No se cobra porque no se cumple';
+  static String origenNoAplicaPorque(String condicion) =>
+      'No se cobra porque no se cumple: $condicion';
+  static String origenSeCobraSiTexto(String condicion) =>
+      'Se cobra solo si: $condicion';
+
+  // Materiales y cortes
+  static const String listaCompra = 'Lista de compra';
+  static const String totalMaterial = 'Total de material';
+  static const String pesoTotal = 'Peso total';
+  static const String sinMaterialesLista = 'Este trabajo no lleva materiales.';
+  static const String sinCortes = 'Este trabajo no lleva perfiles que cortar.';
+  static String empalmesAviso(int n) => n == 1
+      ? 'Hay 1 empalme: una pieza es más larga que el tramo y se une.'
+      : 'Hay $n empalmes: algunas piezas son más largas que el tramo y se unen.';
+
   static String _minuscula(String t) =>
       t.isEmpty ? t : t[0].toLowerCase() + t.substring(1);
 }

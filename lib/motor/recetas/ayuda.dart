@@ -9,6 +9,7 @@ enum TipoAyuda { cantidad, dato, agregado, funcion }
 class AyudaNombre {
   const AyudaNombre({
     required this.nombre,
+    required this.etiqueta,
     required this.tipo,
     required this.unidad,
     required this.descripcion,
@@ -16,6 +17,9 @@ class AyudaNombre {
   });
 
   final String nombre;
+
+  /// Cómo se lee el nombre en el desglose: corta, en minúsculas, sin jerga.
+  final String etiqueta;
   final TipoAyuda tipo;
   final String unidad;
   final String descripcion;
@@ -23,6 +27,7 @@ class AyudaNombre {
 
   Map<String, Object?> toJson() => {
     'nombre': nombre,
+    'etiqueta': etiqueta,
     'tipo': tipo.name,
     'unidad': unidad,
     'descripcion': descripcion,
@@ -35,18 +40,21 @@ class AyudaNombre {
 const List<AyudaNombre> ayudaNombres = [
   AyudaNombre(
     nombre: 'ancho_m',
+    etiqueta: 'ancho del trabajo',
     tipo: TipoAyuda.cantidad,
     unidad: 'm',
     descripcion: 'Ancho total del trabajo, en metros.',
   ),
   AyudaNombre(
     nombre: 'alto_m',
+    etiqueta: 'alto del trabajo',
     tipo: TipoAyuda.cantidad,
     unidad: 'm',
     descripcion: 'Alto total del trabajo, en metros.',
   ),
   AyudaNombre(
     nombre: 'largo_m',
+    etiqueta: 'largo del trabajo',
     tipo: TipoAyuda.cantidad,
     unidad: 'm',
     descripcion:
@@ -54,18 +62,21 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'area_m2',
+    etiqueta: 'área del trabajo',
     tipo: TipoAyuda.cantidad,
     unidad: 'm²',
     descripcion: 'Área del trabajo: ancho por alto, en metros cuadrados.',
   ),
   AyudaNombre(
     nombre: 'perimetro_m',
+    etiqueta: 'perímetro del trabajo',
     tipo: TipoAyuda.cantidad,
     unidad: 'm',
     descripcion: 'Perímetro del trabajo: dos veces la suma de ancho y alto.',
   ),
   AyudaNombre(
     nombre: 'num_hojas',
+    etiqueta: 'número de hojas',
     tipo: TipoAyuda.cantidad,
     unidad: 'hojas',
     descripcion:
@@ -73,30 +84,35 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'kg_acero',
+    etiqueta: 'kilos de acero',
     tipo: TipoAyuda.cantidad,
     unidad: 'kg',
     descripcion: 'Peso total del acero: perfiles más láminas.',
   ),
   AyudaNombre(
     nombre: 'kg_perfiles',
+    etiqueta: 'kilos de perfil',
     tipo: TipoAyuda.cantidad,
     unidad: 'kg',
     descripcion: 'Peso de todos los perfiles del trabajo.',
   ),
   AyudaNombre(
     nombre: 'kg_laminas',
+    etiqueta: 'kilos de lámina',
     tipo: TipoAyuda.cantidad,
     unidad: 'kg',
     descripcion: 'Peso de todas las láminas del trabajo.',
   ),
   AyudaNombre(
     nombre: 'm_perfiles',
+    etiqueta: 'metros de perfil',
     tipo: TipoAyuda.cantidad,
     unidad: 'm',
     descripcion: 'Metros de perfil que lleva el trabajo.',
   ),
   AyudaNombre(
     nombre: 'tramos',
+    etiqueta: 'tramos de perfil',
     tipo: TipoAyuda.cantidad,
     unidad: 'tramos',
     descripcion:
@@ -104,12 +120,14 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'm2_lamina',
+    etiqueta: 'metros cuadrados de lámina',
     tipo: TipoAyuda.cantidad,
     unidad: 'm²',
     descripcion: 'Área de lámina del trabajo, sin contar desperdicio.',
   ),
   AyudaNombre(
     nombre: 'hojas_lamina',
+    etiqueta: 'hojas de lámina',
     tipo: TipoAyuda.cantidad,
     unidad: 'hojas',
     descripcion:
@@ -117,24 +135,28 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'piezas',
+    etiqueta: 'piezas de perfil',
     tipo: TipoAyuda.cantidad,
     unidad: 'piezas',
     descripcion: 'Piezas de perfil que lleva el trabajo.',
   ),
   AyudaNombre(
     nombre: 'paneles',
+    etiqueta: 'paneles de lámina',
     tipo: TipoAyuda.cantidad,
     unidad: 'paneles',
     descripcion: 'Paneles de lámina del trabajo.',
   ),
   AyudaNombre(
     nombre: 'cortes',
+    etiqueta: 'cortes',
     tipo: TipoAyuda.cantidad,
     unidad: 'cortes',
     descripcion: 'Cortes que hay que hacer en los perfiles.',
   ),
   AyudaNombre(
     nombre: 'ingletes',
+    etiqueta: 'cortes a inglete',
     tipo: TipoAyuda.cantidad,
     unidad: 'ingletes',
     descripcion:
@@ -142,18 +164,21 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'uniones',
+    etiqueta: 'uniones soldadas',
     tipo: TipoAyuda.cantidad,
     unidad: 'uniones',
     descripcion: 'Uniones soldadas del trabajo, más los empalmes si los hubo.',
   ),
   AyudaNombre(
     nombre: 'm2_pintura',
+    etiqueta: 'metros cuadrados a pintar',
     tipo: TipoAyuda.cantidad,
     unidad: 'm²',
     descripcion: 'Área a pintar: perímetro de cada perfil por su largo, más dos caras de cada lámina.',
   ),
   AyudaNombre(
     nombre: 'costo_perfiles_compra',
+    etiqueta: 'perfiles comprados',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion:
@@ -161,12 +186,14 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'costo_perfiles_usado',
+    etiqueta: 'perfiles usados',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion: 'Solo la parte de los perfiles que lleva el trabajo.',
   ),
   AyudaNombre(
     nombre: 'costo_laminas_compra',
+    etiqueta: 'láminas compradas',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion:
@@ -174,54 +201,63 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'costo_laminas_usado',
+    etiqueta: 'láminas usadas',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion: 'Solo la parte de las láminas que lleva el trabajo.',
   ),
   AyudaNombre(
     nombre: 'costo_herrajes',
+    etiqueta: 'herrajes',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion: 'Costo de los herrajes: cantidad por precio.',
   ),
   AyudaNombre(
     nombre: 'costo_material_compra',
+    etiqueta: 'material comprado',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion: 'Lo que se paga en la tienda por todo el material, con tramos y hojas completos.',
   ),
   AyudaNombre(
     nombre: 'costo_material_usado',
+    etiqueta: 'material usado',
     tipo: TipoAyuda.cantidad,
     unidad: '\$',
     descripcion: 'Solo la parte del material que lleva el trabajo.',
   ),
   AyudaNombre(
     nombre: 'tipo',
+    etiqueta: 'tipo de trabajo',
     tipo: TipoAyuda.dato,
     unidad: '',
     descripcion: 'Tipo de trabajo. Se compara entre comillas: tipo == "porton_abatible".',
   ),
   AyudaNombre(
     nombre: 'total_material',
+    etiqueta: 'total de material',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Suma de los conceptos de categoría material, en pesos.',
   ),
   AyudaNombre(
     nombre: 'total_mano_obra',
+    etiqueta: 'total de mano de obra',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Suma de los conceptos de mano de obra, en pesos.',
   ),
   AyudaNombre(
     nombre: 'total_global',
+    etiqueta: 'total de precio todo incluido',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Suma de lo que se cobra con precio todo incluido (por m², por kilo), en pesos.',
   ),
   AyudaNombre(
     nombre: 'total_extra',
+    etiqueta: 'total de extras',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion:
@@ -229,36 +265,42 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'total_utilidad',
+    etiqueta: 'total de utilidad',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Suma de los conceptos de utilidad, en pesos.',
   ),
   AyudaNombre(
     nombre: 'total_descuento',
+    etiqueta: 'total de descuento',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Suma de los descuentos, en pesos; sale negativa.',
   ),
   AyudaNombre(
     nombre: 'total_impuesto',
+    etiqueta: 'total de impuestos',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Suma de los impuestos, como el IVA, en pesos.',
   ),
   AyudaNombre(
     nombre: 'costo_directo',
+    etiqueta: 'costo directo',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Material, mano de obra, precios todo incluido y extras, antes de la utilidad.',
   ),
   AyudaNombre(
     nombre: 'subtotal',
+    etiqueta: 'subtotal',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion: 'Costo directo más utilidad, antes de descuento e impuestos.',
   ),
   AyudaNombre(
     nombre: 'base_impuesto',
+    etiqueta: 'base del impuesto',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion:
@@ -266,6 +308,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'suma',
+    etiqueta: 'suma',
     tipo: TipoAyuda.agregado,
     unidad: '\$',
     descripcion:
@@ -273,6 +316,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'si',
+    etiqueta: 'si',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Devuelve a si la condición es verdadera; si no, devuelve b.',
@@ -280,6 +324,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'min',
+    etiqueta: 'mínimo',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Devuelve el menor de los números que reciba.',
@@ -287,6 +332,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'max',
+    etiqueta: 'máximo',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Devuelve el mayor de los números que reciba.',
@@ -294,6 +340,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'abs',
+    etiqueta: 'valor absoluto',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Quita el signo: abs(-5) da 5.',
@@ -301,6 +348,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'redondear',
+    etiqueta: 'redondear',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Redondeo comercial de x a d decimales, de 0 a 6.',
@@ -308,6 +356,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'techo',
+    etiqueta: 'redondear hacia arriba',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Redondea x hacia arriba, al entero siguiente.',
@@ -315,6 +364,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'piso',
+    etiqueta: 'redondear hacia abajo',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion: 'Redondea x hacia abajo, al entero anterior.',
@@ -322,6 +372,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'multiplo_arriba',
+    etiqueta: 'múltiplo hacia arriba',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion:
@@ -330,6 +381,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'multiplo_abajo',
+    etiqueta: 'múltiplo hacia abajo',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion:
@@ -338,6 +390,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'multiplo_cercano',
+    etiqueta: 'múltiplo más cercano',
     tipo: TipoAyuda.funcion,
     unidad: '',
     descripcion:
@@ -346,6 +399,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_kg',
+    etiqueta: 'kilos de',
     tipo: TipoAyuda.funcion,
     unidad: 'kg',
     descripcion:
@@ -354,6 +408,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_metros',
+    etiqueta: 'metros de',
     tipo: TipoAyuda.funcion,
     unidad: 'm',
     descripcion:
@@ -362,6 +417,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_tramos',
+    etiqueta: 'tramos de',
     tipo: TipoAyuda.funcion,
     unidad: 'tramos',
     descripcion:
@@ -370,6 +426,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_m2',
+    etiqueta: 'metros cuadrados de',
     tipo: TipoAyuda.funcion,
     unidad: 'm²',
     descripcion:
@@ -378,6 +435,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_hojas',
+    etiqueta: 'hojas de',
     tipo: TipoAyuda.funcion,
     unidad: 'hojas',
     descripcion:
@@ -386,6 +444,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_cantidad',
+    etiqueta: 'piezas de',
     tipo: TipoAyuda.funcion,
     unidad: 'piezas',
     descripcion:
@@ -394,6 +453,7 @@ const List<AyudaNombre> ayudaNombres = [
   ),
   AyudaNombre(
     nombre: 'art_precio',
+    etiqueta: 'precio de',
     tipo: TipoAyuda.funcion,
     unidad: '\$',
     descripcion: 'Precio de ese artículo en el catálogo, en pesos.',
