@@ -160,7 +160,10 @@ class _FilaProyecto extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(y.titulo, style: Estilo.negrita(context)),
+                      Text(
+                        sinPartirMedidas(y.titulo),
+                        style: Estilo.negrita(context),
+                      ),
                       Text(cliente, style: Estilo.base(context)),
                       Text(
                         '${TextosProyectos.folio(y.folio)} · '

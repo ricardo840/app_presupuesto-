@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../estilo.dart';
+import '../formato.dart';
 import 'vistas.dart' show EtiquetaEjemplo;
 
 /// Superficie con borde para agrupar contenido.
@@ -108,7 +109,7 @@ class FilaLista extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(titulo, style: Estilo.base(context)),
+                    Text(sinPartirMedidas(titulo), style: Estilo.base(context)),
                     if (subtitulo != null)
                       Text(subtitulo!, style: Estilo.chica(context)),
                     if (ejemplo)

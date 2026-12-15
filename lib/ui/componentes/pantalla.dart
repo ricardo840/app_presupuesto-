@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../estilo.dart';
+import '../formato.dart';
 import '../textos.dart';
 
 /// Pantalla de una sección: título grande y contenido que se desplaza.
@@ -39,7 +40,10 @@ class Pantalla extends StatelessWidget {
                     Expanded(
                       child: Semantics(
                         header: true,
-                        child: Text(titulo, style: Estilo.titulo(context)),
+                        child: Text(
+                          sinPartirMedidas(titulo),
+                          style: Estilo.titulo(context),
+                        ),
                       ),
                     ),
                     ?accion,
@@ -128,7 +132,7 @@ class PantallaInterna extends StatelessWidget {
                       child: Semantics(
                         header: true,
                         child: Text(
-                          titulo,
+                          sinPartirMedidas(titulo),
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,

@@ -156,7 +156,8 @@ void main() {
     await _pasarTiempo(t, 300);
 
     await montarApp(t, base: db);
-    const titulo = 'Reja de ventana 59 1/2 × 39 3/8"';
+    // En la lista, la medida no se parte de renglón (espacio sin corte).
+    const titulo = 'Reja de ventana 59\u00A01/2 × 39\u00A03/8"';
     await esperarHasta(t, find.text(titulo));
     await _tocar(t, find.text(titulo));
     await esperarHasta(t, find.text('Medidas y materiales'));

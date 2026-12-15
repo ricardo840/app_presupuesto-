@@ -192,6 +192,14 @@ String anchoPorAlto(
   return '$ancho × ${medida(altoMm, unidad: unidad)}';
 }
 
+final RegExp _enteroYFraccion = RegExp(r'(\d) (\d+/\d+)');
+
+/// Junta los enteros con su fracción (`86 5/8"`) con un espacio que no se
+/// parte, para que un nombre como "Portón 118 1/8 × 86 5/8"" no deje una
+/// medida partida en dos renglones. Solo para mostrar.
+String sinPartirMedidas(String texto) =>
+    texto.replaceAllMapped(_enteroYFraccion, (m) => '${m[1]}$_sinCorte${m[2]}');
+
 final RegExp _finPulgadas = RegExp(r'\s*("|pulgadas|pulgada|pulg|in)$');
 final RegExp _cero = RegExp(r'^0*(\.0*)?$');
 

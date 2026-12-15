@@ -198,6 +198,18 @@ void main() {
       }
     });
 
+    test('los nombres no parten una medida en dos renglones', () {
+      expect(
+        sinPartirMedidas('Portón abatible 118 1/8 × 86 5/8"'),
+        'Portón abatible 118${_n}1/8 × 86${_n}5/8"',
+      );
+      expect(
+        sinPartirMedidas('Reja de ventana 1.20 × 1.00 m'),
+        'Reja de ventana 1.20 × 1.00 m',
+      );
+      expect(sinPartirMedidas('Reja de 2 hojas'), 'Reja de 2 hojas');
+    });
+
     test('ancho por alto lleva la unidad una vez', () {
       expect(
         anchoPorAlto(1200, 1000, unidad: pulg),
