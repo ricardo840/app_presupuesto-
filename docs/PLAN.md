@@ -207,7 +207,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   `construirPlano`, cotas y `PintorPlano`.
   *Hecho cuando:* pasan las pruebas de §2 para la reja y el portón dorados.
 
-- [ ] **F5-T2 · Plano en el formulario y en el resultado** · I
+- [x] **F5-T2 · Plano en el formulario y en el resultado** · I
   *Hecho cuando:* el plano se redibuja al cambiar una medida; admite zoom y desplazamiento.
 
 - [ ] **F5-T8 · Plano de armado** · I

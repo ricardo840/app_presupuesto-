@@ -474,3 +474,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1692 pruebas en verde y oráculo `ok`. Reja dorada: 13 formas y cotas `1.20 m` y `1.00 m`; portón dorado: 30 barras, 2 láminas y la cota del zoclo. Con un medidor de texto falso, en 393×420 y 900×700, ningún texto se cruza con otro ni con otra línea.
 - Decisiones: en la primera foto las cotas se encimaban porque la separación iba en mm del modelo y la letra en px; ahora cada cota dice su lado y su nivel, y la distancia la decide `disponerPlano` (`docs/VISUAL.md` §2). La holgura al piso se acota solo en el portón, cuyo modelo pone el piso en y = 0; agregarla al modelo cambiaría los dorados. Los barrotes se reconocen por su grupo.
 - Sigue: F5-T2.
+
+## 2026-12-15 · F5-T2 · Plano en el formulario y en el resultado
+
+- Hecho: en el formulario, arriba de "Medidas y materiales", el dibujo del trabajo con sus medidas, que se redibuja con cada cambio; al tocarlo se abre grande con zoom y desplazamiento. En el resultado, la pestaña **Plano** va primera. Las medidas salen en la unidad de Ajustes (pulgadas por defecto). Sin medidas completas queda un aviso del mismo alto, sin saltos; el trabajo libre no lleva dibujo. Lo programó el implementador; el director revisó las pantallas en imagen.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1703 pruebas en verde y oráculo `ok`. Cambiar el ancho cambia la cota; con una medida inválida no hay dibujo y la pantalla no se cae; la vista grande acepta pellizco y arrastre; todo cabe a 360×640 con letra al 200 %.
+- Decisiones: el modelo sale del resultado que ya calcula el controlador, sin volver a medir. Las cotas van a 15 px y no crecen con la letra del sistema, para que el dibujo siga cabiendo. El resultado abre en Desglose; la pestaña Plano está a un toque.
+- Sin verificar en dispositivo: el pellizco real y el desplazamiento de la lista mientras se toca el dibujo.
+- Sigue: F5-T8.
