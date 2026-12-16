@@ -44,6 +44,7 @@ dependencies:
   go_router: ^18.2.1
   share_plus: ^13.3.1
   file_picker: ^13.6.3
+  pdf: ^3.13.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -71,6 +72,7 @@ flutter:
   # Semillas de la app: recetas de EJEMPLO (docs/MODELO_DE_DATOS.md §7).
   assets:
     - assets/semillas/
+    - assets/fuentes/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

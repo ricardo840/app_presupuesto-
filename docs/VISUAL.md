@@ -132,8 +132,10 @@ Pruebas: las cuatro esquinas del origen caen exactamente en los cuatro puntos; u
 ## 5. PDF e imagen para compartir
 
 ```dart
-Uint8List construirPdf(DatosPdf datos);
+Future<Uint8List> construirPdf(DatosPdf datos, FuentesPdf fuentes);   // lib/visual/pdf/
 ```
+
+`DatosPdf` llega con los textos ya escritos por la interfaz (fecha, dinero, condiciones, tablas), porque lo visual no lee el reloj ni depende de `lib/ui`. La letra es Roboto, incluida en `assets/fuentes/` (D-042).
 
 Tamaño carta, una página:
 
@@ -145,7 +147,7 @@ Tamaño carta, una página:
 6. Condiciones: anticipo, vigencia, tiempo de entrega, garantía.
 7. Leyendas: "Imagen ilustrativa" y, si hay datos de ejemplo, "Precios de EJEMPLO".
 
-Una segunda página, solo para el herrero: lista de compra y lista de cortes por tramo, con sobrantes.
+Una segunda página, solo para el herrero ("Para el taller · no entregar al cliente"): el plano de armado con su lista de marcas (§2.1), la lista de compra y la lista de cortes por tramo, con sobrantes.
 
 La descripción la arma una función pura por plantilla (`describirTrabajo`), que también se usa en la tarjeta de confirmación y en la voz. Vive en el motor (`lib/motor/plantillas/descripcion.dart`) porque la usan la IA, la voz y lo visual:
 

@@ -128,3 +128,6 @@ Para el respaldo desde Ajustes (F4-T11): `share_plus` 13.3.1 (BSD-3) manda el .z
 
 **D-041 · 2026-12-15 · Plano de armado con cada pieza marcada.**
 Lino preguntó por "los dibujos de las piezas para armar el proyecto". El plano de §2 solo acota lo general (ancho, alto, hojas, zoclo), así que se agregó F5-T8: el mismo plano con una marca por pieza y la lista de marcas con cantidad, largo y corte, para el taller. Va después de F5-T2 porque usa el mismo plano.
+
+**D-042 · 2026-12-16 · El PDF se arma con `pdf` y la letra Roboto incluida.**
+`pdf` 3.13.1 (Apache-2.0, Dart puro, sin permisos ni cambios en `android/`) arma el documento en el teléfono, sin conexión, y dibuja el plano en vectores con la misma `disponerPlano` de la pantalla. No se usa `printing`: compartir ya lo hace `share_plus` (D-040). La letra es Roboto Regular y Bold (Apache-2.0), copiada del SDK de Flutter a `assets/fuentes/` con su licencia: trae acentos, ñ, × y °, y mide el texto igual en cualquier teléfono. Como `Document.save()` es asíncrono, `construirPdf` devuelve un `Future`, y los datos llegan ya escritos (fecha, dinero, condiciones) porque la capa visual no lee el reloj ni depende de la interfaz.
