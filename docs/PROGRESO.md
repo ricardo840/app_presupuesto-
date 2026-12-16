@@ -489,3 +489,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1741 pruebas en verde y oráculo `ok`. En la reja y el portón dorados la lista coincide con el despiece (cantidad, largo y corte) y la suma da las piezas del modelo; cada letra sale una vez; ninguna marca se cruza con otra ni con una cota, y las guías no se cruzan.
 - Decisiones: en la primera foto había un círculo en cada barrote y letras lejos de su pieza; se cambió al estilo de un plano de taller (una marca por letra, afuera, con guía). Piezas iguales son las del mismo material, largo y corte. El PDF podrá usar las mismas marcas.
 - Sigue: F5-T3.
+
+## 2026-12-16 · F5-T3 · PDF
+
+- Hecho: `construirPdf` (en `lib/visual/pdf/`) arma el presupuesto en PDF tamaño carta. La hoja 1, para el cliente, lleva el encabezado con logo, negocio, contacto, folio (o "Borrador") y fecha; luego cliente y lugar, el plano dibujado en vectores con sus cotas en la unidad elegida, título, descripción, el precio según la presentación (renglones, IVA y total), las condiciones y las leyendas "Imagen ilustrativa" y, con datos de ejemplo, "Precios de EJEMPLO". La hoja interna es para el taller ("no entregar al cliente"): el plano de armado con sus letras, la lista de marcas y las tablas de compra y de cortes. Lo programó el implementador.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1754 pruebas en verde y oráculo `ok`. El director generó el PDF de la reja y del portón dorados y lo revisó en imagen. En la primera vuelta encontró dos fallas: el plano de armado no salía (ancho 0) y las cotas mostraban un guion en lugar del espacio. Las dos se corrigieron con su prueba.
+- Decisiones: D-042 (paquete `pdf` y letra Roboto incluida). `construirPdf` devuelve un `Future` y recibe los textos ya escritos, porque la capa visual no lee el reloj ni depende de la interfaz. Armar los datos desde un presupuesto y compartirlo es F5-T4.
+- Sigue: F5-T5.
