@@ -238,7 +238,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
 
 `docs/VISUAL.md` §3.
 
-- [ ] **F6-T1 · Escena** · I +R
+- [x] **F6-T1 · Escena** · I +R
   `construirEscena` y catálogo de acabados.
   *Hecho cuando:* para los dorados, el número y tipo de elementos coincide y cada barra conserva sus extremos.
 

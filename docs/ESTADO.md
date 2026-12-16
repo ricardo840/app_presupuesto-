@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-16
-**Última tarea terminada:** cierre de la fase 5 (F5-T4 · Compartir fue la última tarea)
-**Tarea siguiente:** F6-T1 · Escena 3D
+**Última tarea terminada:** F6-T1 · Escena 3D
+**Tarea siguiente:** F6-T2 · Visor 3D
 
 ## Avance
 
-**Fases completas: 6 de 13 · Tareas hechas: 47 de 83**
+**Fases completas: 6 de 13 · Tareas hechas: 48 de 83**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -18,7 +18,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
 | 4 | Pantallas: ya se puede cotizar con la app | 11 de 11 | Terminada |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 8 de 8 | Terminada |
-| 6 | Ver el trabajo en 3D | 0 de 4 | **En curso** |
+| 6 | Ver el trabajo en 3D | 1 de 4 | **En curso** |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
 | 8 | Comparar opciones y aprender cómo cobra Hugo | 0 de 6 | Pendiente |
 | 9 | Más trabajos: puertas, barandales, escaleras… | 0 de 7 | Pendiente |
@@ -41,9 +41,9 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 
 ## Qué sigue
 
-1. **F6-T1** · Armar la escena 3D del trabajo y los acabados (negro mate, blanco, galvanizado…).
-2. **F6-T2** · El visor 3D dentro de la app, sin conexión.
-3. **F6-T3** · Cambiar el acabado al momento y usar la imagen 3D en el montaje, el PDF y el modo cliente.
+1. **F6-T2** · Ver el trabajo en 3D dentro de la app, sin conexión.
+2. **F6-T3** · Cambiar el color al momento y usar la imagen 3D en el PDF y el montaje.
+3. **F6-T4** · Ver cómo abren las hojas del portón.
 
 ## Qué hace falta de Lino y de Hugo
 
@@ -73,7 +73,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-16, cierre de la fase 5: formato y análisis sin avisos, 1819 pruebas en verde, los 9 casos de referencia coinciden y el APK compila.
+2026-12-16, con F6-T1: formato y análisis sin avisos, 1835 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 

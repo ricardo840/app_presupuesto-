@@ -559,3 +559,10 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 9. En el modo cliente toca "Salir" una vez y luego usa el botón o el gesto de atrás del teléfono. → No sale; solo avisa "Mantén presionado para salir". Mantén presionado "Salir". → Sale.
 10. Comparte después un PDF del trabajo con montaje. → La imagen del PDF es la foto con la reja montada, no el dibujo.
 11. Pon el teléfono en modo avión y repite el paso 2. → El PDF se arma igual (mandarlo sí necesita red).
+
+## 2026-12-16 · F6-T1 · Escena 3D
+
+- Hecho: `lib/visual/escena/`. `construirEscena` convierte el modelo de piezas en el JSON de `docs/VISUAL.md` §3, que leerán el visor del teléfono y más adelante el servidor de render. Cada barra con posición lleva sus extremos, su sección (redonda para redondo y tubo, rectangular para las demás; el ángulo va como caja), su cara y su fondo, que salen del catálogo. Cada lámina lleva su origen, sus medidas y el espesor de su calibre. En el portón van las hojas, con su bisagra en la orilla de afuera y el sentido de giro. También están los ocho acabados de §3, con negro mate por defecto. Lo programó el implementador y el director revisó la lógica.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1835 pruebas en verde y oráculo `ok`. En la reja dorada salen 13 barras con los mismos ids que las formas del plano y los mismos extremos del modelo, sin hojas. En el portón dorado salen 30 barras, 2 láminas y las bisagras en las dos orillas. El JSON va y vuelve igual, y la misma entrada da el mismo texto.
+- Decisiones: los números se redondean a 0.1 mm, para que el JSON sea idéntico entre llamadas. La bisagra va en la orilla de la pieza, no en su eje (el ejemplo de §3 da `bisagra_x: 10`). Un tipo de elemento desconocido al leer da `escena_invalida`.
+- Sigue: F6-T2.
