@@ -244,6 +244,13 @@ void main() {
       }
       router.pop();
       await asentar(tester);
+      // El modo cliente de la reja, con sus dos opciones.
+      unawaited(router.push<void>(RutasPresupuesto.cliente(ids.first)));
+      await asentar(tester);
+      await _foto(tester, 'cliente_$tema');
+      await tocar(tester, find.text('Salir'));
+      await asentar(tester);
+      await _foto(tester, 'cliente_aviso_$tema');
     });
   }
 }

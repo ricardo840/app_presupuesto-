@@ -131,3 +131,6 @@ Lino preguntó por "los dibujos de las piezas para armar el proyecto". El plano 
 
 **D-042 · 2026-12-16 · El PDF se arma con `pdf` y la letra Roboto incluida.**
 `pdf` 3.13.1 (Apache-2.0, Dart puro, sin permisos ni cambios en `android/`) arma el documento en el teléfono, sin conexión, y dibuja el plano en vectores con la misma `disponerPlano` de la pantalla. No se usa `printing`: compartir ya lo hace `share_plus` (D-040). La letra es Roboto Regular y Bold (Apache-2.0), copiada del SDK de Flutter a `assets/fuentes/` con su licencia: trae acentos, ñ, × y °, y mide el texto igual en cualquier teléfono. Como `Document.save()` es asíncrono, `construirPdf` devuelve un `Future`, y los datos llegan ya escritos (fecha, dinero, condiciones) porque la capa visual no lee el reloj ni depende de la interfaz.
+
+**D-043 · 2026-12-16 · Del modo cliente se sale manteniendo presionado "Salir".**
+La especificación pide "un gesto deliberado" y no dice cuál. Hay un botón pequeño, "Salir", en una esquina: un toque solo avisa "Mantén presionado para salir" y mantenerlo presionado sale. El botón atrás del teléfono no saca, y la pantalla se pone completa, sin barras. Así el cliente puede tocar y deslizar entre opciones sin cerrar la pantalla ni ver los costos.

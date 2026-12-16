@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -248,6 +250,13 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
         const SizedBox(height: Espacio.l),
         cuerpo,
         const SizedBox(height: Espacio.xl),
+        if (e.proyectoId != null && e.opcionId != null) ...[
+          BotonSecundario(
+            texto: TextosPresupuesto.ensenarAlCliente,
+            alTocar: _ocupado ? null : () => _ensenar(e),
+          ),
+          const SizedBox(height: Espacio.s),
+        ],
         BotonPrincipal(
           texto: e.soloLectura
               ? TextosPresupuesto.verElTrabajo
@@ -270,6 +279,18 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
           ),
         ],
       ],
+    );
+  }
+
+  /// Escribe lo pendiente para que el modo cliente lea lo mismo que se ve.
+  Future<void> _ensenar(EstadoEdicion e) async {
+    final ctrl = ref.read(controladorEdicionProvider(widget.args).notifier);
+    setState(() => _ocupado = true);
+    await ctrl.forzarGuardado();
+    if (!mounted) return;
+    setState(() => _ocupado = false);
+    unawaited(
+      context.push(RutasPresupuesto.cliente(e.proyectoId!, opcion: e.opcionId)),
     );
   }
 

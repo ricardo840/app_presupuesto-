@@ -204,4 +204,12 @@ abstract final class TextosPresupuesto {
   static const String ajTotal = 'Total';
   static const String ajSinTotal = 'Sin total por ahora';
   static const String ajSinTarifas = 'No hay tarifas para cambiar.';
+
+  // Modo cliente
+  static const String ensenarAlCliente = 'Enseñar al cliente';
+  static const String clienteSalir = 'Salir';
+  static const String clienteAvisoSalir = 'Mantén presionado para salir';
+  static const String clienteIva = 'IVA';
+  static const String clienteSinNada = 'No hay nada que enseñar todavía.';
+  static String clienteOpcion(int n, int de) => 'Opción $n de $de';
 }

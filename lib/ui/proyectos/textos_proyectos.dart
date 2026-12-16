@@ -111,4 +111,7 @@ abstract final class TextosProyectos {
   static const String borrarProyectoMensaje =
       'Se borra con todas sus opciones. No se puede deshacer.';
   static const String modeloGuardado = 'Modelo guardado en Opciones';
+
+  // Modo cliente
+  static const String ensenarAlCliente = 'Enseñar al cliente';
 }

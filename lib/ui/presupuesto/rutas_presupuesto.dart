@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/claves.dart';
 import 'estado_edicion.dart';
+import 'pantalla_cliente.dart';
 import 'pantalla_elegir_tipo.dart';
 import 'pantalla_formulario.dart';
 import 'pantalla_resultado.dart';
@@ -21,6 +22,11 @@ abstract final class RutasPresupuesto {
 
   static String resultado(int proyecto, int opcion) =>
       '${Rutas.presupuesto}/$proyecto/opcion/$opcion/resultado';
+
+  /// Modo cliente del trabajo; con [opcion] abre en esa opción.
+  static String cliente(int proyecto, {int? opcion}) =>
+      '${Rutas.presupuesto}/$proyecto/cliente'
+      '${opcion == null ? '' : '?opcion=$opcion'}';
 }
 
 int _entero(String? t) => int.tryParse(t ?? '') ?? -1;
@@ -40,6 +46,14 @@ final List<RouteBase> rutasPresupuesto = [
         proyecto: null,
         opcion: null,
       ),
+    ),
+  ),
+  GoRoute(
+    path: '${Rutas.presupuesto}/:proyecto/cliente',
+    parentNavigatorKey: claveRaiz,
+    builder: (_, estado) => PantallaCliente(
+      proyecto: _entero(estado.pathParameters['proyecto']),
+      opcionInicial: int.tryParse(estado.uri.queryParameters['opcion'] ?? ''),
     ),
   ),
   GoRoute(

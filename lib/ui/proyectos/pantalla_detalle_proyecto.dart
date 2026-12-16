@@ -335,6 +335,11 @@ class _PantallaDetalleProyectoState
             alDuplicar: () => _correr(() => _acciones.duplicarOpcion(o.id)),
             alBorrar: () => _borrarOpcion(o),
           ),
+        if (ops.any((o) => o.datos.totalCentavos != null))
+          BotonSecundario(
+            texto: TextosProyectos.ensenarAlCliente,
+            alTocar: () => context.push(RutasPresupuesto.cliente(y.id)),
+          ),
         if (puedeAgregarOpcion(y.estado))
           BotonSecundario(
             texto: TextosProyectos.agregarOpcion,
