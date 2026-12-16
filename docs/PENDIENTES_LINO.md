@@ -82,7 +82,7 @@ Supuestos del oficio que el agente tomó al especificar plantillas. Cada uno con
 Escribe aquí lo que veas mal al probar. El agente lo atiende antes que cualquier otra tarea y lo marca como atendido.
 
 - [x] 2026-12-15 · "Te faltan pulgadas, es lo principal." Atendida: las medidas del trabajo se escriben y se ven en pulgadas, que ahora es la unidad por defecto (D-039).
-- [ ] 2026-12-16 · "En los cortes, ¿podemos hacer algo similar a lo del 3D, para ver cómo se harían los cortes complicados, los de ángulo?" Eligió dibujar los tramos y las esquinas (D-047). En curso: F6-T5.
+- [x] 2026-12-16 · "En los cortes, ¿podemos hacer algo similar a lo del 3D, para ver cómo se harían los cortes complicados, los de ángulo?" Atendida: la pestaña Cortes y la hoja del taller dibujan cada esquina a 45° y cada tramo con sus piezas, cortes numerados y sobrante (F6-T5, D-047).
 
 ## Bloqueos
 

@@ -574,3 +574,15 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-046. El director corrigió el encuadre: la cámara se aleja lo justo para que quepan las ocho esquinas del trabajo, contando con la perspectiva, porque antes la orilla cercana se salía de la pantalla. Cambió la sombra a `PCFShadowMap`, porque `PCFSoft` ya no existe en three 0.187. Agregó el permiso `INTERNET` al manifiesto principal, que Android pide hasta para un servidor local; sin él, la versión final no abriría el 3D. Quitó una carpeta vacía que el pubspec declaraba y git no guarda.
 - Sin verificar en dispositivo: que el 3D cargue en el WebView del teléfono, la órbita con el dedo dentro de la pantalla que se desplaza, el rendimiento y las sombras en el Xiaomi.
 - Sigue: F6-T3.
+
+## 2026-12-16 · F6-T5 · Dibujo de los cortes
+
+- Hecho: lo pidió Lino ("en los cortes, ¿podemos hacer algo similar a lo del 3D, para ver cómo se harían los cortes complicados?"), y eligió tramos y esquinas.
+  - En la pestaña **Cortes**, arriba va "Esquinas": cada esquina a inglete (por ejemplo, "A con B · Ángulo 1" x 1/8"") dibujada de frente. Lleva la línea de 45° donde se juntan, el largo de cada pieza y la indicación de cortar las dos puntas a 45° en sentidos contrarios y medir por la orilla larga.
+  - Después va cada tramo de compra dibujado: las piezas en el orden del plan de cortes, con la letra del armado y su largo. Las puntas a 45° se ven inclinadas, el desperdicio entre dos ingletes se ve como triángulo, los cortes van numerados en el orden en que se hacen y el sobrante va sombreado. La lista de texto de antes sigue igual.
+  - Lo mismo sale en la hoja del taller del PDF.
+  - Lo programó el implementador. El director conectó la pestaña y revisó los dibujos de la reja y del portón en imagen.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1873 pruebas en verde, oráculo `ok` y el APK compila e instala. En la reja y el portón dorados, cada tramo dibujado tiene los mismos largos, orden y sobrante que el plan de cortes, y la suma por letra da la cantidad del armado. Cada esquina sale una vez. La pestaña real del portón dibuja la esquina y sus 7 tramos.
+- Decisiones: D-047. Los números de corte van en texto ("Cortes 1, 2 y 3"), porque los círculos con número no salen en todas las letras. La inclinación de 45° se dibuja con el alto de la franja, porque a escala real no se vería. No se dice hacia dónde va el ala del ángulo: el modelo no lo sabe.
+- Verificado en el teléfono por Lino, el mismo día: el 3D carga, gira y se mueve con fluidez. Se le puso un fondo claro fijo, porque en el tema oscuro la reja negra casi no se veía.
+- Sigue: F6-T3.

@@ -246,7 +246,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   Página local con three.js incluido (versión fija y licencia), mensajes de la tabla, luces, sombras y órbita.
   *Hecho cuando:* la página abre sin red en un navegador con una escena de prueba; la pestaña 3D la muestra; queda en "Sin verificar en dispositivo" lo que no se pudo ver.
 
-- [ ] **F6-T5 · Dibujo de los cortes** · I
+- [x] **F6-T5 · Dibujo de los cortes** · I
   Lo pidió Lino: ver cómo se hacen los cortes complicados, los de 45°. D-047. En la pestaña "Cortes" y en la hoja del taller del PDF.
   *Hecho cuando:* en la reja y el portón dorados cada tramo dibujado coincide con el plan de cortes (piezas en orden, largos, letras del armado y sobrante); los cortes van numerados y los de 45° se ven inclinados; cada esquina a inglete sale una vez con sus dos letras.
 

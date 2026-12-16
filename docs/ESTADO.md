@@ -3,12 +3,12 @@
 La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al terminar cada tarea; no se acumula. El historial completo está en `docs/PROGRESO.md` y el detalle de cada tarea en `docs/PLAN.md`.
 
 **Actualizado:** 2026-12-16
-**Última tarea terminada:** F6-T2 · Visor 3D
+**Última tarea terminada:** F6-T5 · Dibujo de los cortes
 **Tarea siguiente:** F6-T3 · Acabados y captura
 
 ## Avance
 
-**Fases completas: 6 de 13 · Tareas hechas: 49 de 83**
+**Fases completas: 6 de 13 · Tareas hechas: 50 de 84**
 
 | Fase | Qué deja listo | Tareas | Estado |
 |---|---|---|---|
@@ -18,7 +18,7 @@ La foto de hoy, en una página y en palabras sencillas. Se **reescribe** al term
 | 3 | Guardar todo en el teléfono y respaldarlo | 6 de 6 | Terminada |
 | 4 | Pantallas: ya se puede cotizar con la app | 11 de 11 | Terminada |
 | 5 | Plano, PDF, WhatsApp y montaje sobre la foto | 8 de 8 | Terminada |
-| 6 | Ver el trabajo en 3D | 2 de 4 | **En curso** |
+| 6 | Ver el trabajo en 3D | 3 de 5 | **En curso** |
 | 7 | Cotizar hablando y desde una foto | 0 de 8 | Pendiente |
 | 8 | Comparar opciones y aprender cómo cobra Hugo | 0 de 6 | Pendiente |
 | 9 | Más trabajos: puertas, barandales, escaleras… | 0 de 7 | Pendiente |
@@ -72,7 +72,7 @@ Nada detiene el trabajo: todo tiene un valor por defecto. Se responde en `docs/P
 
 ## Última verificación
 
-2026-12-16, con F6-T2: formato y análisis sin avisos, 1853 pruebas en verde y los 9 casos de referencia coinciden.
+2026-12-16, con F6-T5: formato y análisis sin avisos, 1873 pruebas en verde y los 9 casos de referencia coinciden.
 
 ---
 
