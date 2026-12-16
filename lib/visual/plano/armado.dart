@@ -3,6 +3,7 @@
 library;
 
 import '../../motor/catalogo/catalogo.dart';
+import '../../motor/catalogo/derivados.dart';
 import '../../motor/medicion/modelo.dart';
 
 /// Una fila de la lista de armado: piezas iguales juntas.
@@ -35,6 +36,45 @@ class MarcaArmado {
   /// Corte ya escrito (`recto`, `45°`); `null` en láminas y herrajes.
   final String? corte;
   final bool esHerraje;
+}
+
+/// Un grupo de piezas iguales de perfil (mismo artículo, largo y corte) con
+/// la letra que le toca en el armado.
+class GrupoArmado {
+  const GrupoArmado({
+    required this.marca,
+    required this.articulo,
+    required this.largo,
+    required this.corte,
+    required this.cantidad,
+  });
+
+  /// `null` si ninguna pieza del grupo tiene posición (anclas).
+  final String? marca;
+  final String articulo;
+
+  /// Largo de corte, en mm.
+  final double largo;
+  final TipoCorte corte;
+  final int cantidad;
+}
+
+/// Los grupos de piezas del [modelo] con su letra, igual que en el plano de
+/// armado: se dibujan las barras con extremos y cara de perfil mayor a 0.
+List<GrupoArmado> gruposDeArmado(ModeloPiezas modelo, Catalogo catalogo) {
+  final dibujados = <String>{};
+  for (final p in modelo.piezas) {
+    if (p.p0 == null || p.p1 == null) continue;
+    final d = catalogo.derivados(p.articulo);
+    if (d is DerivadosPerfil && d.caraMm > 0) dibujados.add(p.id);
+  }
+  return armarMarcas(
+    modelo,
+    catalogo: catalogo,
+    dibujados: dibujados,
+    escribirMedida: (_) => '',
+    escribirCorte: (_) => '',
+  ).grupos;
 }
 
 /// Nombre de una pieza según su grupo en el modelo.
@@ -71,7 +111,12 @@ String _letra(int i) {
 
 /// Las marcas del [modelo]. [dibujados] son los ids de las piezas que sí
 /// tienen forma en el plano; el resultado trae además la marca de cada id.
-({List<MarcaArmado> lista, Map<String, String> marcaDeId}) armarMarcas(
+({
+  List<MarcaArmado> lista,
+  Map<String, String> marcaDeId,
+  List<GrupoArmado> grupos,
+})
+armarMarcas(
   ModeloPiezas modelo, {
   required Catalogo catalogo,
   required Set<String> dibujados,
@@ -98,6 +143,9 @@ String _letra(int i) {
         material: catalogo.articulo(p.articulo).nombre,
         largo: escribirMedida(p.largo),
         corte: escribirCorte(p.corte),
+        articulo: p.articulo,
+        largoMm: p.largo,
+        tipoCorte: p.corte,
       ),
     );
     g.cantidad += p.cantidad;
@@ -119,6 +167,7 @@ String _letra(int i) {
 
   final lista = <MarcaArmado>[];
   final marcaDeId = <String, String>{};
+  final grupos = <GrupoArmado>[];
   var siguiente = 0;
   for (final c in claves) {
     final g = datos[c]!;
@@ -127,6 +176,17 @@ String _letra(int i) {
       for (final id in g.ids) {
         marcaDeId[id] = marca;
       }
+    }
+    if (g.articulo != null) {
+      grupos.add(
+        GrupoArmado(
+          marca: marca,
+          articulo: g.articulo!,
+          largo: g.largoMm!,
+          corte: g.tipoCorte!,
+          cantidad: g.cantidad,
+        ),
+      );
     }
     lista.add(
       MarcaArmado(
@@ -152,7 +212,7 @@ String _letra(int i) {
       ),
     );
   }
-  return (lista: lista, marcaDeId: marcaDeId);
+  return (lista: lista, marcaDeId: marcaDeId, grupos: grupos);
 }
 
 class _Grupo {
@@ -161,8 +221,14 @@ class _Grupo {
     required this.material,
     required this.largo,
     required this.corte,
+    this.articulo,
+    this.largoMm,
+    this.tipoCorte,
   });
 
+  final String? articulo;
+  final double? largoMm;
+  final TipoCorte? tipoCorte;
   final String nombre;
   final String material;
   final String largo;

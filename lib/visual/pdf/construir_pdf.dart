@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart' show Color, Matrix4, Offset, Size;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../cortes/dibujo_cortes.dart';
 import '../plano/disposicion.dart';
 import '../plano/pintor_plano.dart';
 import '../plano/plano.dart';
@@ -206,6 +207,51 @@ List<pw.Widget> _hojaInterna(PaginaInternaPdf i, _Trazo trazo) {
       pw.SizedBox(height: 3),
       _tabla(t.columnas, t.filas),
     ],
+    ..._dibujosDeCortes(i, trazo),
+  ];
+}
+
+const double _altoEsquinaPdf = altoTramoDibujo;
+const String textoDibujosCortesPdf = 'Dibujo de los cortes';
+const double _anchoDibujoPdf = 170;
+
+/// Esquinas a inglete y tramos con sus cortes, en vectores. Van tres por
+/// renglón para que la hoja del taller siga en una sola página.
+List<pw.Widget> _dibujosDeCortes(PaginaInternaPdf i, _Trazo trazo) {
+  if (i.tramos.isEmpty && i.esquinas.isEmpty) return const [];
+  final medida = i.escribirMedida ?? (double mm) => '${mm.round()} mm';
+  pw.Widget celda(String titulo, double alto, pw.Widget dibujo) => pw.SizedBox(
+    width: _anchoDibujoPdf,
+    child: pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Text(titulo, style: _estilo(7, negrita: true), maxLines: 1),
+        pw.SizedBox(height: alto, width: _anchoDibujoPdf, child: dibujo),
+      ],
+    ),
+  );
+  return [
+    pw.SizedBox(height: 8),
+    pw.Text(textoDibujosCortesPdf, style: _estilo(_tamanoBase, negrita: true)),
+    pw.SizedBox(height: 2),
+    pw.Wrap(
+      spacing: 12,
+      runSpacing: 2,
+      children: [
+        for (final e in i.esquinas)
+          celda(
+            '${e.letraHorizontal} con ${e.letraVertical} · ${e.material}',
+            _altoEsquinaPdf,
+            trazo.esquina(e, medida),
+          ),
+        for (final t in i.tramos)
+          celda(
+            '${t.nombre} · tramo ${t.numero}',
+            altoTramoDibujo,
+            trazo.tramo(t, medida),
+          ),
+      ],
+    ),
   ];
 }
 
@@ -241,6 +287,158 @@ class _Trazo {
           );
         },
       );
+
+  pw.Widget tramo(DibujoTramo t, String Function(double mm) medida) =>
+      pw.Builder(
+        builder: (ctx) {
+          final fuente = normal.getFont(ctx);
+          return pw.CustomPaint(
+            painter: (g, tam) => _pintarTramo(g, tam, t, medida, fuente),
+          );
+        },
+      );
+
+  pw.Widget esquina(EsquinaInglete e, String Function(double mm) medida) =>
+      pw.Builder(
+        builder: (ctx) {
+          final fuente = normal.getFont(ctx);
+          return pw.CustomPaint(
+            painter: (g, tam) => _pintarEsquina(g, tam, e, medida, fuente),
+          );
+        },
+      );
+
+  void _poligono(PdfGraphics g, PdfPoint tam, List<Punto2> pts) {
+    for (var k = 0; k < pts.length; k++) {
+      final y = tam.y - pts[k].y;
+      k == 0 ? g.moveTo(pts[k].x, y) : g.lineTo(pts[k].x, y);
+    }
+    g.closePath();
+  }
+
+  void _pintarTramo(
+    PdfGraphics g,
+    PdfPoint tam,
+    DibujoTramo t,
+    String Function(double mm) medida,
+    PdfFont fuente,
+  ) {
+    const e = estiloPlanoPdf;
+    const tt = 7.0;
+    final d = disponerTramo(
+      t,
+      tam.x,
+      medida,
+      (s) => fuente.stringMetrics(limpiarEspacios(s)).advanceWidth * tt,
+    );
+    g.setLineWidth(0.8);
+    g.setStrokeColor(_color(e.contorno));
+    g.setFillColor(_color(e.lamina, 0.4));
+    for (final w in d.desperdicios) {
+      _poligono(g, tam, w);
+      g.fillPath();
+    }
+    for (final pz in d.piezas) {
+      g.setFillColor(_color(e.perfil, 0.65));
+      _poligono(g, tam, pz.puntos);
+      g.fillAndStrokePath();
+      if (pz.textos.isNotEmpty) {
+        g.setFillColor(_color(e.texto));
+        _texto(
+          g,
+          fuente,
+          tt,
+          pz.textos.first,
+          pz.centro.x,
+          tam.y - pz.centro.y,
+        );
+      }
+    }
+    final b = d.barra;
+    g
+      ..drawRect(b.izq, tam.y - b.abajo, b.der - b.izq, b.abajo - b.arriba)
+      ..strokePath();
+    if (d.textoSobrante != null && d.centroSobrante != null) {
+      g.setFillColor(_color(e.texto));
+      _texto(
+        g,
+        fuente,
+        tt,
+        d.textoSobrante!,
+        d.centroSobrante!.x,
+        tam.y - d.centroSobrante!.y,
+      );
+    }
+    g.setLineWidth(1);
+    g.setStrokeColor(_color(e.cota));
+    for (final c in d.cortes) {
+      g
+        ..moveTo(c.abajo.x, tam.y - c.abajo.y)
+        ..lineTo(c.arriba.x, tam.y - c.arriba.y)
+        ..lineTo(c.circulo.x, tam.y - c.circulo.y - d.radioCirculo)
+        ..strokePath();
+      g
+        ..setFillColor(_color(e.fondo))
+        ..drawEllipse(
+          c.circulo.x,
+          tam.y - c.circulo.y,
+          d.radioCirculo,
+          d.radioCirculo,
+        )
+        ..fillAndStrokePath();
+      g.setFillColor(_color(e.cota));
+      _texto(g, fuente, 6, '${c.numero}', c.circulo.x, tam.y - c.circulo.y);
+    }
+  }
+
+  void _pintarEsquina(
+    PdfGraphics g,
+    PdfPoint tam,
+    EsquinaInglete esq,
+    String Function(double mm) medida,
+    PdfFont fuente,
+  ) {
+    const e = estiloPlanoPdf;
+    const tt = 7.0;
+    final d = disponerEsquina(esq, tam.x, tam.y, medida);
+    g.setLineWidth(0.8);
+    g.setStrokeColor(_color(e.contorno));
+    for (final pts in [d.horizontal, d.vertical]) {
+      g.setFillColor(_color(e.perfil, 0.65));
+      _poligono(g, tam, pts);
+      g.fillAndStrokePath();
+    }
+    g
+      ..setLineWidth(1.5)
+      ..setStrokeColor(_color(e.cota))
+      ..moveTo(d.ingleteA.x, tam.y - d.ingleteA.y)
+      ..lineTo(d.ingleteB.x, tam.y - d.ingleteB.y)
+      ..strokePath();
+    g.setFillColor(_color(e.texto));
+    _texto(
+      g,
+      fuente,
+      tt,
+      d.textoHorizontal,
+      d.centroHorizontal.x,
+      tam.y - d.centroHorizontal.y,
+    );
+    g.saveContext();
+    g.setTransform(
+      Matrix4.identity()
+        ..translateByDouble(
+          d.centroVertical.x,
+          tam.y - d.centroVertical.y,
+          0,
+          1,
+        )
+        ..rotateZ(1.5707963267948966),
+    );
+    _texto(g, fuente, tt, d.textoVertical, 0, 0);
+    g.restoreContext();
+    g.setFillColor(_color(e.cota));
+    _texto(g, fuente, tt, '45°', d.centroAngulo.x, tam.y - d.centroAngulo.y);
+  }
 
   void _pintar(
     PdfGraphics g,

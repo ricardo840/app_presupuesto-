@@ -11,6 +11,7 @@ import '../../datos/modelos/configuracion.dart';
 import '../../motor/error_motor.dart';
 import '../../motor/plantillas/descripcion.dart';
 import '../../motor/recetas/receta.dart';
+import '../../visual/cortes/dibujo_cortes.dart';
 import '../componentes/componentes.dart';
 import '../estilo.dart';
 import '../proyectos/logica_proyectos.dart';
@@ -201,6 +202,15 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
             ? const SizedBox.shrink()
             : VistaCortes(
                 perfiles: armarCortes(medicion, entrada.catalogo, unidad),
+                // Los dibujos de los tramos y las esquinas (D-047); el trabajo
+                // libre, sin posiciones, solo trae los tramos.
+                tramos: modelo == null
+                    ? const []
+                    : dibujarTramos(modelo, medicion, entrada.catalogo),
+                esquinas: modelo == null
+                    ? const []
+                    : esquinasInglete(modelo, entrada.catalogo),
+                escribirMedida: (mm) => medida(mm, unidad: unidad),
               ),
       _Vista.desglose => VistaDesglose(
         desglose: armarDesglose(ev),

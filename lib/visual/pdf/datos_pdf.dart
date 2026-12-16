@@ -5,6 +5,7 @@ library;
 import 'dart:typed_data';
 
 import '../../motor/recetas/presentacion.dart';
+import '../cortes/dibujo_cortes.dart';
 import '../plano/plano.dart';
 
 /// Letra incluida en `assets/fuentes/`, con acentos, ñ y el signo de pesos.
@@ -30,7 +31,13 @@ class TablaPdf {
 
 /// Hoja solo para el herrero.
 class PaginaInternaPdf {
-  const PaginaInternaPdf({this.armado, this.tablas = const []});
+  const PaginaInternaPdf({
+    this.armado,
+    this.tablas = const [],
+    this.tramos = const [],
+    this.esquinas = const [],
+    this.escribirMedida,
+  });
 
   /// Plano hecho con `OpcionesPlano.armado`: el dibujo con sus marcas y la
   /// lista de `plano.marcas`.
@@ -38,6 +45,14 @@ class PaginaInternaPdf {
 
   /// Lista de compra y cortes por tramo con sobrantes.
   final List<TablaPdf> tablas;
+
+  /// Dibujo de cada tramo y de cada esquina a inglete (D-047); van después
+  /// de las tablas.
+  final List<DibujoTramo> tramos;
+  final List<EsquinaInglete> esquinas;
+
+  /// Cómo se escribe una medida en los dibujos; sin ella, en milímetros.
+  final String Function(double mm)? escribirMedida;
 }
 
 /// Todo lo que lleva el PDF del presupuesto.

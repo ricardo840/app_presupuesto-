@@ -11,6 +11,7 @@ import '../../datos/modelos/proyecto.dart';
 import '../../datos/presupuestos.dart';
 import '../../motor/plantillas/registro.dart';
 import '../../visual/compartir/tarjeta.dart';
+import '../../visual/cortes/dibujo_cortes.dart';
 import '../../visual/pdf/datos_pdf.dart';
 import '../formato.dart';
 import 'logica_cliente.dart';
@@ -104,8 +105,16 @@ PaginaInternaPdf? _interna(EntradaEnvio e) {
   );
   final lista = armarListaDeCompra(medicion, entrada.catalogo);
   final cortes = armarCortes(medicion, entrada.catalogo, e.unidad);
+  final modelo = e.presupuesto.resultado.modelo;
   return PaginaInternaPdf(
     armado: armado?.plano,
+    tramos: modelo == null
+        ? const []
+        : dibujarTramos(modelo, medicion, entrada.catalogo),
+    esquinas: modelo == null
+        ? const []
+        : esquinasInglete(modelo, entrada.catalogo),
+    escribirMedida: (mm) => medida(mm, unidad: e.unidad),
     tablas: [
       TablaPdf(
         titulo: TextosPresupuesto.envioListaCompra,

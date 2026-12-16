@@ -9,6 +9,7 @@ import '../componentes/componentes.dart';
 import '../estilo.dart';
 import '../formato.dart';
 import 'logica_resultado.dart';
+export 'vista_cortes.dart';
 import 'textos_presupuesto.dart';
 
 /// Selector de pestañas: botones que pasan a otra línea si no caben.
@@ -287,51 +288,6 @@ class VistaMateriales extends StatelessWidget {
             ),
           ],
         ),
-      ],
-    );
-  }
-}
-
-class VistaCortes extends StatelessWidget {
-  const VistaCortes({super.key, required this.perfiles});
-
-  final List<CortesDePerfil> perfiles;
-
-  @override
-  Widget build(BuildContext context) {
-    if (perfiles.isEmpty) {
-      return Text(TextosPresupuesto.sinCortes, style: Estilo.suave(context));
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final c in perfiles) ...[
-          Seccion(
-            titulo: '${c.nombre} · ${c.resumen}',
-            filas: [
-              for (final t in c.tramos)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Espacio.l,
-                    vertical: Espacio.m,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(t.titulo, style: Estilo.negrita(context)),
-                      Text(t.piezas, style: Estilo.base(context)),
-                      Text(t.sobrante, style: Estilo.chica(context)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-          if (c.empalmes > 0) ...[
-            const SizedBox(height: Espacio.s),
-            AvisoLinea(texto: TextosPresupuesto.empalmesAviso(c.empalmes)),
-          ],
-          const SizedBox(height: Espacio.l),
-        ],
       ],
     );
   }

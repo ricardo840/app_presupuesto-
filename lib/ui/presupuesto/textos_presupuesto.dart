@@ -247,4 +247,27 @@ abstract final class TextosPresupuesto {
   static const String envioNotas = 'Notas';
   static const String envioListaCompra = 'Lista de compra';
   static const String envioCortes = 'Cortes por tramo';
+
+  // Dibujo de los cortes (D-047)
+  static const String esquinasTitulo = 'Esquinas';
+  static String esquinaTitulo(String a, String b, String material) =>
+      '$a con $b · $material';
+  static const String esquinaExplicacion =
+      'Corta a 45° las dos puntas de cada pieza, en sentidos contrarios, '
+      'para que cierren en escuadra.';
+  static String esquinaMedidas(String a, String ma, String b, String mb) =>
+      'Mide por la orilla larga: $a $ma, $b $mb.';
+  static const String esquinaDescripcion =
+      'Esquina a inglete vista de frente, con la línea de 45° donde se juntan.';
+  static const String tramoDescripcion =
+      'Tramo con sus piezas, sus cortes numerados y el sobrante.';
+
+  static String cortesIngleteLinea(List<int> numeros) {
+    final t = [for (final n in numeros) '$n'];
+    final lista = t.length == 1
+        ? t.first
+        : '${t.sublist(0, t.length - 1).join(', ')} y ${t.last}';
+    return '${t.length == 1 ? 'Corte' : 'Cortes'} $lista: 45°, '
+        'por la orilla larga.';
+  }
 }

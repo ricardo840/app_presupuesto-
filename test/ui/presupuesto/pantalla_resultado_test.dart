@@ -16,6 +16,8 @@ import 'package:linforge/ui/estilo.dart';
 import 'package:linforge/ui/formato.dart';
 import 'package:linforge/ui/presupuesto/logica_resultado.dart';
 import 'package:linforge/ui/presupuesto/pantalla_resultado.dart';
+import 'package:linforge/ui/presupuesto/vista_cortes.dart';
+import 'package:linforge/visual/cortes/pintor_cortes.dart';
 import 'package:linforge/ui/presupuesto/rutas_presupuesto.dart';
 
 import '../../soporte/fixtures.dart';
@@ -392,6 +394,28 @@ void main() {
     await _tocar(t, find.text('Cortes'));
     expect(find.textContaining('215 cm, 215 cm, 148.5 cm'), findsWidgets);
     expect(find.textContaining(' mm'), findsNothing);
+    await _cerrar(t);
+  });
+
+  testWidgets('Cortes del portón dibuja la esquina y los tramos (D-047)', (
+    t,
+  ) async {
+    final db = await baseConDorados();
+    await _abrir(t, db, _datosDeDorado('porton_3000x2200'));
+    await _tocar(t, find.text('Cortes'));
+    expect(find.text('Esquinas'), findsOneWidget);
+    expect(find.textContaining('por la orilla larga'), findsWidgets);
+    expect(find.byType(VistaCortes), findsOneWidget);
+    // Un dibujo por tramo: 3 de PTR y 4 de tubular, más la esquina.
+    expect(
+      find.descendant(
+        of: find.byType(VistaCortes),
+        matching: find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is PintorTramo,
+        ),
+      ),
+      findsNWidgets(7),
+    );
     await _cerrar(t);
   });
 

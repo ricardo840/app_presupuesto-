@@ -4,7 +4,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linforge/motor/catalogo/catalogo.dart';
+import 'package:linforge/motor/medicion/medir.dart';
 import 'package:linforge/motor/medicion/modelo.dart';
+import 'package:linforge/visual/cortes/dibujo_cortes.dart';
 import 'package:linforge/motor/recetas/presentacion.dart';
 import 'package:linforge/ui/formato.dart';
 import 'package:linforge/visual/pdf/construir_pdf.dart';
@@ -165,6 +167,38 @@ void main() {
           reason: n,
         );
       }
+    });
+
+    test('la hoja del taller con tramos y esquinas sigue en 1 hoja', () async {
+      final m = dorado('reja_1200x1000');
+      final tramos = dibujarTramos(m, medir(m, catalogo), catalogo);
+      final esquinas = esquinasInglete(m, catalogo);
+      expect(tramos, isNotEmpty);
+      expect(esquinas, isNotEmpty);
+      PaginaInternaPdf interna(bool con) => PaginaInternaPdf(
+        armado: plano('reja_1200x1000', armado: true),
+        tablas: const [
+          TablaPdf(
+            titulo: 'Cortes por tramo',
+            columnas: ['Perfil', 'Tramo'],
+            filas: [
+              ['Ángulo', 'Tramo 1'],
+            ],
+          ),
+        ],
+        tramos: con ? tramos : const [],
+        esquinas: con ? esquinas : const [],
+        escribirMedida: pulgadas,
+      );
+      final sin = await pdf(
+        datos(plano: plano('reja_1200x1000'), interna: interna(false)),
+      );
+      final con = await pdf(
+        datos(plano: plano('reja_1200x1000'), interna: interna(true)),
+      );
+      expect(latin1.decode(con.sublist(0, 5)), '%PDF-');
+      expect(hojas(con), 2); // cliente + una del taller
+      expect(con.length, greaterThan(sin.length));
     });
 
     test('el montaje reemplaza al plano y lleva la leyenda', () async {

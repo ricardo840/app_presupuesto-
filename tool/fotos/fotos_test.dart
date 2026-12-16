@@ -15,7 +15,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoApp;
 import 'package:linforge/app/app.dart';
+import 'package:linforge/motor/medicion/medir.dart';
+import 'package:linforge/ui/presupuesto/logica_resultado.dart';
+import 'package:linforge/ui/presupuesto/vista_cortes.dart';
+import 'package:linforge/visual/cortes/dibujo_cortes.dart';
 
 import 'package:linforge/ui/navegacion/andamio_pestanas.dart';
 
@@ -159,6 +164,53 @@ void main() {
           ..writeAsBytesSync(bytes!.buffer.asUint8List());
       });
     }
+  });
+
+  testWidgets('dibujo de los cortes de la reja y del portón dorados', (
+    tester,
+  ) async {
+    final catalogo = Catalogo.fromJson(cargarEntrada('catalogo'));
+    for (final nombre in ['reja_1200x1000', 'porton_3000x2200']) {
+      final modelo = ModeloPiezas.fromJson(
+        (cargarDorado(nombre)['esperado']! as Map<String, Object?>)['modelo']!
+            as Map<String, Object?>,
+      );
+      final m = medir(modelo, catalogo);
+      String pulgadas(double mm) => medida(mm, unidad: UnidadMedida.pulgadas);
+      final clave = GlobalKey();
+      await tester.binding.setSurfaceSize(const Size(393, 1800));
+      await tester.pumpWidget(
+        CupertinoApp(
+          debugShowCheckedModeBanner: false,
+          home: Center(
+            child: RepaintBoundary(
+              key: clave,
+              child: Container(
+                color: const Color(0xFFFFFFFF),
+                width: 393,
+                padding: const EdgeInsets.all(12),
+                child: VistaCortes(
+                  perfiles: armarCortes(m, catalogo, UnidadMedida.pulgadas),
+                  tramos: dibujarTramos(modelo, m, catalogo),
+                  esquinas: esquinasInglete(modelo, catalogo),
+                  escribirMedida: pulgadas,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.runAsync(() async {
+        final borde =
+            clave.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final imagen = await borde.toImage(pixelRatio: 2);
+        final bytes = await imagen.toByteData(format: ui.ImageByteFormat.png);
+        File('$_destino/cortes_$nombre.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(bytes!.buffer.asUint8List());
+      });
+    }
+    await tester.binding.setSurfaceSize(null);
   });
 
   for (final (tema, brillo) in [

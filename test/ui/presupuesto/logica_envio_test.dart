@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,8 @@ import 'package:linforge/motor/plantillas/registro_estandar.dart';
 import 'package:linforge/ui/formato.dart';
 import 'package:linforge/ui/presupuesto/logica_cliente.dart';
 import 'package:linforge/ui/presupuesto/logica_envio.dart';
+import 'package:linforge/visual/pdf/construir_pdf.dart';
+import 'package:linforge/visual/pdf/datos_pdf.dart';
 
 import '../proyectos/ayudas_proyectos.dart';
 import 'soporte_presupuesto.dart';
@@ -153,6 +156,32 @@ void main() {
           'Cortes por tramo',
         ]);
         expect(interna.tablas.every((t) => t.filas.isNotEmpty), isTrue);
+        // Los dibujos de los cortes salen del mismo plan de la tabla.
+        expect(interna.tramos, isNotEmpty);
+        expect(interna.esquinas, isNotEmpty);
+        expect(interna.tramos.length, interna.tablas.last.filas.length);
+        expect(interna.escribirMedida, isNotNull);
+      },
+    );
+
+    test(
+      'la hoja del taller de la reja, con dibujos, es una sola hoja',
+      () async {
+        ByteData f(String n) =>
+            ByteData.sublistView(File('assets/fuentes/$n').readAsBytesSync());
+        final e = await entrada();
+        final bytes = await construirPdf(
+          armarDatosPdf(e, conHojaTaller: true),
+          FuentesPdf(
+            normal: f('Roboto-Regular.ttf'),
+            negrita: f('Roboto-Bold.ttf'),
+          ),
+          comprimir: false,
+        );
+        final hojas = RegExp(r'/Type\s*/Page(?![a-z])')
+            .allMatches(latin1.decode(bytes, allowInvalid: true))
+            .length;
+        expect(hojas, 2); // la del cliente y una del taller
       },
     );
 
