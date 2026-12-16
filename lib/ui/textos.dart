@@ -236,6 +236,9 @@ const Map<String, String> mensajesPorCodigo = {
       'Las cuatro esquinas no forman un hueco. Acomódalas en las esquinas '
       'del vano.',
 
+  'escena_invalida':
+      'La escena 3D está dañada. Vuelve a generarla desde el trabajo.',
+
   // Datos guardados
   'documento_invalido':
       'Hay un dato guardado que no se puede leer. Restaura un respaldo o '
