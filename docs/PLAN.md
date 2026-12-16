@@ -222,7 +222,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   PDF e imagen de 1080 × 1350. Al compartir un borrador, ofrece marcarlo como enviado.
   *Hecho cuando:* prueba con el doble de `Compartidor`; el envío congela.
 
-- [ ] **F5-T5 · Modo cliente** · I
+- [x] **F5-T5 · Modo cliente** · I
   `docs/ESPECIFICACION.md` §4.5.
   *Hecho cuando:* una prueba confirma que no aparecen utilidad, costos ni rastro; se sale con el gesto definido.
 

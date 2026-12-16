@@ -496,3 +496,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1754 pruebas en verde y oráculo `ok`. El director generó el PDF de la reja y del portón dorados y lo revisó en imagen. En la primera vuelta encontró dos fallas: el plano de armado no salía (ancho 0) y las cotas mostraban un guion en lugar del espacio. Las dos se corrigieron con su prueba.
 - Decisiones: D-042 (paquete `pdf` y letra Roboto incluida). `construirPdf` devuelve un `Future` y recibe los textos ya escritos, porque la capa visual no lee el reloj ni depende de la interfaz. Armar los datos desde un presupuesto y compartirlo es F5-T4.
 - Sigue: F5-T5.
+
+## 2026-12-16 · F5-T5 · Modo cliente
+
+- Hecho: botón **Enseñar al cliente** en el resultado y en el detalle del proyecto. Abre una pantalla completa, sin barras, con una página por opción del trabajo, que se pasa deslizando ("Opción 1 de 2 · Con travesaño"). Cada página lleva el plano sobre una tarjeta, el título, la descripción, el total en grande y los renglones de la presentación elegida, con IVA si lo hay. Si la opción ya se envió, se enseña su instantánea. Con datos de ejemplo se ve la etiqueta EJEMPLO. Lo programó el implementador y el director revisó la pantalla en imagen, en claro y en oscuro.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1769 pruebas en verde y oráculo `ok`. Las pruebas confirman que no aparecen utilidad, costos, consumibles, fórmulas, despiece ni cortes. Un toque en "Salir" solo avisa, mantenerlo presionado sale y el botón atrás no sale.
+- Decisiones: D-043, se sale manteniendo presionado "Salir". El director puso el plano sobre una tarjeta, porque el fondo de los textos de las cotas no combinaba con el de la pantalla. La herramienta de fotos ahora también retrata el modo cliente.
+- Sin verificar en dispositivo: la pantalla completa sin barras y el botón atrás de Android.
+- Sigue: F5-T7 y después F5-T4.
