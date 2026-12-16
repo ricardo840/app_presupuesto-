@@ -2,9 +2,11 @@
 library;
 
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:linforge/app/capacidades/compartidor.dart';
 import 'package:linforge/app/capacidades/selector_de_archivos.dart';
+import 'package:linforge/app/capacidades/selector_de_fotos.dart';
 
 class CompartidorDoble implements Compartidor {
   CompartidorDoble({this.disponible = true, this.falla = false});
@@ -35,5 +37,22 @@ class SelectorDoble implements SelectorDeArchivos {
   Future<File?> elegirZip() async {
     pedidos++;
     return archivo;
+  }
+}
+
+class SelectorDeFotosDoble implements SelectorDeFotos {
+  SelectorDeFotosDoble({this.disponible = true, this.foto});
+
+  @override
+  final bool disponible;
+
+  /// Lo que "elige" la persona; `null` simula que cancela.
+  Uint8List? foto;
+  final List<OrigenFoto> pedidos = [];
+
+  @override
+  Future<Uint8List?> elegir(OrigenFoto origen) async {
+    pedidos.add(origen);
+    return foto;
   }
 }

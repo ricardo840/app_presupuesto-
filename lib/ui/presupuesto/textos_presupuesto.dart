@@ -207,6 +207,7 @@ abstract final class TextosPresupuesto {
 
   // Modo cliente
   static const String ensenarAlCliente = 'Enseñar al cliente';
+  static const String montarEnFoto = 'Montar en la foto';
   static const String clienteSalir = 'Salir';
   static const String clienteAvisoSalir = 'Mantén presionado para salir';
   static const String clienteIva = 'IVA';

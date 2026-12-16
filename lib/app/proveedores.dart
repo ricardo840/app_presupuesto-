@@ -19,7 +19,13 @@ import '../datos/repositorios/cobro.dart';
 import '../datos/repositorios/proyectos.dart';
 import '../datos/respaldo/servicio_respaldo.dart';
 import '../datos/semillas.dart';
+import 'capacidades/selector_de_fotos.dart';
 import 'version.dart';
+
+/// Cámara y galería. Las pruebas lo sustituyen con `overrides`.
+final selectorDeFotosProvider = Provider<SelectorDeFotos>(
+  (ref) => const SelectorDeFotosReal(),
+);
 
 final relojProvider = Provider<Reloj>((ref) => relojDelSistema);
 

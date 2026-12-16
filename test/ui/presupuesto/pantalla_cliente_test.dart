@@ -8,11 +8,14 @@ import 'package:go_router/go_router.dart';
 import 'package:linforge/app/claves.dart';
 import 'package:linforge/app/proveedores.dart';
 import 'package:linforge/ui/estilo.dart';
+import 'package:linforge/ui/montaje/pantalla_montaje.dart';
+import 'package:linforge/ui/montaje/rutas_montaje.dart';
 import 'package:linforge/ui/presupuesto/pantalla_cliente.dart';
 import 'package:linforge/ui/presupuesto/pantalla_resultado.dart';
 import 'package:linforge/ui/presupuesto/rutas_presupuesto.dart';
 import 'package:linforge/ui/proyectos/pantalla_detalle_proyecto.dart';
 
+import '../../app/capacidades/dobles.dart';
 import '../proyectos/ayudas_proyectos.dart';
 import '../soporte_ui.dart';
 import 'soporte_presupuesto.dart';
@@ -228,5 +231,38 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('el resultado ofrece Montar en la foto y lo abre', (t) async {
+    final y = await b.trabajo('Reja');
+    final o = (await b.repo.opciones(y.id)).single;
+    configurarPantalla(t, tamano: const Size(400, 3000));
+    final router = GoRouter(
+      navigatorKey: claveRaiz,
+      initialLocation: RutasPresupuesto.resultado(y.id, o.id),
+      routes: [...rutasPresupuesto, ...rutasMontaje],
+    );
+    addTearDown(router.dispose);
+    await t.pumpWidget(
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          baseProvider.overrideWithValue(b.db),
+          relojProvider.overrideWithValue(() => ahoraDePrueba),
+          selectorDeFotosProvider.overrideWithValue(SelectorDeFotosDoble()),
+        ],
+        child: CupertinoApp.router(
+          routerConfig: router,
+          theme: Estilo.tema(null),
+          localizationsDelegates: GlobalCupertinoLocalizations.delegates,
+          supportedLocales: const [Locale('es', 'MX')],
+          locale: const Locale('es', 'MX'),
+        ),
+      ),
+    );
+    await esperarHasta(t, find.text('Montar en la foto'));
+    await t.tap(find.text('Montar en la foto'));
+    await esperarHasta(t, find.byType(PantallaMontaje));
+    expect(find.text('Elegir de la galería'), findsOneWidget);
   });
 }

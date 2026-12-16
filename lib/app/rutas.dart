@@ -14,6 +14,7 @@ import '../ui/cobro/rutas_cobro.dart';
 import '../ui/componentes/componentes.dart';
 import '../ui/estilo.dart';
 import '../ui/inicio/pantalla_inicio.dart';
+import '../ui/montaje/rutas_montaje.dart';
 import '../ui/navegacion/andamio_pestanas.dart';
 import '../ui/presupuesto/rutas_presupuesto.dart';
 import '../ui/proyectos/pantalla_proyectos.dart';
@@ -79,6 +80,7 @@ GoRouter crearRouter({String ubicacionInicial = Rutas.inicio}) => GoRouter(
       ],
     ),
     ...rutasPresupuesto,
+    ...rutasMontaje,
   ],
 );
 

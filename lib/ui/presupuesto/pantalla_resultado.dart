@@ -14,6 +14,7 @@ import '../estilo.dart';
 import '../proyectos/logica_proyectos.dart';
 import '../proyectos/rutas_proyectos.dart';
 import '../formato.dart';
+import '../montaje/rutas_montaje.dart';
 import '../textos.dart';
 import 'estado_edicion.dart';
 import 'logica_formulario.dart';
@@ -253,9 +254,25 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
         if (e.proyectoId != null && e.opcionId != null) ...[
           BotonSecundario(
             texto: TextosPresupuesto.ensenarAlCliente,
-            alTocar: _ocupado ? null : () => _ensenar(e),
+            alTocar: _ocupado
+                ? null
+                : () => _abrirGuardado(
+                    RutasPresupuesto.cliente(e.proyectoId!, opcion: e.opcionId),
+                  ),
           ),
           const SizedBox(height: Espacio.s),
+          // El trabajo libre no tiene dibujo que montar.
+          if (e.plantilla != 'libre') ...[
+            BotonSecundario(
+              texto: TextosPresupuesto.montarEnFoto,
+              alTocar: _ocupado
+                  ? null
+                  : () => _abrirGuardado(
+                      RutasMontaje.montaje(e.proyectoId!, e.opcionId!),
+                    ),
+            ),
+            const SizedBox(height: Espacio.s),
+          ],
         ],
         BotonPrincipal(
           texto: e.soloLectura
@@ -283,15 +300,15 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
   }
 
   /// Escribe lo pendiente para que el modo cliente lea lo mismo que se ve.
-  Future<void> _ensenar(EstadoEdicion e) async {
+  /// Guarda lo pendiente y abre [ruta]: el modo cliente y el montaje leen
+  /// la opción guardada.
+  Future<void> _abrirGuardado(String ruta) async {
     final ctrl = ref.read(controladorEdicionProvider(widget.args).notifier);
     setState(() => _ocupado = true);
     await ctrl.forzarGuardado();
     if (!mounted) return;
     setState(() => _ocupado = false);
-    unawaited(
-      context.push(RutasPresupuesto.cliente(e.proyectoId!, opcion: e.opcionId)),
-    );
+    unawaited(context.push(ruta));
   }
 
   Future<void> _ajustar() => Navigator.of(context).push<void>(
