@@ -26,6 +26,9 @@ import 'textos_presupuesto.dart';
 /// Alto del visor en la pestaña del resultado.
 const double altoVisor3d = 380;
 
+/// Gris muy claro, como el de un estudio de fotos.
+const Color fondoVisor3d = Color(0xFFE6E9ED);
+
 /// La pestaña 3D del trabajo: el visor, o el mensaje si el modelo no se pudo
 /// armar como escena.
 Widget vista3dDelTrabajo({
@@ -152,8 +155,10 @@ class _EstadoVista3D extends ConsumerState<Vista3D> {
             label: TextosPresupuesto.vista3dDescripcion,
             image: true,
             child: DecoratedBox(
+              // Fondo claro de estudio en los dos temas: el negro, el acabado
+              // más común, casi no se veía sobre el gris oscuro.
               decoration: BoxDecoration(
-                color: p.superficie,
+                color: fondoVisor3d,
                 borderRadius: BorderRadius.circular(Espacio.m),
               ),
               child: ClipRRect(
@@ -169,11 +174,18 @@ class _EstadoVista3D extends ConsumerState<Vista3D> {
                         ),
                       },
                     ),
-                    if (_carga == _Carga.cargando) const VistaCargando(),
+                    if (_carga == _Carga.cargando)
+                      ColoredBox(
+                        color: p.superficie,
+                        child: const VistaCargando(),
+                      ),
                     if (_carga == _Carga.error)
-                      VistaError(
-                        mensaje: TextosPresupuesto.vista3dError,
-                        codigo: _mensajeError,
+                      ColoredBox(
+                        color: p.superficie,
+                        child: VistaError(
+                          mensaje: TextosPresupuesto.vista3dError,
+                          codigo: _mensajeError,
+                        ),
                       ),
                   ],
                 ),
