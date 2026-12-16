@@ -512,3 +512,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-044 (paquete `image_picker`; el acabado empieza en negro, que lo cambió el director porque el gris casi no se veía sobre el vidrio). El PDF, la imagen para WhatsApp y el modo cliente usarán el montaje más reciente de la opción (F5-T4).
 - Sin verificar en dispositivo: la cámara, el selector de fotos de Android 13, la lupa al arrastrar y el tiempo de guardado con una foto real.
 - Sigue: F5-T4.
+
+## 2026-12-16 · F5-T4 · Compartir
+
+- Hecho: botón **Enviar al cliente** en el resultado, con tres maneras: "PDF para el cliente", "Imagen para WhatsApp" (tarjeta de 1080 × 1350 con el dibujo o el montaje, el título, el total, el nombre del taller, "Imagen ilustrativa" y, si hay datos de ejemplo, "Precios de EJEMPLO") y "PDF con hoja del taller". Abre la hoja de compartir del teléfono con `Presupuesto <folio>.pdf` o `.png`. Al mandar un borrador para el cliente, pregunta "¿Lo marcas como enviado?". Si se acepta, el trabajo queda congelado y el resultado y el formulario pasan a solo lectura. En un trabajo ya enviado con una opción nueva, congela esa opción. El PDF, la imagen y el modo cliente usan el montaje más reciente de la opción. El modo cliente tiene el selector "Foto | Plano". En Ajustes → Mi taller ya se elige y se quita el **logo**, que sale en el encabezado del PDF. Lo programaron dos implementadores en paralelo.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1819 pruebas en verde, oráculo `ok` y el APK compila. Las pruebas con el doble de `Compartidor` comparten un PDF que empieza con `%PDF` y lleva el folio en el nombre, y "Marcar como enviado" congela el trabajo. El director revisó la imagen para WhatsApp en imagen.
+- Decisiones: D-045 (el logo va dentro de los datos del taller, en base64, para que viaje en el respaldo). El director agregó `pasarASoloLectura` al controlador, porque el formulario de abajo seguía dejando editar un trabajo ya congelado. Puso la letra de la app en la imagen para WhatsApp. Cerró un proceso de pruebas huérfano que bloqueaba la base de datos de prueba.
+- Sin verificar en dispositivo: la hoja de compartir real, que WhatsApp reciba el PDF y la imagen, y elegir el logo de la galería.
+- Sigue: cierre de la fase 5.

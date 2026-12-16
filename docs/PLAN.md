@@ -218,7 +218,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   `construirPdf` con fuente incluida, tres presentaciones y página interna.
   *Hecho cuando:* pasan las pruebas de §5.
 
-- [ ] **F5-T4 · Compartir** · I
+- [x] **F5-T4 · Compartir** · I
   PDF e imagen de 1080 × 1350. Al compartir un borrador, ofrece marcarlo como enviado.
   *Hecho cuando:* prueba con el doble de `Compartidor`; el envío congela.
 
