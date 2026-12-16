@@ -230,7 +230,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   `calcularHomografia`. §4.
   *Hecho cuando:* pasan las tres pruebas de §4.
 
-- [ ] **F5-T7 · Montaje sobre la foto** · I
+- [x] **F5-T7 · Montaje sobre la foto** · I
   Tomar o elegir la foto, cuatro puntos con lupa, opacidad y guardar.
   *Hecho cuando:* prueba de widget con una foto de prueba; la imagen compuesta se guarda como foto `montaje` con sus puntos.
 

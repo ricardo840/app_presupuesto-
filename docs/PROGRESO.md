@@ -504,3 +504,11 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-043, se sale manteniendo presionado "Salir". El director puso el plano sobre una tarjeta, porque el fondo de los textos de las cotas no combinaba con el de la pantalla. La herramienta de fotos ahora también retrata el modo cliente.
 - Sin verificar en dispositivo: la pantalla completa sin barras y el botón atrás de Android.
 - Sigue: F5-T7 y después F5-T4.
+
+## 2026-12-16 · F5-T7 · Montaje sobre la foto
+
+- Hecho: botón **Montar en la foto** en el resultado. Pregunta si se toma la foto o se elige de la galería. Encima de la foto pone el dibujo del trabajo con cuatro puntos, que se arrastran a las esquinas del vano con una lupa, y el dibujo cae en perspectiva. Lleva control de opacidad y de acabado (negro, gris, blanco, café) y la leyenda "Imagen ilustrativa". Con tres puntos en línea avisa y no deja guardar. Al guardar, la imagen compuesta (1600 px como máximo) queda como foto `montaje` de la opción, con sus cuatro puntos, la opacidad y el acabado. Lo programó el implementador.
+- Verificación: en una copia limpia, formato sin cambios, `flutter analyze` limpio, `flutter test` 1787 pruebas en verde, oráculo `ok` y el APK compila. El director probó con una foto de una pared con una ventana en perspectiva: la reja cae sobre la ventana y la imagen guardada la conserva.
+- Decisiones: D-044 (paquete `image_picker`; el acabado empieza en negro, que lo cambió el director porque el gris casi no se veía sobre el vidrio). El PDF, la imagen para WhatsApp y el modo cliente usarán el montaje más reciente de la opción (F5-T4).
+- Sin verificar en dispositivo: la cámara, el selector de fotos de Android 13, la lupa al arrastrar y el tiempo de guardado con una foto real.
+- Sigue: F5-T4.
