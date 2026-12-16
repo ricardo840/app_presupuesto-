@@ -99,6 +99,13 @@ abstract final class TextosPresupuesto {
   static const String formaSinTotal = 'No se puede calcular';
   static const String pestanaPlano = 'Plano';
   static const String pestanaArmado = 'Armado';
+  static const String pestana3d = '3D';
+  static const String vista3dNoDisponible = 'El 3D se ve en el teléfono';
+  static const String vista3dError = 'No se pudo mostrar el 3D.';
+  static const String vista3dFrente = 'Frente';
+  static const String vista3dTresCuartos = 'Tres cuartos';
+  static const String vista3dDescripcion =
+      'Vista en 3D del trabajo. Se gira con el dedo y se acerca con dos dedos.';
   static const String pestanaDesglose = 'Desglose';
   static const String pestanaMateriales = 'Materiales';
   static const String pestanaCortes = 'Cortes';

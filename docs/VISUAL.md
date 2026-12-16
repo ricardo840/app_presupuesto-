@@ -84,7 +84,7 @@ Escena construirEscena(ModeloPiezas modelo, Catalogo catalogo, Acabado acabado);
 
 ### Visor
 
-Una página local en `assets/visor3d/` con three.js incluido, dentro de un `WebView`. La app le habla por un canal de mensajes:
+Una página local en `assets/visor3d/` con three.js incluido (0.187.0, MIT), dentro de un `WebView`. La sirve un servidor HTTP de la app en `127.0.0.1`, porque el WebView no carga módulos desde `file://` (D-046). La app le habla por un canal de mensajes:
 
 | Mensaje | Efecto |
 |---|---|

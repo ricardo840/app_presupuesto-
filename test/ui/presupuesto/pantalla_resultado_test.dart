@@ -361,6 +361,23 @@ void main() {
     expect(find.text('Desglose'), findsWidgets);
     expect(find.text('Armado'), findsNothing);
     expect(find.text('Plano'), findsNothing);
+    expect(find.text('3D'), findsNothing);
+    await _cerrar(t);
+  });
+
+  testWidgets('3D: la reja tiene la pestaña justo después de Plano', (t) async {
+    final db = await baseConDorados();
+    await _abrir(t, db, _datosDeDorado('reja_1200x1000'));
+    final plano = t.getTopLeft(find.text('Plano'));
+    final tres = t.getTopLeft(find.text('3D'));
+    final armado = t.getTopLeft(find.text('Armado'));
+    bool despues(Offset a, Offset b) =>
+        b.dy > a.dy || (b.dy == a.dy && b.dx > a.dx);
+    expect(despues(plano, tres), isTrue);
+    expect(despues(tres, armado), isTrue);
+    // Fuera del teléfono no hay WebView: la pestaña lo avisa.
+    await _tocar(t, find.text('3D'));
+    expect(find.text('El 3D se ve en el teléfono'), findsOneWidget);
     await _cerrar(t);
   });
 

@@ -20,12 +20,27 @@ import '../datos/repositorios/proyectos.dart';
 import '../datos/respaldo/servicio_respaldo.dart';
 import '../datos/semillas.dart';
 import 'capacidades/selector_de_fotos.dart';
+import 'capacidades/servidor_visor.dart';
 import 'version.dart';
 
 /// Cámara y galería. Las pruebas lo sustituyen con `overrides`.
 final selectorDeFotosProvider = Provider<SelectorDeFotos>(
   (ref) => const SelectorDeFotosReal(),
 );
+
+/// El visor 3D usa un WebView, que solo existe en Android e iOS. Las pruebas
+/// lo cambian con `overrides`.
+final visor3dDisponibleProvider = Provider<bool>(
+  (ref) => Platform.isAndroid || Platform.isIOS,
+);
+
+/// Servidor local de la página del visor 3D: se queda vivo y se cierra al
+/// descartarse el proveedor.
+final servidorVisorProvider = FutureProvider<ServidorVisor>((ref) async {
+  final servidor = await ServidorVisor.iniciar(rootBundle);
+  ref.onDispose(servidor.cerrar);
+  return servidor;
+});
 
 final relojProvider = Provider<Reloj>((ref) => relojDelSistema);
 

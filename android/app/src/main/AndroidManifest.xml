@@ -1,8 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- El visor 3D abre un servidor en el mismo teléfono (D-046) y Android
+         pide este permiso hasta para eso; la IA de la fase 7 también lo usa. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="LinForge"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:networkSecurityConfig="@xml/network_security_config">
         <activity
             android:name=".MainActivity"
             android:exported="true"

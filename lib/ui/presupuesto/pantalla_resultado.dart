@@ -29,6 +29,7 @@ import 'proveedores_presupuesto.dart';
 import 'proveedores_resultado.dart';
 import 'rutas_presupuesto.dart';
 import 'textos_presupuesto.dart';
+import 'vista_3d.dart';
 import 'vista_armado.dart';
 import 'vista_plano.dart';
 import 'vistas_resultado.dart';
@@ -163,10 +164,10 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
       catalogo: e.catalogo,
       unidad: unidad,
     );
-    // El plano y el armado van primero y solo si hay dibujo (no en el trabajo
+    // El plano, el 3D y el armado van primero y solo si hay dibujo (no en el trabajo
     // libre).
     final vistas = [
-      if (dibujo != null) ...[_Vista.plano, _Vista.armado],
+      if (dibujo != null) ...[_Vista.plano, _Vista.vista3d, _Vista.armado],
       ..._Vista.sinPlano,
     ];
     final vista = vistas.contains(_vista) ? _vista : _Vista.desglose;
@@ -174,6 +175,10 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
     final medicion = resultado.medicion;
     final Widget cuerpo = switch (vista) {
       _Vista.plano => PlanoGrande(dibujo: dibujo!),
+      _Vista.vista3d =>
+        modelo == null
+            ? const SizedBox.shrink()
+            : vista3dDelTrabajo(modelo: modelo, catalogo: entrada.catalogo),
       _Vista.armado => VistaArmado(
         dibujo:
             planoDelTrabajo(
@@ -467,6 +472,7 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
 /// Pestañas del resultado, en el orden en que se muestran.
 enum _Vista {
   plano(TextosPresupuesto.pestanaPlano),
+  vista3d(TextosPresupuesto.pestana3d),
   armado(TextosPresupuesto.pestanaArmado),
   desglose(TextosPresupuesto.pestanaDesglose),
   materiales(TextosPresupuesto.pestanaMateriales),
