@@ -242,7 +242,7 @@ Dejar un proyecto de Flutter que compila, con análisis estricto y las pruebas d
   `construirEscena` y catálogo de acabados.
   *Hecho cuando:* para los dorados, el número y tipo de elementos coincide y cada barra conserva sus extremos.
 
-- [ ] **F6-T2 · Visor** · D→I
+- [x] **F6-T2 · Visor** · D→I
   Página local con three.js incluido (versión fija y licencia), mensajes de la tabla, luces, sombras y órbita.
   *Hecho cuando:* la página abre sin red en un navegador con una escena de prueba; la pestaña 3D la muestra; queda en "Sin verificar en dispositivo" lo que no se pudo ver.
 
