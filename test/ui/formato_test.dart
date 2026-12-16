@@ -205,9 +205,11 @@ void main() {
       );
       expect(
         sinPartirMedidas('Reja de ventana 1.20 × 1.00 m'),
-        'Reja de ventana 1.20 × 1.00 m',
+        'Reja de ventana 1.20 × 1.00${_n}m',
       );
+      expect(sinPartirMedidas('Solera de 3 mm'), 'Solera de 3${_n}mm');
       expect(sinPartirMedidas('Reja de 2 hojas'), 'Reja de 2 hojas');
+      expect(sinPartirMedidas('Portón de 2 metros'), 'Portón de 2 metros');
     });
 
     test('ancho por alto lleva la unidad una vez', () {
