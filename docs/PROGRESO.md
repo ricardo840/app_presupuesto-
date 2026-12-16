@@ -520,3 +520,42 @@ Todavía no hay pantallas, así que la app se ve igual. El teléfono no estaba c
 - Decisiones: D-045 (el logo va dentro de los datos del taller, en base64, para que viaje en el respaldo). El director agregó `pasarASoloLectura` al controlador, porque el formulario de abajo seguía dejando editar un trabajo ya congelado. Puso la letra de la app en la imagen para WhatsApp. Cerró un proceso de pruebas huérfano que bloqueaba la base de datos de prueba.
 - Sin verificar en dispositivo: la hoja de compartir real, que WhatsApp reciba el PDF y la imagen, y elegir el logo de la galería.
 - Sigue: cierre de la fase 5.
+
+## 2026-12-16 · Cierre de fase 5
+
+- Hecho: el presupuesto ya se puede enseñar y enviar.
+  - El dibujo del trabajo con sus medidas en pulgadas sale en el formulario y en el resultado, y se acerca con los dedos.
+  - Hay un plano de armado con cada pieza marcada por letra y su lista.
+  - El PDF lleva logo, datos del taller, dibujo, precio en el nivel de detalle elegido y condiciones, y se puede sacar con una hoja aparte para el taller.
+  - Hay una imagen para WhatsApp.
+  - El modo cliente es una pantalla limpia, sin costos, de la que se sale manteniendo presionado.
+  - El dibujo se monta en perspectiva sobre la foto de la casa del cliente.
+  - Al mandar un borrador, la app ofrece marcarlo como enviado, y así queda congelado.
+- Verificación: `verify` completo en una copia limpia de `fase-5`. Formato sin cambios, `flutter analyze` limpio, 1819 pruebas en verde y oráculo `ok` en los 9 dorados. `flutter build apk --debug` compila. El director revisó en imagen el plano, el armado, el PDF (las dos hojas), el modo cliente (claro y oscuro), la imagen para WhatsApp y el montaje con una foto de prueba.
+- Requisitos de `docs/ESPECIFICACION.md` §5 que toca la fase 5:
+  - R-11 (plano 2D con cotas): `lib/visual/plano/`, en `test/visual/plano/plano_test.dart` y `disposicion_test.dart`. En pantalla está en `test/ui/presupuesto/plano_pantallas_test.dart`. El plano de armado está en `armado_test.dart`.
+  - R-13 (montaje sobre la foto): `lib/visual/montaje/` y `lib/ui/montaje/`, en `test/visual/montaje/homografia_test.dart` y `componer_montaje_test.dart` y en `test/ui/montaje/pantalla_montaje_test.dart`.
+  - R-14 (PDF e imagen en tres niveles de detalle): `lib/visual/pdf/` y `lib/visual/compartir/tarjeta.dart`, en `test/visual/pdf/construir_pdf_test.dart` (modos conceptos y total; el de categorías sale de la misma presentación) y `test/visual/compartir/tarjeta_test.dart`. Compartir está en `test/ui/presupuesto/envio_test.dart`.
+  - R-15 (modo cliente): `lib/ui/presupuesto/pantalla_cliente.dart`, en `test/ui/presupuesto/pantalla_cliente_test.dart` y `logica_cliente_test.dart`.
+  - R-27 (datos del negocio y condiciones en el PDF): `lib/ui/presupuesto/logica_envio.dart`, en `test/ui/presupuesto/logica_envio_test.dart`. El logo está en `test/ui/ajustes/logica_logo_test.dart`.
+  - R-25 (sin conexión): el PDF, la imagen, el montaje y el modo cliente funcionan sin red. La letra va incluida.
+- Decisiones: D-042 (`pdf` y la letra Roboto), D-043 (se sale del modo cliente manteniendo presionado "Salir"), D-044 (`image_picker`; el montaje empieza en negro) y D-045 (el logo va dentro de los datos del taller).
+- Pendiente:
+  - Si Android cierra la app mientras la cámara está abierta, esa foto se pierde (D-044).
+  - El acabado del montaje cambia solo el color del dibujo plano. El 3D de la fase 6 lo hará con volumen.
+  - Las columnas de las tablas de la hoja del taller están escritas en el código de envío y no en el archivo de textos. No afecta nada.
+- La fase 6 está bien ordenada y no cambia. La fase 6 sigue sin esperar la revisión, como pidió Lino (D-035).
+
+### Para probar en el teléfono — fase 5
+
+1. Ajustes → Mi taller: escribe el nombre del taller y tu teléfono, toca "Elegir logo" y escoge una imagen de la galería. → Se ve el logo chico debajo; al salir y volver sigue ahí.
+2. Abre un presupuesto de reja y toca "Ver resultado" → "Enviar al cliente" → "PDF para el cliente". → Se abre la hoja para compartir con "Presupuesto 2026-00XX.pdf"; mándalo a WhatsApp (a ti mismo). Ábrelo: logo, taller, folio, fecha, el dibujo con medidas en pulgadas, el precio y las condiciones.
+3. Al volver de compartir, la app pregunta "¿Lo marcas como enviado?". Toca "Todavía no". → El trabajo sigue en borrador y se puede editar.
+4. Repite con "Imagen para WhatsApp". → Llega una imagen vertical con el dibujo, el nombre, el precio grande y el nombre del taller. Esta vez toca "Marcar como enviado". → El resultado queda de solo lectura, y al regresar al formulario tampoco deja cambiar nada.
+5. En otro trabajo: "Enviar al cliente" → "PDF con hoja del taller". → El PDF trae una segunda hoja "Para el taller": el dibujo con letras, la lista de piezas, la de compra y la de cortes. No pregunta si se envió.
+6. En el resultado toca "Montar en la foto" → "Tomar foto" y fotografía una ventana de tu casa. → Aparece el dibujo encima con cuatro puntos; arrastra cada uno a una esquina de la ventana (sale una lupa mientras arrastras) y el dibujo se acomoda en perspectiva. Prueba la opacidad y los colores. Toca "Guardar". → "Montaje guardado".
+7. Prueba también "Elegir de la galería" con una foto que ya tengas. → Igual que el paso 6.
+8. Toca "Enseñar al cliente". → Pantalla completa, sin barras de arriba ni de abajo, con la foto del montaje; arriba, "Foto | Plano" cambia al dibujo. No aparecen costos ni utilidad.
+9. En el modo cliente toca "Salir" una vez y luego usa el botón o el gesto de atrás del teléfono. → No sale; solo avisa "Mantén presionado para salir". Mantén presionado "Salir". → Sale.
+10. Comparte después un PDF del trabajo con montaje. → La imagen del PDF es la foto con la reja montada, no el dibujo.
+11. Pon el teléfono en modo avión y repite el paso 2. → El PDF se arma igual (mandarlo sí necesita red).
