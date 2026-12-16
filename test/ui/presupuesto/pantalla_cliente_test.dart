@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:linforge/app/claves.dart';
 import 'package:linforge/app/proveedores.dart';
+import 'package:linforge/datos/modelos/proyecto.dart';
 import 'package:linforge/ui/estilo.dart';
 import 'package:linforge/ui/montaje/pantalla_montaje.dart';
 import 'package:linforge/ui/montaje/rutas_montaje.dart';
@@ -28,6 +31,7 @@ Future<GoRouter> _abrir(
   Banco b,
   int proyecto, {
   int? opcion,
+  Carpetas? carpetas,
 }) async {
   configurarPantalla(t, tamano: const Size(400, 800));
   _modos.clear();
@@ -60,6 +64,8 @@ Future<GoRouter> _abrir(
       overrides: [
         baseProvider.overrideWithValue(b.db),
         relojProvider.overrideWithValue(() => ahoraDePrueba),
+        if (carpetas != null)
+          carpetasProvider.overrideWith((ref) async => carpetas),
       ],
       child: CupertinoApp.router(
         routerConfig: router,
@@ -111,6 +117,53 @@ void main() {
     }
     // Entró en pantalla completa.
     expect(_modos, contains('SystemUiMode.immersiveSticky'));
+  });
+
+  testWidgets('con una foto de montaje se ve la foto y el selector pasa al '
+      'plano', (t) async {
+    final y = await b.trabajo('Reja');
+    final o = (await b.repo.opciones(y.id)).single;
+    final temporal = Directory.systemTemp.createTempSync('linforge_cliente_');
+    addTearDown(() {
+      try {
+        temporal.deleteSync(recursive: true);
+      } on FileSystemException {
+        // Un temporal que no se borra no invalida la prueba.
+      }
+    });
+    File('${temporal.path}/m1.png').writeAsBytesSync(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      ),
+    );
+    await b.repo.agregarFoto(
+      y.id,
+      tipo: TipoFoto.montaje,
+      ruta: 'm1.png',
+      opcionId: o.id,
+    );
+    await _abrir(
+      t,
+      b,
+      y.id,
+      carpetas: Carpetas(fotos: temporal, respaldos: temporal),
+    );
+
+    expect(find.byKey(const Key('montaje_cliente')), findsOneWidget);
+    expect(find.byKey(const Key('plano_cliente')), findsNothing);
+    expect(find.text('Foto'), findsOneWidget);
+
+    await t.tap(find.text('Plano'));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('montaje_cliente')), findsNothing);
+    expect(find.byKey(const Key('plano_cliente')), findsOneWidget);
+  });
+
+  testWidgets('sin montaje no hay selector de foto', (t) async {
+    final y = await b.trabajo('Reja');
+    await _abrir(t, b, y.id);
+    expect(find.byKey(const Key('montaje_cliente')), findsNothing);
+    expect(find.text('Foto'), findsNothing);
   });
 
   testWidgets('tocar Salir avisa y no sale; mantener presionado sí', (t) async {

@@ -137,3 +137,6 @@ La especificación pide "un gesto deliberado" y no dice cuál. Hay un botón peq
 
 **D-044 · 2026-12-16 · Fotos con `image_picker`; el montaje arranca en negro.**
 Para el montaje sobre la foto (F5-T7): `image_picker` 1.2.4 (Apache-2.0 y BSD-3) toma la foto con la cámara o la elige de la galería. Pide Android 7 (minSdk 24), igual que la app, y no necesita permisos ni cambios en el manifiesto; en Android 13 usa el selector de fotos del sistema. Vive detrás de `SelectorDeFotos` con su doble. Se pide la foto a 2048 px como máximo para gastar menos memoria, y la imagen compuesta se guarda en PNG de 1600 px como máximo. El acabado del dibujo empieza en negro, el color más común en herrería; también hay gris, blanco y café. Queda pendiente: si Android cierra la app mientras la cámara está abierta, esa foto se pierde y hay que tomarla otra vez.
+
+**D-045 · 2026-12-16 · El logo del taller va dentro de los datos del negocio.**
+El respaldo solo lleva las fotos que nombra la tabla `fotos`, y el logo no es de ningún proyecto. Por eso `negocio.logo` guarda el PNG en base64 dentro del mismo documento de `ajustes_app`, y viaja en el respaldo sin cambiarlo. Se reduce a 512 px por el lado más largo al elegirlo, así que pesa poco. `DatosNegocio.logoPng` lo devuelve en bytes, o `null` si no hay o está dañado.

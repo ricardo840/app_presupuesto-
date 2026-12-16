@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/proveedores.dart';
 import '../../datos/modelos/configuracion.dart';
 import '../../visual/plano/pintor_plano.dart';
 import '../componentes/componentes.dart';
@@ -15,6 +17,7 @@ import 'proveedores_presupuesto.dart';
 import 'proveedores_resultado.dart';
 import 'textos_presupuesto.dart';
 import 'vista_plano.dart';
+import 'vistas_resultado.dart' show SelectorPestanas;
 
 /// Modo cliente: pantalla completa y limpia con el plano, la descripción y el
 /// precio de cada opción. Solo se sale con un gesto deliberado: mantener
@@ -86,6 +89,7 @@ class _EstadoCliente extends ConsumerState<PantallaCliente> {
       final paginas = armarPaginasCliente(
         tituloTrabajo: datos.requireValue.titulo,
         opciones: datos.requireValue.opciones,
+        fotos: datos.requireValue.fotos,
         registro: registro,
         unidad: unidad,
         esEjemplo: (x) => usaDatosDeEjemplo(
@@ -108,7 +112,13 @@ class _EstadoCliente extends ConsumerState<PantallaCliente> {
         );
         cuerpo = PageView(
           controller: _controlador,
-          children: [for (final x in paginas) _Pagina(pagina: x)],
+          children: [
+            for (final x in paginas)
+              _Pagina(
+                pagina: x,
+                carpetaFotos: ref.watch(carpetasProvider).value?.fotos,
+              ),
+          ],
         );
       }
     }
@@ -205,15 +215,28 @@ class _BotonSalir extends StatelessWidget {
   );
 }
 
-class _Pagina extends StatelessWidget {
-  const _Pagina({required this.pagina});
+class _Pagina extends StatefulWidget {
+  const _Pagina({required this.pagina, this.carpetaFotos});
 
   final PaginaCliente pagina;
+  final Directory? carpetaFotos;
+
+  @override
+  State<_Pagina> createState() => _EstadoPagina();
+}
+
+class _EstadoPagina extends State<_Pagina> {
+  /// Con montaje, la página arranca en la foto.
+  bool _foto = true;
 
   @override
   Widget build(BuildContext context) {
+    final pagina = widget.pagina;
     final alto = MediaQuery.sizeOf(context).height;
     final plano = pagina.plano;
+    final ruta = pagina.rutaMontaje;
+    final carpeta = widget.carpetaFotos;
+    final hayFoto = ruta != null && carpeta != null;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         Espacio.l,
@@ -244,8 +267,26 @@ class _Pagina extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Espacio.s),
+          if (hayFoto && plano != null) ...[
+            SelectorPestanas(
+              etiquetas: const [
+                TextosPresupuesto.clienteFoto,
+                TextosPresupuesto.clientePlano,
+              ],
+              elegida: _foto ? 0 : 1,
+              alElegir: (i) => setState(() => _foto = i == 0),
+            ),
+            const SizedBox(height: Espacio.s),
+          ],
           Expanded(
-            child: plano == null
+            child: hayFoto && (_foto || plano == null)
+                ? Image.file(
+                    File('${carpeta.path}/$ruta'),
+                    key: const Key('montaje_cliente'),
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  )
+                : plano == null
                 ? const SizedBox.shrink()
                 : Semantics(
                     label: plano.descripcion,

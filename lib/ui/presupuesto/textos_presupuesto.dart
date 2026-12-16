@@ -213,4 +213,31 @@ abstract final class TextosPresupuesto {
   static const String clienteIva = 'IVA';
   static const String clienteSinNada = 'No hay nada que enseñar todavía.';
   static String clienteOpcion(int n, int de) => 'Opción $n de $de';
+  static const String clienteFoto = 'Foto';
+  static const String clientePlano = 'Plano';
+
+  // Enviar al cliente
+  static const String enviarAlCliente = 'Enviar al cliente';
+  static const String enviarPdfCliente = 'PDF para el cliente';
+  static const String enviarImagen = 'Imagen para WhatsApp';
+  static const String enviarPdfTaller = 'PDF con hoja del taller';
+  static const String envioNoDisponible =
+      'Este teléfono no puede abrir la hoja de compartir.';
+  static const String envioNoSePudo =
+      'No se pudo armar o compartir el archivo. Intenta de nuevo.';
+  static const String envioTituloCompartir = 'Presupuesto';
+  static const String envioPreguntaTitulo = '¿Lo marcas como enviado?';
+  static const String envioPreguntaMensaje =
+      'El precio ya no cambiará aunque suban los materiales.';
+  static const String envioMarcar = 'Marcar como enviado';
+  static const String envioTodaviaNo = 'Todavía no';
+  static const String envioNoSeMarco =
+      'No se pudo marcar como enviado. Inténtalo desde el trabajo.';
+  static const String envioAnticipo = 'Anticipo';
+  static const String envioVigencia = 'Vigencia';
+  static const String envioEntrega = 'Tiempo de entrega';
+  static const String envioGarantia = 'Garantía';
+  static const String envioNotas = 'Notas';
+  static const String envioListaCompra = 'Lista de compra';
+  static const String envioCortes = 'Cortes por tramo';
 }

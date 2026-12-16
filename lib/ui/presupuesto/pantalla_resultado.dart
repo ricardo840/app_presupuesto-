@@ -4,7 +4,9 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app/capacidades/compartidor.dart';
 import '../../app/proveedores.dart';
+import '../../datos/estados.dart';
 import '../../datos/modelos/configuracion.dart';
 import '../../motor/error_motor.dart';
 import '../../motor/plantillas/descripcion.dart';
@@ -16,7 +18,9 @@ import '../proyectos/rutas_proyectos.dart';
 import '../formato.dart';
 import '../montaje/rutas_montaje.dart';
 import '../textos.dart';
+import 'envio.dart';
 import 'estado_edicion.dart';
+import 'logica_envio.dart';
 import 'logica_formulario.dart';
 import 'logica_plano.dart';
 import 'logica_resultado.dart';
@@ -252,6 +256,13 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
         cuerpo,
         const SizedBox(height: Espacio.xl),
         if (e.proyectoId != null && e.opcionId != null) ...[
+          if (!e.hayErrores) ...[
+            BotonSecundario(
+              texto: TextosPresupuesto.enviarAlCliente,
+              alTocar: _ocupado ? null : () => _enviar(e),
+            ),
+            const SizedBox(height: Espacio.s),
+          ],
           BotonSecundario(
             texto: TextosPresupuesto.ensenarAlCliente,
             alTocar: _ocupado
@@ -309,6 +320,62 @@ class _EstadoResultado extends ConsumerState<PantallaResultado> {
     if (!mounted) return;
     setState(() => _ocupado = false);
     unawaited(context.push(ruta));
+  }
+
+  /// Elige qué mandar, lo arma y abre la hoja de compartir. Si era para el
+  /// cliente, ofrece marcar el trabajo como enviado.
+  Future<void> _enviar(EstadoEdicion e) async {
+    if (_ocupado) return;
+    if (!ref.read(compartidorProvider).disponible) {
+      await avisar(context, TextosPresupuesto.envioNoDisponible);
+      return;
+    }
+    final tipo = await elegirTipoDeEnvio(context);
+    if (tipo == null || !mounted) return;
+    setState(() => _ocupado = true);
+    String? problema;
+    try {
+      await ref
+          .read(controladorEdicionProvider(widget.args).notifier)
+          .forzarGuardado();
+      await compartirPresupuesto(ref, tipo, e);
+    } on Object {
+      problema = TextosPresupuesto.envioNoSePudo;
+    }
+    if (!mounted) return;
+    setState(() => _ocupado = false);
+    if (problema != null) {
+      await avisar(context, problema);
+      return;
+    }
+    if (tipo != TipoDeEnvio.pdfTaller) await _ofrecerMarcarEnviado(e);
+  }
+
+  Future<void> _ofrecerMarcarEnviado(EstadoEdicion e) async {
+    final repo = ref.read(proyectosProvider);
+    final proyecto = await repo.porId(e.proyectoId!);
+    final opcion = await repo.opcion(e.opcionId!);
+    if (proyecto == null || opcion == null || !mounted) return;
+    final accion = accionTrasEnviar(proyecto.estado, opcion.congelada);
+    if (accion == AccionTrasEnviar.ninguna) return;
+    if (!await preguntarSiMarcaEnviado(context) || !mounted) return;
+    try {
+      if (accion == AccionTrasEnviar.marcarEnviado) {
+        await repo.cambiarEstado(proyecto.id, EstadoTrabajo.enviado);
+      } else {
+        await repo.reenviar(proyecto.id);
+      }
+    } on Object {
+      if (mounted) await avisar(context, TextosPresupuesto.envioNoSeMarco);
+      return;
+    }
+    // Ya está congelada: el resultado y el formulario de abajo, que comparten
+    // el controlador, pasan a solo lectura.
+    ref.invalidate(proyectoDelResultadoProvider(proyecto.id));
+    ref.invalidate(opcionesParaClienteProvider(proyecto.id));
+    ref
+        .read(controladorEdicionProvider(widget.args).notifier)
+        .pasarASoloLectura();
   }
 
   Future<void> _ajustar() => Navigator.of(context).push<void>(

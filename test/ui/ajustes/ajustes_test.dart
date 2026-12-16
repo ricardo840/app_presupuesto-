@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -8,8 +10,11 @@ import 'package:linforge/datos/repositorios/ajustes.dart';
 import 'package:linforge/motor/catalogo/catalogo.dart';
 import 'package:linforge/motor/catalogo/calibres.dart';
 import 'package:linforge/ui/formato.dart';
+import 'package:linforge/app/proveedores.dart';
 
+import '../../app/capacidades/dobles.dart';
 import '../soporte_ui.dart';
+import 'logica_logo_test.dart' show pngDePrueba;
 
 const _medio = Duration(milliseconds: 600);
 
@@ -112,6 +117,85 @@ Future<EntornoApp> _reabrir(WidgetTester tester, BaseDatos base) async {
 
 void main() {
   group('Mi taller', () {
+    testWidgets('elegir logo lo muestra y lo guarda; quitar logo lo borra', (
+      tester,
+    ) async {
+      final doble = SelectorDeFotosDoble();
+      final e = await montarApp(
+        tester,
+        overrides: [selectorDeFotosProvider.overrideWithValue(doble)],
+      );
+      doble.foto = (await tester.runAsync(() => pngDePrueba(80, 40)))!;
+      await tocarPestana(tester, 'Ajustes');
+      await _abrir(tester, 'Mi taller');
+      await _ver(tester, find.text('Sin logo'));
+      expect(find.text('Quitar logo'), findsNothing);
+
+      await _ver(tester, find.text('Elegir logo'));
+      await tester.tap(find.text('Elegir logo'));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await _avanzar(tester);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await _avanzar(tester);
+
+      expect(find.text('Sin logo'), findsNothing);
+      expect(find.byType(Image), findsOneWidget);
+      var d = DatosNegocio.fromJson(
+        await RepositorioAjustes(e.base).leer(ClaveAjuste.negocio),
+      );
+      expect(d.logoPng, isNotNull);
+
+      await _tocar(tester, 'Quitar logo');
+      await _avanzar(tester);
+      expect(find.text('Sin logo'), findsOneWidget);
+      d = DatosNegocio.fromJson(
+        await RepositorioAjustes(e.base).leer(ClaveAjuste.negocio),
+      );
+      expect(d.logo, isNull);
+    });
+
+    testWidgets('sin galería sale el aviso', (tester) async {
+      await montarApp(
+        tester,
+        overrides: [
+          selectorDeFotosProvider.overrideWithValue(
+            SelectorDeFotosDoble(disponible: false),
+          ),
+        ],
+      );
+      await tocarPestana(tester, 'Ajustes');
+      await _abrir(tester, 'Mi taller');
+      await _tocar(tester, 'Elegir logo');
+      expect(find.textContaining('no puede abrir la galería'), findsOneWidget);
+    });
+
+    testWidgets('una foto ilegible avisa y no guarda nada', (tester) async {
+      final e = await montarApp(
+        tester,
+        overrides: [
+          selectorDeFotosProvider.overrideWithValue(
+            SelectorDeFotosDoble(foto: Uint8List.fromList([1, 2, 3])),
+          ),
+        ],
+      );
+      await tocarPestana(tester, 'Ajustes');
+      await _abrir(tester, 'Mi taller');
+      await _ver(tester, find.text('Elegir logo'));
+      await tester.tap(find.text('Elegir logo'));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await _avanzar(tester);
+      expect(find.textContaining('No se pudo leer esa foto'), findsOneWidget);
+      final d = DatosNegocio.fromJson(
+        await RepositorioAjustes(e.base).leer(ClaveAjuste.negocio),
+      );
+      expect(d.logo, isNull);
+    });
     testWidgets('lo escrito se guarda solo, dice Guardado y sobrevive al '
         'reabrir', (tester) async {
       final e = await montarApp(tester);

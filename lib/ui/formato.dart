@@ -325,3 +325,24 @@ String fecha(DateTime f) {
   final l = f.toLocal();
   return '${l.day} ${_meses[l.month - 1]} ${l.year}';
 }
+
+const List<String> _mesesLargos = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
+
+/// `16 de diciembre de 2026`, en hora local: la fecha del PDF.
+String fechaLarga(DateTime f) {
+  final l = f.toLocal();
+  return '${l.day} de ${_mesesLargos[l.month - 1]} de ${l.year}';
+}

@@ -105,6 +105,16 @@ class ControladorEdicion extends Notifier<EstadoEdicion> {
     if (!_cerrado && ref.mounted) state = nuevo;
   }
 
+  /// La opción se acaba de congelar (se marcó como enviada): el formulario y
+  /// el resultado, que comparten este controlador, dejan de editar. Lo
+  /// pendiente ya se escribió antes de enviar.
+  void pasarASoloLectura() {
+    _timer?.cancel();
+    _timer = null;
+    _sucio = false;
+    if (!_s.soloLectura) _poner(_s.copyWith(soloLectura: true));
+  }
+
   void _alError(Object e) {
     if (_s.cargando) _poner(_s.copyWith(cargando: false, errorCarga: e));
   }

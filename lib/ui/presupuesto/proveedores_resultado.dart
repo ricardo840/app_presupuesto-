@@ -1,12 +1,17 @@
 /// Proveedores propios de la pantalla de resultado.
 library;
 
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../../app/proveedores.dart';
 import '../../datos/modelos/configuracion.dart';
 import '../../datos/modelos/proyecto.dart';
 import '../../datos/presupuestos.dart';
+import '../../visual/pdf/datos_pdf.dart';
+import '../../visual/pdf/fuentes_pdf.dart';
 
 /// Tarifas del usuario: dan nombre a lo que usan las fórmulas.
 final tarifasDelResultadoProvider = StreamProvider<List<Tarifa>>(
@@ -26,6 +31,7 @@ final opcionesParaClienteProvider = FutureProvider.autoDispose
       ({
         String titulo,
         List<({Opcion opcion, PresupuestoDeOpcion presupuesto})> opciones,
+        List<Foto> fotos,
       }),
       int
     >((ref, id) async {
@@ -33,6 +39,7 @@ final opcionesParaClienteProvider = FutureProvider.autoDispose
       final opciones = await ref.watch(proyectosProvider).opciones(id);
       final servicio = ref.watch(presupuestosProvider);
       return (
+        fotos: await ref.watch(proyectosProvider).fotos(id),
         titulo: proyecto?.titulo ?? '',
         opciones: [
           for (final o in opciones)
@@ -40,3 +47,14 @@ final opcionesParaClienteProvider = FutureProvider.autoDispose
         ],
       );
     });
+
+/// Carpeta temporal donde se escribe el archivo que se comparte. Las pruebas
+/// la sustituyen.
+final carpetaTemporalProvider = FutureProvider<Directory>(
+  (ref) => getTemporaryDirectory(),
+);
+
+/// Roboto para el PDF.
+final fuentesPdfProvider = FutureProvider<FuentesPdf>(
+  (ref) => cargarFuentesPdf(),
+);

@@ -21,6 +21,16 @@ abstract final class TextosAjustes {
   static const String telefono = 'Teléfono';
   static const String correo = 'Correo';
   static const String direccion = 'Dirección';
+  static const String logo = 'Logo';
+  static const String sinLogo = 'Sin logo';
+  static const String elegirLogo = 'Elegir logo';
+  static const String quitarLogo = 'Quitar logo';
+  static const String logoSinGaleria =
+      'Este teléfono no puede abrir la galería, así que no se puede elegir '
+      'un logo desde aquí.';
+  static const String logoIlegible =
+      'No se pudo leer esa foto. Elige otra imagen.';
+  static const String logoSemantica = 'Logo del taller';
 
   // Condiciones
   static const String condicionesAyuda =

@@ -6,7 +6,9 @@ library;
 import '../../datos/modelos/configuracion.dart';
 import '../../datos/modelos/proyecto.dart';
 import '../../datos/presupuestos.dart';
+import '../../motor/catalogo/catalogo.dart';
 import '../../motor/error_motor.dart';
+import '../../motor/medicion/modelo.dart';
 import '../../motor/plantillas/descripcion.dart';
 import '../../motor/plantillas/registro.dart';
 import '../../visual/plano/plano.dart';
@@ -30,6 +32,7 @@ class PaginaCliente {
     this.nombreOpcion,
     this.descripcion,
     this.plano,
+    this.rutaMontaje,
   });
 
   final int opcionId;
@@ -53,6 +56,70 @@ class PaginaCliente {
 
   /// `null` en el trabajo libre, que no tiene dibujo.
   final PlanoDelTrabajo? plano;
+
+  /// Foto de montaje de la opción, relativa a la carpeta de fotos; `null` si
+  /// no hay y se enseña el plano.
+  final String? rutaMontaje;
+}
+
+/// La imagen del trabajo, con una sola regla para el PDF, la imagen y el modo
+/// cliente: la foto de `montaje` más reciente (id mayor) de la opción; si no
+/// hay, `null` y se usa el plano.
+Foto? elegirFotoDeMontaje(List<Foto> fotos, int opcionId) {
+  Foto? mejor;
+  for (final f in fotos) {
+    if (f.tipo != TipoFoto.montaje || f.opcionId != opcionId) continue;
+    if (mejor == null || f.id > mejor.id) mejor = f;
+  }
+  return mejor;
+}
+
+/// La descripción del trabajo en la unidad de Ajustes; `null` si no se puede
+/// escribir (sin modelo o con un error del motor).
+String? descripcionDelTrabajo(
+  PresupuestoDeOpcion presupuesto,
+  RegistroPlantillas registro,
+  UnidadMedida unidad,
+) {
+  final entrada = presupuesto.entrada;
+  final modelo = presupuesto.resultado.modelo;
+  if (entrada == null || modelo == null) return null;
+  try {
+    return describirTrabajo(
+      modelo,
+      completar(registro.porId(entrada.plantilla).esquema, entrada.parametros),
+      entrada.catalogo,
+      datosTrabajo: entrada.datosTrabajo,
+      escribirMedidas: (a, b) => anchoPorAlto(a, b, unidad: unidad),
+    );
+  } on ErrorMotor {
+    return null;
+  }
+}
+
+/// El plano del modo cliente (con cotas, sin marcas); `null` en el trabajo
+/// libre, que no tiene dibujo.
+PlanoDelTrabajo? planoParaCliente(
+  ModeloPiezas modelo,
+  Catalogo catalogo,
+  UnidadMedida unidad,
+) {
+  if (modelo.plantilla == 'libre') return null;
+  final dibujo = construirPlano(
+    modelo,
+    OpcionesPlano(
+      catalogo: catalogo,
+      escribirMedida: (mm) => medida(mm, unidad: unidad),
+      modoCliente: true,
+    ),
+  );
+  return (
+    plano: dibujo,
+    descripcion: TextosPresupuesto.planoDescripcion(
+      medida(modelo.caja.ancho, unidad: unidad),
+      medida(modelo.caja.alto, unidad: unidad),
+    ),
+  );
 }
 
 /// Si el cálculo usa algo marcado como ejemplo: su forma de cobrar, una
@@ -84,6 +151,7 @@ List<PaginaCliente> armarPaginasCliente({
   required RegistroPlantillas registro,
   required UnidadMedida unidad,
   required bool Function(PresupuestoDeOpcion) esEjemplo,
+  List<Foto> fotos = const [],
 }) {
   final validas = [
     for (final o in opciones)
@@ -102,6 +170,7 @@ List<PaginaCliente> armarPaginasCliente({
         registro: registro,
         unidad: unidad,
         esEjemplo: esEjemplo(validas[i].presupuesto),
+        montaje: elegirFotoDeMontaje(fotos, validas[i].opcion.id),
         posicion: validas.length > 1 ? (i + 1, validas.length) : null,
       ),
   ];
@@ -114,45 +183,17 @@ PaginaCliente _pagina({
   required RegistroPlantillas registro,
   required UnidadMedida unidad,
   required bool esEjemplo,
+  required Foto? montaje,
   required (int, int)? posicion,
 }) {
   final entrada = presupuesto.entrada!;
   final pres = presupuesto.presentacion!;
   final modelo = presupuesto.resultado.modelo;
 
-  String? descripcion;
-  PlanoDelTrabajo? plano;
-  if (modelo != null) {
-    try {
-      final esquema = registro.porId(entrada.plantilla).esquema;
-      descripcion = describirTrabajo(
-        modelo,
-        completar(esquema, entrada.parametros),
-        entrada.catalogo,
-        datosTrabajo: entrada.datosTrabajo,
-        escribirMedidas: (a, b) => anchoPorAlto(a, b, unidad: unidad),
-      );
-    } on ErrorMotor {
-      descripcion = null;
-    }
-    if (modelo.plantilla != 'libre') {
-      final dibujo = construirPlano(
-        modelo,
-        OpcionesPlano(
-          catalogo: entrada.catalogo,
-          escribirMedida: (mm) => medida(mm, unidad: unidad),
-          modoCliente: true,
-        ),
-      );
-      plano = (
-        plano: dibujo,
-        descripcion: TextosPresupuesto.planoDescripcion(
-          medida(modelo.caja.ancho, unidad: unidad),
-          medida(modelo.caja.alto, unidad: unidad),
-        ),
-      );
-    }
-  }
+  final descripcion = descripcionDelTrabajo(presupuesto, registro, unidad);
+  final plano = modelo == null
+      ? null
+      : planoParaCliente(modelo, entrada.catalogo, unidad);
 
   return PaginaCliente(
     opcionId: opcion.id,
@@ -172,6 +213,7 @@ PaginaCliente _pagina({
     ],
     esEjemplo: esEjemplo,
     plano: plano,
+    rutaMontaje: montaje?.ruta,
   );
 }
 

@@ -267,5 +267,10 @@ void main() {
       expect(fecha(DateTime(2026, 12, 14)), '14 dic 2026');
       expect(fecha(DateTime(2026, 1, 5)), '5 ene 2026');
     });
+
+    test('fechaLarga escribe el mes completo', () {
+      expect(fechaLarga(DateTime(2026, 12, 16, 12)), '16 de diciembre de 2026');
+      expect(fechaLarga(DateTime(2027, 1, 5, 12)), '5 de enero de 2027');
+    });
   });
 }

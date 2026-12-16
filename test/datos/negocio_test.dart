@@ -20,6 +20,19 @@ void main() {
   ];
 
   group('DatosNegocio', () {
+    test('logoPng lee el base64 y da null si no hay o está dañado', () {
+      expect(const DatosNegocio(logo: 'iVBORw0K').logoPng, [
+        0x89,
+        0x50,
+        0x4E,
+        0x47,
+        0x0D,
+        0x0A,
+      ]);
+      expect(const DatosNegocio().logoPng, isNull);
+      expect(const DatosNegocio(logo: 'no es base64!').logoPng, isNull);
+    });
+
     test('por defecto está vacío y sin logo', () {
       const d = DatosNegocio();
       expect(d.nombre, '');

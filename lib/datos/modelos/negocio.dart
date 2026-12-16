@@ -3,6 +3,9 @@
 /// falta o viene mal toma su valor por defecto, nunca se lanza.
 library;
 
+import 'dart:convert';
+import 'dart:typed_data';
+
 String _texto(Object? v) => v is String ? v : '';
 
 Map<Object?, Object?>? _mapa(Object? v) => v is Map ? v : null;
@@ -39,8 +42,21 @@ class DatosNegocio {
   final String correo;
   final String direccion;
 
-  /// Ruta relativa de la imagen; la captura es de la fase 5.
+  /// El logo como PNG en base64, dentro del mismo documento para que viaje
+  /// en el respaldo (D-045).
   final String? logo;
+
+  /// Los bytes del logo, o `null` si no hay o no se pueden leer.
+  Uint8List? get logoPng {
+    final l = logo;
+    if (l == null) return null;
+    try {
+      final b = base64Decode(l);
+      return b.isEmpty ? null : b;
+    } on FormatException {
+      return null;
+    }
+  }
 
   /// `logo` admite `null` para quitarlo; si no se pasa, se conserva.
   DatosNegocio copyWith({
